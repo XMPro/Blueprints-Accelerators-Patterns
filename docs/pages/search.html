@@ -1,0 +1,61 @@
+---
+layout: basic
+title: Search
+permalink: "/search/"
+meta_title: Search
+description: "Search agents, AI examples, Metablocks, Blueprints, Accelerators, Patterns and posts."
+---
+
+<div class="xm-search">
+  <input id="xm-search-q" type="search" placeholder="Search, for example: SOP, maintenance, supply chain" autocomplete="off" aria-label="Search the site">
+  <p id="xm-search-count"></p>
+  <ol id="xm-search-results"></ol>
+</div>
+
+<style>
+.xm-search input { width: 100%; padding: .75rem 1rem; font-size: 1.1rem; border-radius: 6px; border: 1px solid #aab3c3; }
+.xm-search ol { list-style: none; padding: 0; margin-top: 1rem; }
+.xm-search li { padding: .9rem 0; border-bottom: 1px solid rgba(170,179,195,.4); }
+.xm-search li a { font-weight: 600; font-size: 1.1rem; }
+.xm-search .xm-s { font-size: .8rem; text-transform: uppercase; opacity: .7; margin-left: .5rem; }
+.xm-search li p { margin: .25rem 0 0; }
+</style>
+
+<script>
+(function () {
+  var box = document.getElementById("xm-search-q"), out = document.getElementById("xm-search-results"),
+      count = document.getElementById("xm-search-count"), docs = [];
+  var names = { ai: "AI", agents: "Agents", metablocks: "Metablocks", blueprints: "Blueprints",
+                accelerators: "Accelerators", patterns: "Patterns", posts: "Posts" };
+  function esc(s) { return (s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function run() {
+    var q = box.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+    if (!words.length) { out.innerHTML = ""; count.textContent = ""; return; }
+    var hits = [];
+    docs.forEach(function (d) {
+      var t = (d.t || "").toLowerCase(), c = (d.c || "").toLowerCase(), x = (d.x || "").toLowerCase(), b = (d.b || "").toLowerCase(), score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i], s = (t.indexOf(w) > -1 ? 10 : 0) + (c.indexOf(w) > -1 ? 5 : 0) + (x.indexOf(w) > -1 ? 3 : 0) + (b.indexOf(w) > -1 ? 1 : 0);
+        if (!s) return;
+        score += s;
+      }
+      hits.push({ d: d, score: score });
+    });
+    hits.sort(function (a, b) { return b.score - a.score; });
+    count.textContent = hits.length + (hits.length === 1 ? " result" : " results");
+    out.innerHTML = hits.slice(0, 100).map(function (h) {
+      return '<li><a href="' + esc(h.d.u) + '">' + esc(h.d.t) + '</a><span class="xm-s">' + esc(names[h.d.s] || h.d.s) +
+             '</span><p>' + esc(h.d.x) + '</p></li>';
+    }).join("");
+    history.replaceState(null, "", "?q=" + encodeURIComponent(box.value.trim()));
+  }
+  fetch("{{ '/search.json' | relative_url }}").then(function (r) { return r.json(); }).then(function (j) {
+    docs = j;
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) box.value = q;
+    run();
+  });
+  box.addEventListener("input", run);
+  box.focus();
+})();
+</script>

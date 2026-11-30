@@ -1,0 +1,508 @@
+{
+ "SCN-I63-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-I63-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "agent_id": "IND-PEAKDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PEAKDM-TEAM-001",
+     "action_name": "propose-load-shift"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Energy manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

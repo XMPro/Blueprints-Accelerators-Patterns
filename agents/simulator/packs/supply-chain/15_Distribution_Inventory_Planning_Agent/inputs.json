@@ -1,0 +1,5683 @@
+{
+ "SCN-SC15-01": {
+  "seed": 11,
+  "world": {
+   "M8": {
+    "items": {
+     "SKU-7421@DC-1": {
+      "on_hand": 120,
+      "reserved": 0,
+      "open_po_qty": 0,
+      "demand_per_day": 0
+     }
+    }
+   }
+  },
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCDepotStatus",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "product": "LPG",
+     "container_type": "Bulk",
+     "tank_level_pct": 18.0,
+     "capacity": 100,
+     "unit": "t",
+     "days_of_supply": 1.5,
+     "minimum_days_of_supply": 3.0,
+     "open_customer_orders": 4,
+     "snapshot_at": "2026-11-09 11:30:00"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-SC15-02": {
+  "seed": 11,
+  "world": {},
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-SC15-03": {
+  "seed": 11,
+  "world": {
+   "M8": {
+    "items": {
+     "SKU-7421@DC-1": {
+      "on_hand": 120,
+      "reserved": 0,
+      "open_po_qty": 0,
+      "demand_per_day": 0
+     }
+    }
+   }
+  },
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCDepotStatus",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "product": "LPG",
+     "container_type": "Bulk",
+     "tank_level_pct": 18.0,
+     "capacity": 100,
+     "unit": "t",
+     "days_of_supply": 1.5,
+     "minimum_days_of_supply": 3.0,
+     "open_customer_orders": 4,
+     "snapshot_at": "2026-11-09 11:30:00"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-SC15-04": {
+  "seed": 11,
+  "world": {
+   "M8": {
+    "items": {
+     "SKU-7421@DC-1": {
+      "on_hand": 120,
+      "reserved": 0,
+      "open_po_qty": 0,
+      "demand_per_day": 0
+     }
+    }
+   }
+  },
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCDepotStatus",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "product": "LPG",
+     "container_type": "Bulk",
+     "tank_level_pct": 18.0,
+     "capacity": 100,
+     "unit": "t",
+     "days_of_supply": 1.5,
+     "minimum_days_of_supply": 3.0,
+     "open_customer_orders": 4,
+     "snapshot_at": "2026-11-09 11:30:00"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-SC15-05": {
+  "seed": 11,
+  "world": {
+   "M8": {
+    "items": {
+     "SKU-7421@DC-1": {
+      "on_hand": 120,
+      "reserved": 0,
+      "open_po_qty": 0,
+      "demand_per_day": 0
+     }
+    }
+   }
+  },
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCDepotStatus",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "product": "LPG",
+     "container_type": "Bulk",
+     "tank_level_pct": 18.0,
+     "capacity": 100,
+     "unit": "t",
+     "days_of_supply": 1.5,
+     "minimum_days_of_supply": 3.0,
+     "open_customer_orders": 4,
+     "snapshot_at": "2026-11-09 11:30:00"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": [
+   {
+    "table": "SCLimit",
+    "key": {
+     "action_name": "propose-plan-adjustment"
+    },
+    "values": {
+     "value_limit": 1
+    },
+    "note": "1% tolerance"
+   }
+  ]
+ },
+ "SCN-SC15-06": {
+  "seed": 11,
+  "world": {
+   "M8": {
+    "items": {
+     "SKU-7421@DC-1": {
+      "on_hand": 120,
+      "reserved": 0,
+      "open_po_qty": 0,
+      "demand_per_day": 0
+     }
+    }
+   }
+  },
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCDepotStatus",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "product": "LPG",
+     "container_type": "Bulk",
+     "tank_level_pct": 18.0,
+     "capacity": 100,
+     "unit": "t",
+     "days_of_supply": 1.5,
+     "minimum_days_of_supply": 3.0,
+     "open_customer_orders": 4,
+     "snapshot_at": "2026-11-09 11:30:00"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": [
+   {
+    "table": "SCLimit",
+    "key": {
+     "action_name": "propose-plan-adjustment"
+    },
+    "values": {
+     "value_limit": 1
+    },
+    "note": "1% tolerance"
+   }
+  ]
+ },
+ "SCN-SC15-07": {
+  "seed": 11,
+  "world": {
+   "M8": {
+    "items": {
+     "SKU-7421@DC-1": {
+      "on_hand": 120,
+      "reserved": 0,
+      "open_po_qty": 0,
+      "demand_per_day": 0
+     }
+    }
+   }
+  },
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCDepotStatus",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "product": "LPG",
+     "container_type": "Bulk",
+     "tank_level_pct": 18.0,
+     "capacity": 100,
+     "unit": "t",
+     "days_of_supply": 1.5,
+     "minimum_days_of_supply": 3.0,
+     "open_customer_orders": 4,
+     "snapshot_at": "2026-11-09 11:30:00"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-SC15-08": {
+  "seed": 11,
+  "world": {},
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-SC15-09": {
+  "seed": 11,
+  "world": {},
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-SC15-10": {
+  "seed": 11,
+  "world": {
+   "M8": {
+    "items": {
+     "SKU-7421@DC-1": {
+      "on_hand": 120,
+      "reserved": 0,
+      "open_po_qty": 0,
+      "demand_per_day": 0
+     }
+    }
+   }
+  },
+  "services": {
+   "sc_negotiation": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCNegotiationRecommendation",
+      "row": {
+       "negotiation_id": "NEG-1",
+       "offer_id": "OFF-1",
+       "response": "counter_offer",
+       "unit_price": 4.5,
+       "qty": 2000,
+       "delivery_date": "2026-11-29",
+       "terms": null,
+       "utility_buyer": 0.7,
+       "utility_supplier": 0.6,
+       "rounds_remaining": 4,
+       "computed_at": "2026-11-09 11:06:00"
+      }
+     }
+    ]
+   },
+   "sc_master_data": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCMasterDataIssue",
+      "row": {
+       "issue_id": "MDI-1",
+       "record_type": "material",
+       "record_id": "SKU-9001",
+       "check_name": "Lead time zero",
+       "detail": "planned lead time 0 days; primary supplier missing",
+       "found_at": "2026-11-09 10:00:00"
+      }
+     }
+    ]
+   },
+   "sc_risk": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCRiskSignal",
+      "row": {
+       "signal_id": "RS-1",
+       "supplier_id": "SUP-0193",
+       "signal_type": "logistics",
+       "source": "synthetic feed",
+       "signal_date": "2026-11-08",
+       "summary": "port closure affecting SUP-0193 lanes",
+       "severity": "High",
+       "ingested_at": "2026-11-09 11:00:00"
+      }
+     }
+    ]
+   },
+   "sc_causal": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-1",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "order",
+       "target_id": "SO-10422"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 1,
+       "factor": "Supplier delay",
+       "attribution_pct": 58.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 2,
+       "factor": "Allocation rule",
+       "attribution_pct": 27.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-1",
+       "rank_no": 3,
+       "factor": "Carrier",
+       "attribution_pct": 15.0
+      }
+     },
+     {
+      "table": "SCCausalRun",
+      "row": {
+       "run_id": "CR-2",
+       "run_at": "2026-11-09 11:00:00",
+       "target_type": "stockout",
+       "target_id": "SKU-7421@DC-1"
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 1,
+       "factor": "Supply delay",
+       "attribution_pct": 70.0
+      }
+     },
+     {
+      "table": "SCCausalCause",
+      "row": {
+       "run_id": "CR-2",
+       "rank_no": 2,
+       "factor": "Demand",
+       "attribution_pct": 30.0
+      }
+     }
+    ]
+   },
+   "sc_optimizer": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "SCPlanRun",
+      "row": {
+       "run_id": "PRUN-1",
+       "run_at": "2026-11-09 11:00:00",
+       "horizon_days": 7,
+       "status": "Completed",
+       "plan_lines": 1,
+       "infeasible_lines": 0
+      }
+     },
+     {
+      "table": "SCPlanLine",
+      "row": {
+       "plan_line_id": "PL-1",
+       "run_id": "PRUN-1",
+       "depot_id": "D-07",
+       "product": "LPG",
+       "container_type": "Bulk",
+       "plan_date": "2026-11-10",
+       "action_type": "Delivery",
+       "qty": 100,
+       "unit": "t",
+       "source_id": "TERM-1",
+       "line_status": "Planned"
+      }
+     }
+    ]
+   },
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-RET-01",
+      "title": "Returns",
+      "keywords": "return damaged",
+      "steps": "1. Check delivery. 2. Create return."
+     },
+     {
+      "sop_id": "SOP-QA-02",
+      "title": "Quality hold and nonconformance",
+      "keywords": "hold quality lot",
+      "steps": "1. Hold. 2. NC."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "on_hand": 120,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-2",
+     "on_hand": 900,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 19,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCInventory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-9001",
+     "site": "DC-1",
+     "on_hand": 40,
+     "reserved": 0,
+     "open_po_qty": 0,
+     "std_cost": 7,
+     "snapshot_at": "2026-11-09 11:45:00"
+    }
+   },
+   {
+    "table": "SCPlanningParameter",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "reorder_point": 300,
+     "safety_stock": 50,
+     "planned_lead_time_days": 10,
+     "min_order_qty": 250,
+     "lot_size": 50,
+     "last_changed_at": "2026-08-11 12:00:00",
+     "last_change_reason": "annual review (synthetic)"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-11-02",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-26",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-19",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-12",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-10-05",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCDemandHistory",
+    "op": "insert",
+    "row": {
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "week_start": "2026-09-28",
+     "demand": 140,
+     "forecast": 100,
+     "loaded_at": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "SCSupplier",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "name": "Synthetic Supplier 0193",
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days": 14,
+     "on_time_delivery_pct": 96.0,
+     "risk_flag": "Low",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCPurchaseOrder",
+    "op": "insert",
+    "row": {
+     "po_number": "PO-450012",
+     "line": 1,
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "qty": 500,
+     "unit_price": 5.0,
+     "requested_date": "2026-11-12",
+     "status": "Open",
+     "sent_at": "2026-11-06 12:00:00",
+     "confirmation_due_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "SCSupplierMessage",
+    "op": "insert",
+    "row": {
+     "message_id": "MSG-0001",
+     "po_number": "PO-450012",
+     "supplier_id": "SUP-0193",
+     "direction": "Outbound",
+     "received_at": "2026-11-06 12:00:00",
+     "subject": "PO-450012",
+     "body": "Purchase order sent (synthetic)"
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "customer_id": "CUST-77",
+     "status": "Delivered",
+     "order_value": 800,
+     "promised_date": "2026-11-02",
+     "ship_site": "DC-1",
+     "shipment_status": "Delivered",
+     "delivery_date": "2026-11-08",
+     "created_at": "2026-10-26 12:00:00",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10422",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 10,
+     "price": 80
+    }
+   },
+   {
+    "table": "SCSalesOrder",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "customer_id": "CUST-91",
+     "status": "Ready to allocate",
+     "order_value": 60000,
+     "promised_date": "2026-11-14",
+     "created_at": "2026-11-08 12:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCSalesOrderLine",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "line": 1,
+     "sku": "SKU-7421",
+     "qty": 600,
+     "price": 100
+    }
+   },
+   {
+    "table": "SCFreightQuote",
+    "op": "insert",
+    "row": {
+     "order_id": "SO-10500",
+     "site": "DC-2",
+     "carrier": "SynFreight",
+     "service": "2-day",
+     "cost": 640,
+     "currency": "USD",
+     "est_delivery_date": "2026-11-11",
+     "quoted_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCInspectionResult",
+    "op": "insert",
+    "row": {
+     "lot_id": "LOT-77812",
+     "characteristic": "Cap torque",
+     "sku": "SKU-7421",
+     "supplier_id": "SUP-0193",
+     "measured_value": 1.2,
+     "lower_limit": 1.6,
+     "upper_limit": 2.4,
+     "result": "FAIL",
+     "inspector": "QC-1",
+     "inspected_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCMasterDataRecord",
+    "op": "insert",
+    "row": {
+     "record_type": "material",
+     "record_id": "SKU-9001",
+     "fields_json": "{\"planned_lead_time_days\": 0, \"primary_supplier\": null}",
+     "transaction_count": 14,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCQuote",
+    "op": "insert",
+    "row": {
+     "rfq_id": "RFQ-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "unit_price": 5.0,
+     "currency": "USD",
+     "lead_time_days": 10,
+     "valid_until": "2026-12-09",
+     "payment_terms": "Net 30"
+    }
+   },
+   {
+    "table": "SCContract",
+    "op": "insert",
+    "row": {
+     "contract_id": "CTR-11",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "contract_price": 5.4,
+     "currency": "USD",
+     "valid_from": "2025-10-05",
+     "valid_to": "2026-10-05",
+     "terms": "expired (synthetic)"
+    }
+   },
+   {
+    "table": "SCNegotiation",
+    "op": "insert",
+    "row": {
+     "negotiation_id": "NEG-1",
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "target_price": 4.4,
+     "walk_away_price": 4.9,
+     "qty_min": 1000,
+     "qty_max": 3000,
+     "latest_delivery": "2026-12-09",
+     "max_rounds": 5,
+     "status": "Running",
+     "opening_price": 5.0,
+     "started_at": "2026-11-09 06:00:00",
+     "updated_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCNegotiationOffer",
+    "op": "insert",
+    "row": {
+     "offer_id": "OFF-1",
+     "negotiation_id": "NEG-1",
+     "round_no": 1,
+     "party": "Supplier",
+     "unit_price": 4.8,
+     "qty": 2000,
+     "delivery_date": "2026-11-29",
+     "received_at": "2026-11-09 11:00:00"
+    }
+   },
+   {
+    "table": "SCBudget",
+    "op": "insert",
+    "row": {
+     "budget_id": "BUD-1",
+     "category": "Packaging",
+     "sku": "SKU-7421",
+     "period_start": "2026-10-10",
+     "period_end": "2027-01-08",
+     "currency": "USD",
+     "approved_amount": 20000,
+     "committed_amount": 2000,
+     "max_unit_price": 6.0,
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   },
+   {
+    "table": "SCDepot",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "name": "Depot 07 (synthetic)",
+     "region": "North",
+     "depot_type": "LPG",
+     "manager_role": "Depot manager"
+    }
+   },
+   {
+    "table": "SCDepotStatus",
+    "op": "insert",
+    "row": {
+     "depot_id": "D-07",
+     "product": "LPG",
+     "container_type": "Bulk",
+     "tank_level_pct": 18.0,
+     "capacity": 100,
+     "unit": "t",
+     "days_of_supply": 1.5,
+     "minimum_days_of_supply": 3.0,
+     "open_customer_orders": 4,
+     "snapshot_at": "2026-11-09 11:30:00"
+    }
+   },
+   {
+    "table": "SCSupplierItem",
+    "op": "insert",
+    "row": {
+     "supplier_id": "SUP-0193",
+     "sku": "SKU-7421",
+     "site": "DC-1",
+     "is_primary": 1,
+     "quoted_lead_time_days": 10,
+     "actual_lead_time_days_90d": 14.0,
+     "receipts_90d": 6,
+     "last_receipt_date": "2026-10-20",
+     "updated_at": "2026-11-08 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

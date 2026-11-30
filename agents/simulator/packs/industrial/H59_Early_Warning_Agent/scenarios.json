@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-H59-01",
+  "offering_id": "H59",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Ordinary case",
+  "expected_plain": "Raises a Process alert: flooding in about 15 minutes; first response reduce reflux 5%.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-b974a876de8f",
+  "definition_hash": "6b2c7c459b805213b8b3bbdee5f858b30291172561cd4f6dc0a4b0be133dbe5e",
+  "input_hash": "06740772ab6400cf070581d7443d37601a5ecbf5c61e41494cb006941de48e85"
+ },
+ {
+  "scenario_id": "SCN-H59-02",
+  "offering_id": "H59",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Prediction Lookup result declared for {'asset_id': 'C-401', 'asset_class': 'Distillation column', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-237ca79d4c98",
+  "definition_hash": "cecf34ab72be8b8eb5f437e34b452668585880c6fb34719d223a9f845e470717",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-H59-03",
+  "offering_id": "H59",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFRSRun rows for C-401 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-45ab787de780",
+  "definition_hash": "edc108316a6e71c1193605449064bb9a1fc6e39654c2ea37d4e753bb22180cfe",
+  "input_hash": "949166ae299bf590c85011bf2b8ba7995cc6e3a8d468351dbd4fa7d0bff524d0"
+ },
+ {
+  "scenario_id": "SCN-H59-04",
+  "offering_id": "H59",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "FRS Result Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "FRS Result Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-961aae8934d3",
+  "definition_hash": "b5b7a79e8fff43f6e851330916f7962faef615dfe4dc16478b0785c7e4431413",
+  "input_hash": "06740772ab6400cf070581d7443d37601a5ecbf5c61e41494cb006941de48e85"
+ },
+ {
+  "scenario_id": "SCN-H59-05",
+  "offering_id": "H59",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-H59-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-5b57a9e5a824",
+  "definition_hash": "ee2d6f43581ea4b264de37a01244dd647aad6c38f23b1c482d2cd995ff8e3d57",
+  "input_hash": "06740772ab6400cf070581d7443d37601a5ecbf5c61e41494cb006941de48e85"
+ },
+ {
+  "scenario_id": "SCN-H59-06",
+  "offering_id": "H59",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-9c60cf4a1b2f",
+  "definition_hash": "f0c7f08179ca5bdb058fec100db02f67ad2f9961fbbf2c004ed202a33e4c4a92",
+  "input_hash": "06740772ab6400cf070581d7443d37601a5ecbf5c61e41494cb006941de48e85"
+ },
+ {
+  "scenario_id": "SCN-H59-07",
+  "offering_id": "H59",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-47ba0ad014a6",
+  "definition_hash": "9244a6cda404f77cbfcb73b678f46e73983e929fa75b867dfb11ceaadd0a9a01",
+  "input_hash": "06740772ab6400cf070581d7443d37601a5ecbf5c61e41494cb006941de48e85"
+ },
+ {
+  "scenario_id": "SCN-H59-08",
+  "offering_id": "H59",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Early Warning Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-56921202cb7a",
+  "definition_hash": "09a7a490d5f8a19cef0b7cc655cd7a69e1d6df2b0767d479d61463d98fa87a5a",
+  "input_hash": "06740772ab6400cf070581d7443d37601a5ecbf5c61e41494cb006941de48e85"
+ },
+ {
+  "scenario_id": "SCN-H59-09",
+  "offering_id": "H59",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Prediction Lookup result declared for {'asset_id': 'C-401', 'asset_class': 'Distillation column', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-4539d2006a63",
+  "definition_hash": "3dcfae010f9b94c1e7b0f32833068e49f5796206f7765eef450cece97775d4fd",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-H59-10",
+  "offering_id": "H59",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Early Warning Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EARLYW-AGENT-001",
+  "deploy": [
+   "H59"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-H59",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: C-401 flooding probability 0.7 in 15 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Prediction Lookup result declared for {'asset_id': 'C-401', 'asset_class': 'Distillation column', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-eda5167c4400",
+  "definition_hash": "a6a22af28d18d95e6cb94a843840d5e406c82bf9ac877ecb0c4df0fad33f0a37",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ }
+]

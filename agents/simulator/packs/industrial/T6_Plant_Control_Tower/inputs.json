@@ -1,0 +1,918 @@
+{
+ "SCN-T6-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndActionRequest",
+    "op": "insert",
+    "row": {
+     "entry_id": "MAGS-G54-FIXTURE",
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{\"asset_id\": \"C-401\", \"tag_id\": \"TIC-406.SP\", \"new_value\": \"83.0\", \"frs_run_id\": \"FRS-0007\"}",
+     "status": "PENDING_APPROVAL",
+     "approver_role": "Guardian Agent",
+     "approval_expires_at": "2026-11-09 23:00:00",
+     "received_at": "2026-11-09 12:00:00",
+     "revision": 1
+    }
+   },
+   {
+    "table": "IndApproval",
+    "op": "insert",
+    "row": {
+     "approval_id": "APR-G54-FIXTURE",
+     "entry_id": "MAGS-G54-FIXTURE",
+     "revision": 1,
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{}",
+     "approver_role": "Guardian Agent",
+     "expires_at": "2026-11-09 23:00:00"
+    }
+   },
+   {
+    "table": "IndApprover",
+    "op": "upsert",
+    "key": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    },
+    "row": {}
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T6-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "K-201": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   },
+   "M4": {
+    "characteristics": {}
+   },
+   "M8": {
+    "items": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

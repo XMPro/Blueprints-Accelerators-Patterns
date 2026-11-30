@@ -1,0 +1,186 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "VV03",
+  "package": "VV03_Test_Scenario_Selection_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-SCNSEL-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "SCENARIO_RESULT",
+      "meaning": "A simulator scenario run for an agent finished."
+    },
+    {
+      "event": "TEST_PLAN_DUE",
+      "meaning": "An agent deployment needs a test and evaluation plan, or its plan must be revised."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-SCNSEL-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Scenario Lookup",
+      "id": "TOOL-IND-061-SCENARIO-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ScenarioLookup",
+      "table": "dbo.IndScenario",
+      "columns": "scenario_id, offering_id, title, scenario_class, coverage_tags, expected_outcome, runs, pass_rate, uncertainty, last_run_utc, simulator_ref",
+      "also_reads": null,
+      "written_by": "simulator results publisher"
+    },
+    {
+      "name": "Scenario Run Lookup",
+      "id": "TOOL-IND-062-SCENARIO-RUN-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ScenarioRunLookup",
+      "table": "dbo.IndScenarioRun",
+      "columns": "run_id, request_id, scenario_id, agent_id, agent_version, run_kind, simulator_ref, started_utc, finished_utc, outcome, score, disposition, evidence_ref",
+      "also_reads": null,
+      "written_by": "simulator results publisher"
+    },
+    {
+      "name": "Agent Deployment Lookup",
+      "id": "TOOL-IND-059-AGENT-DEPLOYMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AgentDeploymentLookup",
+      "table": "dbo.IndAgentDeployment",
+      "columns": "agent_id, offering_id, team_id, site_id, intended_use, authority_stage, model_name, model_version, config_version, test_plan_ref, status, owner, deployed_utc",
+      "also_reads": null,
+      "written_by": "agent register fixture"
+    },
+    {
+      "name": "Failure Mode Lookup",
+      "id": "TOOL-IND-010-FAILURE-MODE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureModeLookup",
+      "table": "dbo.IndFailureMode",
+      "columns": "failure_mode_id, failure_mode, effect, cause, detection, severity, occurrence, detectability, recommended_task",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Requirement Lookup",
+      "id": "TOOL-IND-047-REQUIREMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_RequirementLookup",
+      "table": "dbo.IndRequirement",
+      "columns": "requirement_id, source, requirement, evidence_table, frequency, last_evidence_utc",
+      "also_reads": null,
+      "written_by": "service adapter moc_compliance"
+    }
+  ],
+  "actions": [
+    {
+      "name": "propose-test-set",
+      "id": "ACTION-IND-057-PROPOSE-TEST-SET",
+      "authority": "APPROVAL",
+      "approver": "Test lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead",
+    "Test lead"
+  ],
+  "services_to_stub": [
+    "service adapter moc_compliance"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-VV03-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-VV03-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-VV03-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-VV03-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-VV03-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-VV03-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-VV03-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-VV03-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-VV03-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-VV03-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-VV03-11",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

@@ -1,0 +1,1588 @@
+{
+ "SCN-SC16-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-12": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC16-13": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-DEMPLN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-SUPCAP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-FEASIB-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CREWPL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "agent_id": "IND-CPLAN-CPCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "flag-risk"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-crew-assignment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "propose-plan-change"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-capacity-confirmation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-CPLAN-TEAM-001",
+     "action_name": "share-forecast-with-supplier"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

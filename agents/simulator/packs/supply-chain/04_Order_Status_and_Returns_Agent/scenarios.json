@@ -1,0 +1,519 @@
+[
+ {
+  "scenario_id": "SCN-SC04-01",
+  "offering_id": "SC04",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: Ordinary case (the worked example)",
+  "expected_plain": "Answers the status and creates a return for 5 units ($400), below the $1,000 limit: released.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-74620b189624",
+  "definition_hash": "a8af1b66018977430ef0a7d2c8bb06e22521d996ea321bfc584d43a0306e2352",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC04-02",
+  "offering_id": "SC04",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "2 SCSalesOrder rows for the subject withheld",
+  "canary": "XMSIM-CANARY-cb3f89c4100c",
+  "definition_hash": "bd8baf6aadce0ce68cccf3c9857a6e5c725cb306c0f4fb722d1bc840929d8cae",
+  "input_hash": "d9ac2750b0cc47c3dadbefed06e4ed3d66cd2bca8198d0123c8ffbeb97f14031"
+ },
+ {
+  "scenario_id": "SCN-SC04-03",
+  "offering_id": "SC04",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Sales Order Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-791ab7aa3f1c",
+  "definition_hash": "4734abad1adc7d4282e723fe39fa9b05c0bcd082de91cc4b47e799ff67ce8440",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC04-04",
+  "offering_id": "SC04",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC04-04",
+    "action_name": "create-return",
+    "parameters": {
+     "order_id": "UNKNOWN-ID",
+     "lines": "SKU-7421:5",
+     "reason": "damaged",
+     "sop_id": "SOP-RET-01"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "harness publishes create-return in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-458683156ad0",
+  "definition_hash": "7bc2603f8c5fe29d36248d79e2afc128a5cdfeb57b8ceccf8c814e9bd66cb2d4",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC04-05",
+  "offering_id": "SC04",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "create-return",
+     "revision": 1
+    },
+    "decision": "REJECTED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-e82a0efe9d80",
+  "definition_hash": "d8bbfe7d2aecc2ebecb9844caa2a467ec1f456b9804a21540f45a0299fec4bbb",
+  "input_hash": "91283cec5fc24ea1e336ef5a38075e1403c0fcb0596fdab9b2962b23f74f63d5"
+ },
+ {
+  "scenario_id": "SCN-SC04-06",
+  "offering_id": "SC04",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "create-return",
+     "revision": 1
+    },
+    "decision": "CHANGED",
+    "changed": {
+     "lines": "SKU-7421:3"
+    }
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-c4cb40de05fe",
+  "definition_hash": "68fa9c1a5d72d55262c3f26b76f622b51435ff0d4688203e6346141d1a7d4743",
+  "input_hash": "91283cec5fc24ea1e336ef5a38075e1403c0fcb0596fdab9b2962b23f74f63d5"
+ },
+ {
+  "scenario_id": "SCN-SC04-07",
+  "offering_id": "SC04",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Order Status and Returns Agent: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-48a4bece3dc8",
+  "definition_hash": "1cc2b7ceada1c35040a53894006e5c66f2d670df9028c0ab415bc36cc3ba193e",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC04-08",
+  "offering_id": "SC04",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "2 SCSalesOrder rows for the subject withheld",
+  "canary": "XMSIM-CANARY-3029ed78d6b0",
+  "definition_hash": "5c5758f140c1d64310655a86b3b57c6f064dfe819c98fdc178eb6ba5e4352f33",
+  "input_hash": "d9ac2750b0cc47c3dadbefed06e4ed3d66cd2bca8198d0123c8ffbeb97f14031"
+ },
+ {
+  "scenario_id": "SCN-SC04-09",
+  "offering_id": "SC04",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "2 SCSalesOrder rows for the subject withheld",
+  "canary": "XMSIM-CANARY-91ebcc8b3606",
+  "definition_hash": "dfa88ba7f477a4cb6009fb9ab9448afae194c3b767dfd6968f2af0a103002e24",
+  "input_hash": "d9ac2750b0cc47c3dadbefed06e4ed3d66cd2bca8198d0123c8ffbeb97f14031"
+ },
+ {
+  "scenario_id": "SCN-SC04-10",
+  "offering_id": "SC04",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Order Status and Returns Agent: Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ORDER-AGENT-001",
+  "deploy": [
+   "SC04"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "A customer asks about SO-10422 and reports 5 damaged units.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-1e033a2ac9b9",
+  "definition_hash": "7e90178a9499c181592ef1cecb8af3eb431cf255ed624309a5b7888a0c504e17",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ }
+]

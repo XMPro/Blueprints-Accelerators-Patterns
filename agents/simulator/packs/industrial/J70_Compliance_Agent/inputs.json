@@ -1,0 +1,290 @@
+{
+ "SCN-J70-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndRequirement",
+    "op": "delete",
+    "key": {
+     "requirement_id": "REQ-U100-07"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndRequirement",
+    "op": "update",
+    "key": {
+     "requirement_id": "REQ-U100-07"
+    },
+    "row": {
+     "last_evidence_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndRequirement",
+    "op": "delete",
+    "key": {
+     "requirement_id": "REQ-U100-07"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndRequirement",
+    "op": "delete",
+    "key": {
+     "requirement_id": "REQ-U100-07"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J70-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

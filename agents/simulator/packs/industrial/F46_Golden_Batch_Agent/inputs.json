@@ -1,0 +1,234 @@
+{
+ "SCN-F46-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndBatch",
+    "op": "delete",
+    "key": {
+     "batch_id": "B-24117"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndBatch",
+    "op": "update",
+    "key": {
+     "batch_id": "B-24117"
+    },
+    "row": {
+     "started_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndBatch",
+    "op": "delete",
+    "key": {
+     "batch_id": "B-24117"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndBatch",
+    "op": "delete",
+    "key": {
+     "batch_id": "B-24117"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F46-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "SCN-F40-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndQualityResult",
+    "op": "delete",
+    "key": {
+     "result_id": "QR-5517"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndQualityResult",
+    "op": "update",
+    "key": {
+     "result_id": "QR-5517"
+    },
+    "row": {
+     "inspected_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndQualityResult",
+    "op": "delete",
+    "key": {
+     "result_id": "QR-5517"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndQualityResult",
+    "op": "delete",
+    "key": {
+     "result_id": "QR-5517"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-F40-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M4": {
+    "characteristics": {}
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

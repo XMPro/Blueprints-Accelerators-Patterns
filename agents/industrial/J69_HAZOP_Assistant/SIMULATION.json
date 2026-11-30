@@ -1,0 +1,184 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "J69",
+  "package": "J69_HAZOP_Assistant",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-HAZOP-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "DOCUMENT_NEW",
+      "meaning": "A document was added or revised for an asset."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-HAZOP-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    },
+    {
+      "name": "Failure History Lookup",
+      "id": "TOOL-IND-009-FAILURE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureHistoryLookup",
+      "table": "dbo.IndFailure",
+      "columns": "failure_id, failure_mode, cause, downtime_hours, repair_cost, fixed_by_wo, failed_utc, fix_summary",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Event Lookup",
+      "id": "TOOL-IND-006-EVENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_EventLookup",
+      "table": "dbo.IndEvent",
+      "columns": "event_id, event_type, event_utc, severity, detail, source, data_quality",
+      "also_reads": null,
+      "written_by": "service adapter"
+    },
+    {
+      "name": "Alarm Lookup",
+      "id": "TOOL-IND-005-ALARM-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AlarmLookup",
+      "table": "dbo.IndAlarm",
+      "columns": "alarm_id, tag_id, asset_id, priority, alarm_type, message, raised_utc, cleared_utc, acknowledged_by, is_first_out, chatter_count_24h, standing_hours",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "MOC Lookup",
+      "id": "TOOL-IND-027-MOC-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_MOCLookup",
+      "table": "dbo.IndMOC",
+      "columns": "moc_id, asset_id, title, status, affected_items, opened_utc, owner",
+      "also_reads": null,
+      "written_by": "service adapter moc_compliance"
+    }
+  ],
+  "actions": [
+    {
+      "name": "draft-hazop-worksheet",
+      "id": "ACTION-IND-043-DRAFT-HAZOP-WORKSHEET",
+      "authority": "APPROVAL",
+      "approver": "HAZOP leader"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "HAZOP leader",
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter",
+    "service adapter documents",
+    "service adapter moc_compliance"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-J69-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-J69-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-J69-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-J69-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-J69-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-J69-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-J69-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-J69-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-J69-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-J69-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-J69-11",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

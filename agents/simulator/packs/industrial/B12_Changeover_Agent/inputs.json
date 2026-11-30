@@ -1,0 +1,265 @@
+{
+ "SCN-B12-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8830"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8790"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "update",
+    "key": {
+     "order_id": "MO-8812"
+    },
+    "row": {
+     "due_at": "2026-11-06 12:00:00",
+     "released_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "update",
+    "key": {
+     "order_id": "MO-8830"
+    },
+    "row": {
+     "due_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "update",
+    "key": {
+     "order_id": "MO-8790"
+    },
+    "row": {
+     "due_at": "2026-11-06 12:00:00",
+     "released_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8830"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8790"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8830"
+    }
+   },
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8790"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B12-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

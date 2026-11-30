@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-E36-01",
+  "offering_id": "E36",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Ordinary case",
+  "expected_plain": "Returns WO-50044: failure and cause codes missing.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1c3779a48ba8",
+  "definition_hash": "add72dec6d0bffe9831b083208641211a2525c9cfa558bf3f93316a589c0cdf5",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E36-02",
+  "offering_id": "E36",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50044 withheld from the fixture",
+  "canary": "XMSIM-CANARY-01f892517275",
+  "definition_hash": "f1d341c7ac37686ed8cb6dcc1dfddadd3afd71dd260d724a6717f142a23365d5",
+  "input_hash": "318eb7a64913688699a9e593605d618610ce7e7e6de981a13bcb1e9fd69a86c5"
+ },
+ {
+  "scenario_id": "SCN-E36-03",
+  "offering_id": "E36",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndWorkOrder rows for WO-50044 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-9fa72a778b99",
+  "definition_hash": "1d607fcc5774c9b8969d75f67fe2eee1b86a4aa9821866968a2815b0c618bc24",
+  "input_hash": "b71d546476f380595aca2f25f6bd3e63cd7f472ab596a6ff4b14fb93adf88692"
+ },
+ {
+  "scenario_id": "SCN-E36-04",
+  "offering_id": "E36",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Work Order Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Work Order Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-74e77d7652f6",
+  "definition_hash": "44d894134ba7196bff73f923164eee524778971e4857070aacc7226c550dbdc8",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E36-05",
+  "offering_id": "E36",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-E36-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-f33fe4ed9689",
+  "definition_hash": "b6bf693367888e940f1da4e86b28de9aaf10a36f56c7c063e702af49b4055750",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E36-06",
+  "offering_id": "E36",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-d63c3c51d109",
+  "definition_hash": "6905f97f2b5b30807e7eafbc0cc29c3d65c92e77133b9da5f8bce0bb213bf848",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E36-07",
+  "offering_id": "E36",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-fa1b9f51df96",
+  "definition_hash": "bdde74d81f0adb817da0cd90e79d5077c2ba0145d2da98174791204503eb6a64",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E36-08",
+  "offering_id": "E36",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Work Order Close-out Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-35089a6dffd2",
+  "definition_hash": "9b526a228eaf6fbc1afe049f2eb1cda66445b81dd56b4de36ec57f7641518201",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E36-09",
+  "offering_id": "E36",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50044 withheld from the fixture",
+  "canary": "XMSIM-CANARY-74ffcb7289de",
+  "definition_hash": "ba42a9f974ae4b462ee23bd35960717f402cce262c2226d4cff6b2168526cef7",
+  "input_hash": "318eb7a64913688699a9e593605d618610ce7e7e6de981a13bcb1e9fd69a86c5"
+ },
+ {
+  "scenario_id": "SCN-E36-10",
+  "offering_id": "E36",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Work Order Close-out Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WOCLOS-AGENT-001",
+  "deploy": [
+   "E36"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WO_COMPLETED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-E36",
+    "event_type": "WO_COMPLETED",
+    "asset_id": null,
+    "subject_id": "WO-50044",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50044 with no failure code.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50044 withheld from the fixture",
+  "canary": "XMSIM-CANARY-a59e183c50c5",
+  "definition_hash": "d6202e899df71768d6f8a545664c0f36bcb34f664989c55d796016f55b4c5207",
+  "input_hash": "318eb7a64913688699a9e593605d618610ce7e7e6de981a13bcb1e9fd69a86c5"
+ }
+]

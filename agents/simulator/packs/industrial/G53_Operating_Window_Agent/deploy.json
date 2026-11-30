@@ -1,0 +1,422 @@
+{
+ "SCN-G53-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-G53-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "agent_id": "IND-OPWIN-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-OPWIN-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

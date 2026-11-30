@@ -1,0 +1,550 @@
+{
+ "SCN-Q02-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "update",
+    "key": {
+     "order_id": "MO-8812"
+    },
+    "row": {
+     "due_at": "2026-11-06 12:00:00",
+     "released_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-13": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-14": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-15": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-Q02-16": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

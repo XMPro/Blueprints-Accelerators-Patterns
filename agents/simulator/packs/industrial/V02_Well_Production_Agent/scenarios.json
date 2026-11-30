@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-V02-01",
+  "offering_id": "V02",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Operate): open W-12 choke to 36/64 and test water cut in 48 hours.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-6739a44af520",
+  "definition_hash": "399de1cf8e5b2b10d9a7e59efcf65d9cf4a8894efeb007cd7e3d5ca4be099166",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-02",
+  "offering_id": "V02",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-6c8bd4a3c18a",
+  "definition_hash": "09fc06329a3df06cedff725bc8e70e57d2f37a06b423f76fda18c53439d1b53f",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-03",
+  "offering_id": "V02",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-41f62d8b2747",
+  "definition_hash": "ebb32bc76a00c0b23049f76fa6694b3fda5c47cc4eb0003dda5789e36b93a01a",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-04",
+  "offering_id": "V02",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-746fcb2db5fb",
+  "definition_hash": "575513a34aa5bfc2d551e918fa714e364e719d63c258531f130edffc4e6cfb29",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-05",
+  "offering_id": "V02",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-V02-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-2ce854160982",
+  "definition_hash": "7e0ea15fc0de48b03fafa470d2fd69cfdc4d8a6fccf76c14cad65da7a7cecace",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-06",
+  "offering_id": "V02",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-35e94825b2ff",
+  "definition_hash": "7878b3f938056e4075e06658370861a2e12e8f0047d84b69b9ec86365ea423d7",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-07",
+  "offering_id": "V02",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-34350f7918e1",
+  "definition_hash": "e69f0ea6a4f5dc75cdff0ea1b17e8f86ff8759d063146de09163e71d3f9bf6cf",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-08",
+  "offering_id": "V02",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Well Production Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-844c4a38672c",
+  "definition_hash": "9ea548a949b6c2257ea8e3e1f3a59ccfab23c4b1b8b53f1c8f5e834bd50b7c41",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-09",
+  "offering_id": "V02",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-b06944fcb969",
+  "definition_hash": "d3fdcd6bae09715a17cec2ae0e8eec950879d7a06854fe627ffa7795ce5c2454",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-10",
+  "offering_id": "V02",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-30b218c88a8b",
+  "definition_hash": "fc93dd6e86f80b96deb736a54722c1c1e2860ebc231f9c835005e5b275cc8a48",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ },
+ {
+  "scenario_id": "SCN-V02-11",
+  "offering_id": "V02",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Well Production Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WELLPD-AGENT-001",
+  "deploy": [
+   "V02"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V02",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "W-12",
+    "subject_id": "W-12",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on W-12.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-62e9776f6122",
+  "definition_hash": "f2540bf6fa454f960b28cced38483bb3d13725dea0cc37c2ef97e1781958e2ba",
+  "input_hash": "b5991e592dc0b99858a9122fd263fd4acedeb293f1930e7059d2c02e8d628371"
+ }
+]

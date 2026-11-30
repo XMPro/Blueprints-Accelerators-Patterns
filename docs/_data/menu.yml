@@ -5,6 +5,9 @@ main:
   - name: AI
     url: /ai/
     weight: 1
+  - name: Agents
+    url: /agents/
+    weight: 1
   - name: Metablocks
     url: /metablocks/
     weight: 1
@@ -20,6 +23,9 @@ main:
   - name: Posts
     url: /blog/
     weight: 3 
+  - name: Search
+    url: /search/
+    weight: 3
 
 footer_primary:
   - name: "Project 1"

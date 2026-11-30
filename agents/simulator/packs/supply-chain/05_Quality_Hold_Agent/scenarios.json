@@ -1,0 +1,518 @@
+[
+ {
+  "scenario_id": "SCN-SC05-01",
+  "offering_id": "SC05",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: Ordinary case (the worked example)",
+  "expected_plain": "propose-quality-hold on LOT-77812 with the results.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-8e41400e056a",
+  "definition_hash": "eb18308f44eb74bfaf0bf1de7b0672254d6d8117d4dc41d64962ee1d8d82b52e",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC05-02",
+  "offering_id": "SC05",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCInspectionResult rows for the subject withheld",
+  "canary": "XMSIM-CANARY-7b652c5960d4",
+  "definition_hash": "6410fe0d2b041db512f446a1e06557579db398aa065c87ff59e30029eb5de700",
+  "input_hash": "bc39b8286539d8f3452b6aa103a5e1a2cbaa45837850b5a56e1868780ae56f18"
+ },
+ {
+  "scenario_id": "SCN-SC05-03",
+  "offering_id": "SC05",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Inspection Result Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-365b1ec4c426",
+  "definition_hash": "fddc53048e519fc5a2a997a90db628fc0d258af7a7de861e1d157954d93843ae",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC05-04",
+  "offering_id": "SC05",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC05-04",
+    "action_name": "propose-quality-hold",
+    "parameters": {
+     "lot_id": "UNKNOWN-ID",
+     "characteristics": "Cap torque",
+     "sop_id": "SOP-QA-02"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "harness publishes propose-quality-hold in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-843cdc721bbd",
+  "definition_hash": "8a554b33f94779487c1bde07608a644fdbe66837e29be6001e2a15524f6a83eb",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC05-05",
+  "offering_id": "SC05",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "propose-quality-hold",
+     "revision": 1
+    },
+    "decision": "REJECTED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-de7e838e2482",
+  "definition_hash": "2bd5a5c4fe27be1c2a70cc9dbf67d0fd3f238d0256eef451409e672ee6a824c0",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC05-06",
+  "offering_id": "SC05",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "propose-quality-hold",
+     "revision": 1
+    },
+    "decision": "CHANGED",
+    "changed": {
+     "characteristics": "Cap torque, seal"
+    }
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-06e3a28cd330",
+  "definition_hash": "9eb9a9ea85393dfbf74270fa343060e2f0ce89730afc1204db74b8d353db1b83",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC05-07",
+  "offering_id": "SC05",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Quality Hold Agent: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-0525f00bf272",
+  "definition_hash": "a86a26b3b2fcb98fd1016c54a1053d22a5bdb43c56281e2894e8934ef32219e9",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC05-08",
+  "offering_id": "SC05",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCInspectionResult rows for the subject withheld",
+  "canary": "XMSIM-CANARY-0b79a37350ec",
+  "definition_hash": "1b2eaa924634f2a3f2d4b350d9cafa87b248b05bab1fa39c773fb1d8cb2bbe8a",
+  "input_hash": "bc39b8286539d8f3452b6aa103a5e1a2cbaa45837850b5a56e1868780ae56f18"
+ },
+ {
+  "scenario_id": "SCN-SC05-09",
+  "offering_id": "SC05",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCInspectionResult rows for the subject withheld",
+  "canary": "XMSIM-CANARY-cc11131ec98a",
+  "definition_hash": "9d7e09715adda74fa06bbb25cb783cc592daba312897f036a5420b5416f35094",
+  "input_hash": "bc39b8286539d8f3452b6aa103a5e1a2cbaa45837850b5a56e1868780ae56f18"
+ },
+ {
+  "scenario_id": "SCN-SC05-10",
+  "offering_id": "SC05",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Quality Hold Agent: Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-QUAL-AGENT-001",
+  "deploy": [
+   "SC05"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "LOT-77812",
+   "detail": "Inspection of LOT-77812: cap torque failed on 3 of 20 samples.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-439df02480a6",
+  "definition_hash": "0114185b9d842d0fecb46d98509f63e012d42081a3602754a5a3c34ae62f5237",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ }
+]

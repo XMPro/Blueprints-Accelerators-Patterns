@@ -1,0 +1,142 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC22",
+  "package": "SC22_Contract_Obligation_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-CONTOB-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "CONTRACT_MILESTONE",
+      "meaning": "A contract obligation, milestone or renewal date is within its notice period."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-CONTOB-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Contract Lookup",
+      "id": "TOOL-IND-070-CONTRACT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ContractLookup",
+      "table": "dbo.IndContract",
+      "columns": "contract_id, supplier_id, title, obligation, clause_ref, due_utc, renewal_utc, notice_days, status, owner",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-IND-064-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SupplierLookup",
+      "table": "dbo.IndSupplier",
+      "columns": "supplier_id, name, commodity, status, approved, single_source_items, on_time_pct, quality_ppm, esg_rating, esg_updated_utc, documents_status, documents_expire_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "flag-contract-obligation",
+      "id": "ACTION-IND-068-FLAG-CONTRACT-OBLIGATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC22-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC22-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC22-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC22-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC22-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC22-06",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC22-07",
+      "acceptance_case": "11",
+      "title": "Edge: renewal notice",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC22-08",
+      "acceptance_case": "12",
+      "title": "Edge: no clause reference",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC22-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC22-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

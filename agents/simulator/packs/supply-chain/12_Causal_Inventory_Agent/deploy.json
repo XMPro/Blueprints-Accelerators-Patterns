@@ -1,0 +1,462 @@
+{
+ "SCN-SC12-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC12-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "agent_id": "SC-CINV-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-CINV-TEAM-001",
+     "action_name": "propose-planning-change"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

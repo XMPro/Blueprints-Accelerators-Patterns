@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-V07-01",
+  "offering_id": "V07",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Ordinary case",
+  "expected_plain": "Flags risk Material (High) on the FDR-11 outage: switch PT-9902 missing.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c2275965b1a3",
+  "definition_hash": "7eb69f206477b28b01fc59eba86ddeb524e76b360f909c25fe692fb780150ae3",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-02",
+  "offering_id": "V07",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-005d8258934f",
+  "definition_hash": "d86ebbf650fadce220058c5860b25146ea021c5aa0c9b4aa81d3197f1a39a44f",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-03",
+  "offering_id": "V07",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-dd169dbf8015",
+  "definition_hash": "aaf6908f50c2d072cd9a1cdcabef0810606e674fdeae3a28442ac3c663162511",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-04",
+  "offering_id": "V07",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-889255d69f70",
+  "definition_hash": "560bbce27347baf7b6ec55366100e72e728da1c79969e72fc06529ec0e07b71f",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-05",
+  "offering_id": "V07",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-V07-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-954388794810",
+  "definition_hash": "9703c927a52c69818456e49ea6e17dd8b1d1f1df7a78856b96fcd51152f0969f",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-06",
+  "offering_id": "V07",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-86a29241798c",
+  "definition_hash": "faad20afff01539059e132c84c05a179eb297d2fd98b5a9a2e7dee32fe5084c0",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-07",
+  "offering_id": "V07",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-62f9003f9297",
+  "definition_hash": "1e1d83ce7c28c7dc2fe889b09bb818267cad4ff6313883dc06f64bd73c6f15a5",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-08",
+  "offering_id": "V07",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Outage Preparation Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-575cef50474b",
+  "definition_hash": "2f3bfb888aadf1b01bab5a759d74de5472b31bdd949b35023aa878371fdde22e",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-09",
+  "offering_id": "V07",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-1b41599f984c",
+  "definition_hash": "c2f616a1e224c76a12b2bb68498524385de8fb466cac3e116df3667d6dcabf35",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-10",
+  "offering_id": "V07",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-3130d54eed09",
+  "definition_hash": "3e0154d237a53959a330309d9846595652ff874b13c9891b80434a588b9e0840",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ },
+ {
+  "scenario_id": "SCN-V07-11",
+  "offering_id": "V07",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Outage Preparation Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OUTPRP-AGENT-001",
+  "deploy": [
+   "V07"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V07",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "FDR-11",
+    "subject_id": "FDR-11",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on FDR-11.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-379aaf895ae6",
+  "definition_hash": "ab8ba21f02601c48ed49152549693fe682222aa27e62b8aa44377343496061b3",
+  "input_hash": "fe55b4a74d76a204459a775398d71d226a7b834ec799658ad00d89ed567d43a1"
+ }
+]

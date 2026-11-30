@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-I65-01",
+  "offering_id": "I65",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Ordinary case",
+  "expected_plain": "Raises an Energy alert: FL-01 at 81% of monthly limit.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-8b5eba7d06ce",
+  "definition_hash": "cdd7d119175da7ae2b1af705ddc08c75ef4169d32465649c9b5a071b2794f0f7",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I65-02",
+  "offering_id": "I65",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndRequirement rows for area U100 withheld from the fixture",
+  "canary": "XMSIM-CANARY-3ea39ed5b5fa",
+  "definition_hash": "21865851e34b982f62c976bec4bc3b40653c5db8ee74daa90d37656a9144c6c5",
+  "input_hash": "f02fa67b9a5295e1736a31bb0b5009e05034478827fa032e8f94c196007af772"
+ },
+ {
+  "scenario_id": "SCN-I65-03",
+  "offering_id": "I65",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndRequirement rows for U100 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-1d300b9590e4",
+  "definition_hash": "917c4b08ca4748531dc4f8ea8479979aa72b9393528666f8c0c810f583ab7ba9",
+  "input_hash": "96c786e35eb16d38d02e13f6fef9be361bca0a8226463da9c0e12e5c0a16febc"
+ },
+ {
+  "scenario_id": "SCN-I65-04",
+  "offering_id": "I65",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Requirement Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Requirement Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-9d27cf9ab8e2",
+  "definition_hash": "52e82161e080918ea594c7802ed4efa57dfa29ff1b021a1bca4da0cc8a3f5e2d",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I65-05",
+  "offering_id": "I65",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-I65-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-586367b369f1",
+  "definition_hash": "2b78ef25bf327efa0b3c8ba36f8901348dd177097a535deb9c4a696e8704e4ed",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I65-06",
+  "offering_id": "I65",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-baf4077b8c44",
+  "definition_hash": "b4b9d7e174f16c7f10e4bd229dea230ce092f7bbedb5961f3dd38e253e2419fa",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I65-07",
+  "offering_id": "I65",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-cdfd340be641",
+  "definition_hash": "1c822aa30748e1cf25237c46fd7ce56572ea7129e6ef9a51db49000b6dc48f38",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I65-08",
+  "offering_id": "I65",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Emissions and Flaring Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-eaf1416e9710",
+  "definition_hash": "ef064a6c3f06da1a89a52a1d86808398a15024723acf605dc51722a156d506b2",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I65-09",
+  "offering_id": "I65",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndRequirement rows for area U100 withheld from the fixture",
+  "canary": "XMSIM-CANARY-a1f0a83c307a",
+  "definition_hash": "d628133f6bfb28cbf46f1beb9fc9b32b530bbfd16e43dce7540e27d5d28cc24b",
+  "input_hash": "f02fa67b9a5295e1736a31bb0b5009e05034478827fa032e8f94c196007af772"
+ },
+ {
+  "scenario_id": "SCN-I65-10",
+  "offering_id": "I65",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndRequirement rows for area U100 withheld from the fixture",
+  "canary": "XMSIM-CANARY-fb8c2976c035",
+  "definition_hash": "b6a6c986d84899680dc1f18f14dcb5a63b883d0fd912858b2f0c0efb9060f358",
+  "input_hash": "f02fa67b9a5295e1736a31bb0b5009e05034478827fa032e8f94c196007af772"
+ },
+ {
+  "scenario_id": "SCN-I65-11",
+  "offering_id": "I65",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Emissions and Flaring Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-EMISFL-AGENT-001",
+  "deploy": [
+   "I65"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "EMISSION_READING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I65",
+    "event_type": "EMISSION_READING",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "EMISSION_READING: FL-01 flare event 34 minutes.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-a79675c93cef",
+  "definition_hash": "50f60ae55a415080999692be7777f506294671014650775a8a1ab7facfd584c6",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ }
+]

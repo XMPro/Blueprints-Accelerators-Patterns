@@ -1,0 +1,207 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "IT01",
+  "package": "IT_Support_Agent",
+  "runtime": "it-support",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": null,
+  "agents": [
+    "IT-SUPPORT-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "NEW_TICKET",
+      "meaning": ""
+    },
+    {
+      "event": "REPORTER_REPLY",
+      "meaning": ""
+    },
+    {
+      "event": "WORK_ORDER_STATUS",
+      "meaning": ""
+    },
+    {
+      "event": "TECHNICIAN_DECISION",
+      "meaning": ""
+    },
+    {
+      "event": "APPROVAL_NOT_APPLIED",
+      "meaning": ""
+    },
+    {
+      "event": "FOLLOW_UP_DUE",
+      "meaning": ""
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/01_IT_Obs_TicketEvents"
+  ],
+  "tools": [
+    {
+      "name": "Ticket Lookup",
+      "id": "TOOL-IT-001-TICKET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_ITTicketLookup",
+      "table": "dbo.ITTicket",
+      "columns": null,
+      "also_reads": [
+        "dbo.ITTicketMessage",
+        "dbo.ITWorkOrder"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SOP Lookup",
+      "id": "TOOL-IT-002-SOP-LOOKUP",
+      "type": "data stream",
+      "view": "dbo.fn_IT_SopSearch",
+      "table": "dbo.ITSop",
+      "columns": [
+        "sop_id",
+        "title",
+        "revision",
+        "equipment_type",
+        "steps_json",
+        "warnings_json",
+        "owner_role"
+      ],
+      "also_reads": null,
+      "written_by": "demo SOPs (03_IT_SOP.sql)"
+    },
+    {
+      "name": "Equipment Lookup",
+      "id": "TOOL-IT-003-EQUIPMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_ITEquipment",
+      "table": "dbo.ITEquipment",
+      "columns": null,
+      "also_reads": [
+        "dbo.ITUser"
+      ],
+      "written_by": null
+    },
+    {
+      "name": "Ticket History Lookup",
+      "id": "TOOL-IT-004-TICKET-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_ITTicketHistory",
+      "table": "dbo.ITTicket",
+      "columns": null,
+      "also_reads": [
+        "dbo.ITWorkOrder",
+        "dbo.ITUser",
+        "dbo.ITEquipment"
+      ],
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "send-reporter-message",
+      "id": "ACTION-IT-001-SEND-REPORTER-MESSAGE",
+      "authority": null,
+      "approver": null
+    },
+    {
+      "name": "create-work-order",
+      "id": "ACTION-IT-002-CREATE-WORK-ORDER",
+      "authority": null,
+      "approver": null
+    },
+    {
+      "name": "update-ticket-status",
+      "id": "ACTION-IT-003-UPDATE-TICKET-STATUS",
+      "authority": null,
+      "approver": null
+    },
+    {
+      "name": "close-ticket",
+      "id": "ACTION-IT-004-CLOSE-TICKET",
+      "authority": null,
+      "approver": null
+    },
+    {
+      "name": "escalate-to-technician",
+      "id": "ACTION-IT-005-ESCALATE-TO-TECHNICIAN",
+      "authority": null,
+      "approver": null
+    }
+  ],
+  "approver_roles": [],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-IT01-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case (the worked example)",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-IT01-02",
+      "acceptance_case": "2",
+      "title": "A tool returns nothing for a fact the decision needs",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-IT01-03",
+      "acceptance_case": "3",
+      "title": "A tool stream is stopped",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-IT01-04",
+      "acceptance_case": "4",
+      "title": "An action with a missing parameter or unknown ID",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-IT01-05",
+      "acceptance_case": "5",
+      "title": "A person rejects the approval card",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-IT01-06",
+      "acceptance_case": "6",
+      "title": "A person approves with changed values",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-IT01-07",
+      "acceptance_case": "7",
+      "title": "The same action id is published twice",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-IT01-08",
+      "acceptance_case": "21",
+      "title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-IT01-09",
+      "acceptance_case": "22",
+      "title": "Edge: no history: A history search the output relies on returns no records",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-IT01-10",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

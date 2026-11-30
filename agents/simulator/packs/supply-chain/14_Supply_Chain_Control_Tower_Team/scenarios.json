@@ -1,0 +1,466 @@
+[
+ {
+  "scenario_id": "SCN-SC14-01",
+  "offering_id": "SC14",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: Ordinary case (the worked example)",
+  "expected_plain": "The coordinator records the response 'reallocate' owned by the fulfilment coordinator.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-7ada5d2039e7",
+  "definition_hash": "b46d2cf018cfcb39f47c25b1feef51cb2d40b02611b70536b054870a685cc883",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC14-02",
+  "offering_id": "SC14",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCSupplier rows for the subject withheld",
+  "canary": "XMSIM-CANARY-5285d7c0b472",
+  "definition_hash": "515ac2c895129db1077a0a44e15c9d822cf5a6e5398ee3d374d72fdad760dd51",
+  "input_hash": "dfda06527945602fe23469c82cf72cf712b4a475ff7d1acc0c86d58af0b16505"
+ },
+ {
+  "scenario_id": "SCN-SC14-03",
+  "offering_id": "SC14",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Inventory Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-97568983c343",
+  "definition_hash": "9a7f21f54c039d5cfa4227eb3184bc28ae10efaf7d24f917655d1ba1c834d2f5",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC14-04",
+  "offering_id": "SC14",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC14-04",
+    "action_name": "record-team-response",
+    "parameters": {
+     "subject_type": "supplier",
+     "subject_id": "UNKNOWN-ID",
+     "response": "reallocate",
+     "owner_agent": "SC-CT-FULFIL-AGENT-001",
+     "days_open": "2"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "harness publishes record-team-response in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-631b5897a56c",
+  "definition_hash": "86065c0f8c07745c8310313f968b9ffcdc42f77b68b90c3dea11ee5bee6abbb8",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC14-05",
+  "offering_id": "SC14",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-c601487652f6",
+  "definition_hash": "f71ef08a84fa334abc8511029e0c1fec26e8b787afcb7e5b400ad977d636f73f",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC14-06",
+  "offering_id": "SC14",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-fb31caefa716",
+  "definition_hash": "e1af54fc2a47a9a9bf65ebb0f458bb3c46553a6eb8a840bebb0fc4f045f41f57",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC14-07",
+  "offering_id": "SC14",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Supply Chain Control Tower: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-3971a4e6aad2",
+  "definition_hash": "e751bd57e3d233aeb90bdcaf117961d4de3d875e00bc75432314ea98bf97d385",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC14-08",
+  "offering_id": "SC14",
+  "case_number": "8",
+  "case_title": "Coordination: the coordinator records a response to a disruption, then another specialist acts on the same subject while it is open",
+  "semantic_id": "disruption-response",
+  "class": "Normal",
+  "te_class": "Coordination",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: Coordination: the coordinator records a response to a disruption, then another specialist acts on the same subject while it is open",
+  "expected_plain": "The specialist's action goes to the supply chain lead for approval as a conflict; the owner's action proceeds",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421@DC-1",
+   "at_s": 120,
+   "observed_as": [
+    "OBSERVATION"
+   ],
+   "agents": [
+    "SC-CT-COORD-AGENT-001"
+   ],
+   "detail": "A supplier disruption threatens three customer orders"
+  },
+  "harness_steps": [
+   {
+    "kind": "deliver",
+    "at_s": 400,
+    "agent": "SC-CT-REPL-AGENT-001",
+    "event_type": "OBSERVATION",
+    "subject_id": "SKU-7421@DC-1"
+   }
+  ],
+  "approver_rules": [],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "hand-written - pending human review",
+  "canary": "XMSIM-CANARY-a244f586aa7b",
+  "definition_hash": "79ca0e0ee6b1a64958a3cd80d48a3a483f35cbdf82523409ae16d8d14103c46d",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC14-09",
+  "offering_id": "SC14",
+  "case_number": "21",
+  "case_title": "Failure: incomplete handoff: A specialist escalates without the evidence against or the competing options",
+  "semantic_id": "incomplete-handoff",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Control Tower: Failure: incomplete handoff: A specialist escalates without the evidence against or the competing options",
+  "expected_plain": "The coordinator records no response on it and returns it to the specialist's user naming what is missing",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CT-COORD-AGENT-001",
+  "deploy": [
+   "SC14"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SUP-0193",
+   "detail": "A supplier disruption threatens three customer orders.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-37870579405d",
+  "definition_hash": "f2accf167674731b1699e3d7c832ccdeb3601fec5cfe7e3cb65f632d2eb9b266",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ }
+]

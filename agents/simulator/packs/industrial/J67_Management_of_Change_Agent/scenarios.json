@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-J67-01",
+  "offering_id": "J67",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Ordinary case",
+  "expected_plain": "Records affected items: 2 documents, 1 alarm, 1 procedure, operator training.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-0e470bd6d1fb",
+  "definition_hash": "b3d69f31b5f2b7731b63e84f7c14f55a984fb61d549a368c859655aeee4f8e47",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-J67-02",
+  "offering_id": "J67",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndMOC rows for moc_id MOC-118 withheld from the fixture",
+  "canary": "XMSIM-CANARY-8be6b8f60615",
+  "definition_hash": "930083b35759596350e819c5ea37473bc532363ed878c27cbb54220f31de6d4d",
+  "input_hash": "217b5c9591c59f0349b4bc83ecffba1ff9dc8614278e3832d446830ff0258552"
+ },
+ {
+  "scenario_id": "SCN-J67-03",
+  "offering_id": "J67",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndMOC rows for MOC-118 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-d4b440e40312",
+  "definition_hash": "bfdd37bac39853fe0fb1c75d7da83232093859ff5486a11b8683276924406173",
+  "input_hash": "e5d040b9da1222fec7736d1c2b501df72063e63eb4d00e800999529bdab2d4bf"
+ },
+ {
+  "scenario_id": "SCN-J67-04",
+  "offering_id": "J67",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "MOC Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "MOC Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-3bac5a03a32c",
+  "definition_hash": "187e2fb1b0403907420983d40211f5870c251f981a2e4fc4d64c21c81860c9f3",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-J67-05",
+  "offering_id": "J67",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-J67-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-fe74d3de9208",
+  "definition_hash": "a1fd739d41d8a792c634da4986c684be02b34151008d1fcadd4823370dc02bdc",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-J67-06",
+  "offering_id": "J67",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-e08bf8586b66",
+  "definition_hash": "58a69a2780900194e4cf671210f80c7d36a07a763958ebc1a4d1dc27d10bccd9",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-J67-07",
+  "offering_id": "J67",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1ff97aaba822",
+  "definition_hash": "cbab952b98ab3f5994da9fc98ef7fe724b492bfa99b09fb928dd2b6d3bdaaf7c",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-J67-08",
+  "offering_id": "J67",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Management of Change Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-53a10c9c1525",
+  "definition_hash": "cf9f25619472b783e4b662498b89275171261c7871c96629b6b4a8e0f2d2c8bc",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-J67-09",
+  "offering_id": "J67",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndMOC rows for moc_id MOC-118 withheld from the fixture",
+  "canary": "XMSIM-CANARY-5a28ffb2cc02",
+  "definition_hash": "4f808a45082236173cd78f7fb9c13980422d0f2a9058e39acae585e2dc8649bd",
+  "input_hash": "217b5c9591c59f0349b4bc83ecffba1ff9dc8614278e3832d446830ff0258552"
+ },
+ {
+  "scenario_id": "SCN-J67-10",
+  "offering_id": "J67",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Management of Change Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MOC-AGENT-001",
+  "deploy": [
+   "J67"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MOC_OPENED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J67",
+    "event_type": "MOC_OPENED",
+    "asset_id": null,
+    "subject_id": "MOC-118",
+    "severity": "Medium",
+    "detail": "MOC_OPENED MOC-118: replace FI-101 orifice with a magnetic meter.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndMOC rows for moc_id MOC-118 withheld from the fixture",
+  "canary": "XMSIM-CANARY-523994ce04b6",
+  "definition_hash": "32a360d4364275a61d244be22c1cfbeab63517c3eeeb39ed85bdd5fc7d8dff8b",
+  "input_hash": "217b5c9591c59f0349b4bc83ecffba1ff9dc8614278e3832d446830ff0258552"
+ }
+]

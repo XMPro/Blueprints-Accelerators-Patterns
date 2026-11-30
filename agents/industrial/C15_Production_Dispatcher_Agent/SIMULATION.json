@@ -1,0 +1,190 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "C15",
+  "package": "C15_Production_Dispatcher_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-DISP-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "SCHEDULE_BREAK",
+      "meaning": "Downtime, a quality hold or a rush order broke the schedule."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-DISP-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Production Order Lookup",
+      "id": "TOOL-IND-022-PRODUCTION-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionOrderLookup",
+      "table": "dbo.IndProductionOrder",
+      "columns": "order_id, line_id, material_id, qty, done_qty, status, due_utc, priority, routing_id, released_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Schedule Lookup",
+      "id": "TOOL-IND-021-SCHEDULE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ScheduleLookup",
+      "table": "dbo.IndScheduleWindow",
+      "columns": "window_id, area, line_id, window_type, starts_utc, ends_utc, status, agreed_by, note",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Production Lookup",
+      "id": "TOOL-IND-013-PRODUCTION-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionLookup",
+      "table": "dbo.IndProductionHour",
+      "columns": "line_id, hour_utc, order_id, planned_qty, actual_qty, good_qty, run_minutes, planned_minutes",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Production Master Data Lookup",
+      "id": "TOOL-IND-044-PRODUCTION-MASTER-DATA-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionMasterDataLookup",
+      "table": "dbo.IndMaterialMaster",
+      "columns": "material_id, description, routing_id, recipe_id, inspection_plan_id, bom_complete, last_changed_utc, issues",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Changeover Lookup",
+      "id": "TOOL-IND-046-CHANGEOVER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ChangeoverLookup",
+      "table": "dbo.IndChangeover",
+      "columns": "changeover_id, from_material, to_material, standard_min, actual_min, started_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Quality Lookup",
+      "id": "TOOL-IND-017-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_QualityLookup",
+      "table": "dbo.IndQualityResult",
+      "columns": "result_id, lot_id, order_id, characteristic, value, result, defect_class, inspected_utc, inspector",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "propose-reschedule",
+      "id": "ACTION-IND-021-PROPOSE-RESCHEDULE",
+      "authority": "APPROVAL",
+      "approver": "Scheduler"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead",
+    "Scheduler"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-C15-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-C15-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-C15-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-C15-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-C15-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-C15-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-C15-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-C15-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-C15-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-C15-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-C15-11",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

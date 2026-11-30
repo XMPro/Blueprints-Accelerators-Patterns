@@ -1,0 +1,186 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "R8",
+  "package": "R8_Transient_Operations_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-TRANOP-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "MODE_CHANGE",
+      "meaning": "An asset's operating mode changed (startup, shutdown, transient, normal)."
+    },
+    {
+      "event": "PROCEDURE_STEP",
+      "meaning": "A procedure step was started, completed or held."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-TRANOP-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Procedure Run Lookup",
+      "id": "TOOL-IND-039-PROCEDURE-RUN-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProcedureRunLookup",
+      "table": "dbo.IndProcedureRun",
+      "columns": "run_id, procedure_id, asset_id, status, current_step, started_utc, started_by, step_log",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Procedure Lookup",
+      "id": "TOOL-IND-038-PROCEDURE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProcedureLookup",
+      "table": "dbo.IndProcedure",
+      "columns": "procedure_id, title, mode, asset_class, auto_start_allowed, steps_json, version",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Safety State Lookup",
+      "id": "TOOL-IND-036-SAFETY-STATE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SafetyStateLookup",
+      "table": "dbo.IndSafetyState",
+      "columns": "tag_id, zone, trend, minutes_to_limit, safety_function_active, updated_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Operating Limit Lookup",
+      "id": "TOOL-IND-004-OPERATING-LIMIT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_OperatingLimitLookup",
+      "table": "dbo.IndOperatingLimit",
+      "columns": "limit_id, tag_id, limit_type, low_value, high_value, max_step, source, approved_by, approved_utc",
+      "also_reads": null,
+      "written_by": null
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "record-procedure-step",
+      "id": "ACTION-IND-014-RECORD-PROCEDURE-STEP",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-R8-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-R8-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R8-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R8-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R8-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R8-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R8-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R8-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R8-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R8-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

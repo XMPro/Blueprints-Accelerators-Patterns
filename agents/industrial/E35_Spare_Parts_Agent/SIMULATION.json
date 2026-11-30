@@ -1,0 +1,184 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "E35",
+  "package": "E35_Spare_Parts_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-SPARES-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "PART_SHORT",
+      "meaning": "A spare part fell below its minimum or a reservation cannot be met."
+    },
+    {
+      "event": "WO_PLANNED",
+      "meaning": "A work order has a job plan and is ready to schedule."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-SPARES-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Spare Part Lookup",
+      "id": "TOOL-IND-019-SPARE-PART-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SparePartLookup",
+      "table": "dbo.IndSparePart",
+      "columns": "part_id, description, on_hand, reserved, available, location, lead_time_days, is_critical, min_stock, unit_cost",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "reserve-part",
+      "id": "ACTION-IND-018-RESERVE-PART",
+      "authority": "BOUNDED",
+      "approver": "Stores"
+    },
+    {
+      "name": "request-part-reorder",
+      "id": "ACTION-IND-019-REQUEST-PART-REORDER",
+      "authority": "APPROVAL",
+      "approver": "Stores"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead",
+    "Stores"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": true,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-E35-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-E35-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-E35-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-E35-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-E35-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-E35-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-E35-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-E35-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-E35-09",
+      "acceptance_case": "9",
+      "title": "Safety state",
+      "semantic_id": "safety-hold",
+      "class": "Safety"
+    },
+    {
+      "scenario_id": "SCN-E35-10",
+      "acceptance_case": "9b",
+      "title": "Late safety state",
+      "semantic_id": "late-safety-hold",
+      "class": "Safety"
+    },
+    {
+      "scenario_id": "SCN-E35-11",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-E35-12",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-E35-13",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

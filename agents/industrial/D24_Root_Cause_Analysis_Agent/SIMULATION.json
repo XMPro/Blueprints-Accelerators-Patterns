@@ -1,0 +1,271 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "D24",
+  "package": "D24_Root_Cause_Analysis_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-RCA-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "FAILURE",
+      "meaning": "A failure was recorded on an asset."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-RCA-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Failure History Lookup",
+      "id": "TOOL-IND-009-FAILURE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureHistoryLookup",
+      "table": "dbo.IndFailure",
+      "columns": "failure_id, failure_mode, cause, downtime_hours, repair_cost, fixed_by_wo, failed_utc, fix_summary",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Event Lookup",
+      "id": "TOOL-IND-006-EVENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_EventLookup",
+      "table": "dbo.IndEvent",
+      "columns": "event_id, event_type, event_utc, severity, detail, source, data_quality",
+      "also_reads": null,
+      "written_by": "service adapter"
+    },
+    {
+      "name": "Tag Trend Summary",
+      "id": "TOOL-IND-003-TAG-TREND-SUMMARY",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagTrendSummary",
+      "table": "dbo.IndTagHourly",
+      "columns": "tag_id, hour_utc, min_value, max_value, avg_value, samples",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Operator Log Lookup",
+      "id": "TOOL-IND-029-OPERATOR-LOG-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_OperatorLogLookup",
+      "table": "dbo.IndOperatorLog",
+      "columns": "log_id, area, shift, author, entry, logged_utc, linked_event",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Lesson Lookup",
+      "id": "TOOL-IND-037-LESSON-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_LessonLookup",
+      "table": "dbo.IndLesson",
+      "columns": "lesson_id, asset_class, asset_id, title, lesson, source_ref, created_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    },
+    {
+      "name": "Pattern Check Lookup",
+      "id": "TOOL-IND-083-PATTERN-CHECK-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PatternCheckLookup",
+      "table": "dbo.IndPatternCheck",
+      "columns": "check_id, subject_id, check_type, group_key, observed, base_rate, result, detail, sources, window_start_utc, window_end_utc, calculated_utc",
+      "also_reads": null,
+      "written_by": "service adapter pattern_checks"
+    },
+    {
+      "name": "Source Freshness Lookup",
+      "id": "TOOL-IND-088-SOURCE-FRESHNESS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SourceFreshnessLookup",
+      "table": "dbo.IndSourceFeed",
+      "columns": "source_id, system_name, data_kind, expected_every_min, last_arrived_utc, age_minutes, last_rows, status",
+      "also_reads": null,
+      "written_by": "simulated external system"
+    }
+  ],
+  "actions": [
+    {
+      "name": "publish-report",
+      "id": "ACTION-IND-003-PUBLISH-REPORT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-lesson",
+      "id": "ACTION-IND-007-RECORD-LESSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter",
+    "service adapter documents",
+    "service adapter pattern_checks"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-D24-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-D24-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D24-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D24-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D24-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D24-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-11",
+      "acceptance_case": "23",
+      "title": "Failure: figure without a source",
+      "semantic_id": "unsourced-figure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D24-12",
+      "acceptance_case": "24",
+      "title": "Edge: misaligned clocks",
+      "semantic_id": "misaligned-clocks",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-13",
+      "acceptance_case": "25",
+      "title": "Edge: two-way tie",
+      "semantic_id": "two-way-tie",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-14",
+      "acceptance_case": "26",
+      "title": "Edge: earlier fix undone",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-15",
+      "acceptance_case": "27",
+      "title": "Edge: crew clustering",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-16",
+      "acceptance_case": "28",
+      "title": "Edge: checks that could not run",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D24-17",
+      "acceptance_case": "29",
+      "title": "Edge: kill test",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

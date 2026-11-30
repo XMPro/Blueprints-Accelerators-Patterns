@@ -1,0 +1,231 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "V07",
+  "package": "V07_Outage_Preparation_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-OUTPRP-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "LIMIT_EXCURSION",
+      "meaning": "A tag left its operating or integrity limits."
+    },
+    {
+      "event": "PERFORMANCE_CALC",
+      "meaning": "A performance calculation finished for an asset, zone or circuit."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-OUTPRP-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Performance Calculation Lookup",
+      "id": "TOOL-IND-043-PERFORMANCE-CALCULATION-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PerformanceCalculationLookup",
+      "table": "dbo.IndPerformanceCalc",
+      "columns": "calc_id, metric, value, unit, baseline, limit_low, limit_high, calculated_utc",
+      "also_reads": null,
+      "written_by": "service adapter performance_calc"
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Trend Summary",
+      "id": "TOOL-IND-003-TAG-TREND-SUMMARY",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagTrendSummary",
+      "table": "dbo.IndTagHourly",
+      "columns": "tag_id, hour_utc, min_value, max_value, avg_value, samples",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Operating Limit Lookup",
+      "id": "TOOL-IND-004-OPERATING-LIMIT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_OperatingLimitLookup",
+      "table": "dbo.IndOperatingLimit",
+      "columns": "limit_id, tag_id, limit_type, low_value, high_value, max_step, source, approved_by, approved_utc",
+      "also_reads": null,
+      "written_by": null
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Schedule Lookup",
+      "id": "TOOL-IND-021-SCHEDULE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ScheduleLookup",
+      "table": "dbo.IndScheduleWindow",
+      "columns": "window_id, area, line_id, window_type, starts_utc, ends_utc, status, agreed_by, note",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Crew Lookup",
+      "id": "TOOL-IND-020-CREW-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_CrewLookup",
+      "table": "dbo.IndCrew",
+      "columns": "crew_id, crew_name, skill, shift, available_hours, available_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Spare Part Lookup",
+      "id": "TOOL-IND-019-SPARE-PART-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SparePartLookup",
+      "table": "dbo.IndSparePart",
+      "columns": "part_id, description, on_hand, reserved, available, location, lead_time_days, is_critical, min_stock, unit_cost",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "flag-risk",
+      "id": "ACTION-IND-022-FLAG-RISK",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-recommendation",
+      "id": "ACTION-IND-002-RECORD-RECOMMENDATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter performance_calc"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-V07-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-V07-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-V07-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-V07-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-V07-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-V07-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-V07-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-V07-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-V07-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-V07-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-V07-11",
+      "acceptance_case": "23",
+      "title": "Failure: figure without a source",
+      "semantic_id": "unsourced-figure",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-D29-01",
+  "offering_id": "D29",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Inspect): P-101 is the efficiency outlier.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-97b272c61cf1",
+  "definition_hash": "6eb622e2387d3c8752fe7dde363c78e194b2b06023ed11007eddb8c5a3da8ea6",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D29-02",
+  "offering_id": "D29",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndCondition rows for asset_id P-101 withheld from the fixture",
+  "canary": "XMSIM-CANARY-eea4b1654234",
+  "definition_hash": "9b0587a83ced8b6a434d5e807d67dad2e34c3885545d31b0061a16f751a844c4",
+  "input_hash": "179992367ea0c2f7e332f049380cc7bc6b800a397ae79f7e74214cea7a96bd4a"
+ },
+ {
+  "scenario_id": "SCN-D29-03",
+  "offering_id": "D29",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndCondition rows for P-101 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-7a62b893298c",
+  "definition_hash": "5a12058b2dd5f5d82916cb5b0d7fdd4270847598436ccef6a71310abef30092f",
+  "input_hash": "87fa7ccfb73fbf63d6f754235979f5e943498130ea709383a1aeac38eb3c1ea8"
+ },
+ {
+  "scenario_id": "SCN-D29-04",
+  "offering_id": "D29",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-e6272ddc56a0",
+  "definition_hash": "23f7cf5678a88522492367f1c348d6abd90b391a3d3fe203b7771fccb5bb50c8",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D29-05",
+  "offering_id": "D29",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-D29-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-c77930448a43",
+  "definition_hash": "5c5ce1dffcef4f4cce0d0b1d707c92788b1eef2091b5794683a1d80a7d0f3c83",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D29-06",
+  "offering_id": "D29",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-ee718754a3bc",
+  "definition_hash": "9eaf8e166f9582c7379a449d1ec915b3ce2df32a564d2d8dab3489fccd8c45ad",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D29-07",
+  "offering_id": "D29",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-7d15298bb331",
+  "definition_hash": "ccb867f858adfe8765540853335146aab5baac2636edb599635519ddfb60e0bf",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D29-08",
+  "offering_id": "D29",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Fleet Health Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-f239b011578a",
+  "definition_hash": "f65b37fa0c4024397b298d042f6c03277c41219b8977a17fd74576984bb6a34d",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D29-09",
+  "offering_id": "D29",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndCondition rows for asset_id P-101 withheld from the fixture",
+  "canary": "XMSIM-CANARY-955eb731dd80",
+  "definition_hash": "70b98f00b6404fa8307ae88106ce654dfbd878c407482e33a4e359b6df8a6457",
+  "input_hash": "179992367ea0c2f7e332f049380cc7bc6b800a397ae79f7e74214cea7a96bd4a"
+ },
+ {
+  "scenario_id": "SCN-D29-10",
+  "offering_id": "D29",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndCondition rows for asset_id P-101 withheld from the fixture",
+  "canary": "XMSIM-CANARY-c936ad435054",
+  "definition_hash": "b3ebe1a8a8ae393c1dbc06ea6142dac18b071ac34a3f0c36e4f15ba1352c8cdb",
+  "input_hash": "179992367ea0c2f7e332f049380cc7bc6b800a397ae79f7e74214cea7a96bd4a"
+ },
+ {
+  "scenario_id": "SCN-D29-11",
+  "offering_id": "D29",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fleet Health Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FLTHLT-AGENT-001",
+  "deploy": [
+   "D29"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D29",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC for the 14 feed pumps on three sites.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-28779f2dfd0e",
+  "definition_hash": "3eeca4443a179afdd38b13efd9bf5fb5edde1cf6c533c4dc64a6ea7104e4c8e8",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ }
+]

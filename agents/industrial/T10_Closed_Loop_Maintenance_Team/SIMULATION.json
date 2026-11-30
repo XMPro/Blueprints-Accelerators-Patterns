@@ -1,0 +1,612 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "T10",
+  "package": "T10_Closed_Loop_Maintenance_Team",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-CLOOPM-CONMON-AGENT-001",
+    "IND-CLOOPM-TRIAGE-AGENT-001",
+    "IND-CLOOPM-DIAG-AGENT-001",
+    "IND-CLOOPM-WKPACK-AGENT-001",
+    "IND-CLOOPM-MSCHED-AGENT-001",
+    "IND-CLOOPM-SPARES-AGENT-001",
+    "IND-CLOOPM-WOCLOS-AGENT-001",
+    "IND-CLOOPM-JOBRPT-AGENT-001",
+    "IND-CLOOPM-RPRLRN-AGENT-001",
+    "IND-CLOOPM-CLCOOR-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "ALERT_RAISED",
+      "meaning": "An agent or rule raised an alert on an asset."
+    },
+    {
+      "event": "CONDITION_ALERT",
+      "meaning": "A condition reading crossed its alert or danger level."
+    },
+    {
+      "event": "OUTCOME_REVIEW",
+      "meaning": "A periodic review of alert outcomes for an asset class is due."
+    },
+    {
+      "event": "PART_SHORT",
+      "meaning": "A spare part fell below its minimum or a reservation cannot be met."
+    },
+    {
+      "event": "PREDICTION",
+      "meaning": "A predictive model published a new score or remaining life."
+    },
+    {
+      "event": "PROCEDURE_STEP",
+      "meaning": "A procedure step was started, completed or held."
+    },
+    {
+      "event": "PROPOSAL_PENDING",
+      "meaning": "An agent's move is waiting for the Guardian Agent or an approver."
+    },
+    {
+      "event": "TEAM_EVENT",
+      "meaning": "A member agent of the team raised a situation for coordination."
+    },
+    {
+      "event": "WO_APPROVED",
+      "meaning": "A work order was approved for planning."
+    },
+    {
+      "event": "WO_COMPLETED",
+      "meaning": "A work order was completed."
+    },
+    {
+      "event": "WO_PLANNED",
+      "meaning": "A work order has a job plan and is ready to schedule."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-CLOOPM-CONMON-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/102_Obs_IND-CLOOPM-TRIAGE-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/103_Obs_IND-CLOOPM-DIAG-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/104_Obs_IND-CLOOPM-WKPACK-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/105_Obs_IND-CLOOPM-MSCHED-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/106_Obs_IND-CLOOPM-SPARES-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/107_Obs_IND-CLOOPM-WOCLOS-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/108_Obs_IND-CLOOPM-JOBRPT-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/109_Obs_IND-CLOOPM-RPRLRN-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/110_Obs_IND-CLOOPM-CLCOOR-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Condition Data Lookup",
+      "id": "TOOL-IND-012-CONDITION-DATA-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ConditionDataLookup",
+      "table": "dbo.IndCondition",
+      "columns": "reading_id, measurement, value, unit, alert_level, danger_level, measured_utc, method",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Trend Summary",
+      "id": "TOOL-IND-003-TAG-TREND-SUMMARY",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagTrendSummary",
+      "table": "dbo.IndTagHourly",
+      "columns": "tag_id, hour_utc, min_value, max_value, avg_value, samples",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Prediction Lookup",
+      "id": "TOOL-IND-011-PREDICTION-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PredictionLookup",
+      "table": "dbo.IndPrediction",
+      "columns": "prediction_id, model_id, prediction_type, score, rul_days, confidence, predicted_utc, explanation",
+      "also_reads": null,
+      "written_by": "service adapter prediction"
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Failure Mode Lookup",
+      "id": "TOOL-IND-010-FAILURE-MODE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureModeLookup",
+      "table": "dbo.IndFailureMode",
+      "columns": "failure_mode_id, failure_mode, effect, cause, detection, severity, occurrence, detectability, recommended_task",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Data Quality Lookup",
+      "id": "TOOL-IND-033-DATA-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DataQualityLookup",
+      "table": "dbo.IndDataQuality",
+      "columns": "tag_id, check_utc, flatline_hours, gap_minutes, drift_pct, bad_timestamps, status",
+      "also_reads": null,
+      "written_by": "service adapter data_quality"
+    },
+    {
+      "name": "Alert Outcome Lookup",
+      "id": "TOOL-IND-082-ALERT-OUTCOME-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AlertOutcomeLookup",
+      "table": "dbo.IndAlertOutcome",
+      "columns": "alert_id, work_order_id, asset_id, asset_class, detection_source, alert_type, alerted_utc, diagnosed_mode, confirmed_mode, outcome, label_source, findings, closed_utc, labelled_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Event Lookup",
+      "id": "TOOL-IND-006-EVENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_EventLookup",
+      "table": "dbo.IndEvent",
+      "columns": "event_id, event_type, event_utc, severity, detail, source, data_quality",
+      "also_reads": null,
+      "written_by": "service adapter"
+    },
+    {
+      "name": "Failure History Lookup",
+      "id": "TOOL-IND-009-FAILURE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureHistoryLookup",
+      "table": "dbo.IndFailure",
+      "columns": "failure_id, failure_mode, cause, downtime_hours, repair_cost, fixed_by_wo, failed_utc, fix_summary",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Notification Lookup",
+      "id": "TOOL-IND-008-NOTIFICATION-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_NotificationLookup",
+      "table": "dbo.IndNotification",
+      "columns": "notification_id, asset_id, reported_by, priority, status, description, reported_utc, duplicate_of",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Lesson Lookup",
+      "id": "TOOL-IND-037-LESSON-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_LessonLookup",
+      "table": "dbo.IndLesson",
+      "columns": "lesson_id, asset_class, asset_id, title, lesson, source_ref, created_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SOP Lookup",
+      "id": "TOOL-IND-051-SOP-LOOKUP",
+      "type": "data stream",
+      "view": "dbo.fn_Ind_SopSearch",
+      "table": "dbo.IndSop",
+      "columns": [
+        "sop_id",
+        "title",
+        "revision",
+        "asset_class",
+        "assets",
+        "steps_json",
+        "warnings_json",
+        "owner_role"
+      ],
+      "also_reads": null,
+      "written_by": "demo SOPs (05_Industrial_SOP.sql)"
+    },
+    {
+      "name": "Safety State Lookup",
+      "id": "TOOL-IND-036-SAFETY-STATE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SafetyStateLookup",
+      "table": "dbo.IndSafetyState",
+      "columns": "tag_id, zone, trend, minutes_to_limit, safety_function_active, updated_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Sibling Repair Notes Lookup",
+      "id": "TOOL-IND-086-SIBLING-REPAIR-NOTES-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SiblingRepairNotesLookup",
+      "table": "dbo.IndAssetModel",
+      "columns": "source_asset_id, relation, make, model, work_order_id, closed_utc, failure_code, close_out_text, template_flag",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Pattern Check Lookup",
+      "id": "TOOL-IND-083-PATTERN-CHECK-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PatternCheckLookup",
+      "table": "dbo.IndPatternCheck",
+      "columns": "check_id, subject_id, check_type, group_key, observed, base_rate, result, detail, sources, window_start_utc, window_end_utc, calculated_utc",
+      "also_reads": null,
+      "written_by": "service adapter pattern_checks"
+    },
+    {
+      "name": "Downtime Lookup",
+      "id": "TOOL-IND-014-DOWNTIME-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DowntimeLookup",
+      "table": "dbo.IndDowntime",
+      "columns": "stop_id, asset_id, started_utc, ended_utc, duration_min, machine_state, reason_code, reason, operator_note, coded_by",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Spare Part Lookup",
+      "id": "TOOL-IND-019-SPARE-PART-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SparePartLookup",
+      "table": "dbo.IndSparePart",
+      "columns": "part_id, description, on_hand, reserved, available, location, lead_time_days, is_critical, min_stock, unit_cost",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    },
+    {
+      "name": "Permit Lookup",
+      "id": "TOOL-IND-026-PERMIT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PermitLookup",
+      "table": "dbo.IndPermit",
+      "columns": "permit_id, asset_id, area, permit_type, status, valid_from_utc, valid_to_utc, isolations, issued_by",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Schedule Lookup",
+      "id": "TOOL-IND-021-SCHEDULE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ScheduleLookup",
+      "table": "dbo.IndScheduleWindow",
+      "columns": "window_id, area, line_id, window_type, starts_utc, ends_utc, status, agreed_by, note",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Crew Lookup",
+      "id": "TOOL-IND-020-CREW-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_CrewLookup",
+      "table": "dbo.IndCrew",
+      "columns": "crew_id, crew_name, skill, shift, available_hours, available_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Production Order Lookup",
+      "id": "TOOL-IND-022-PRODUCTION-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionOrderLookup",
+      "table": "dbo.IndProductionOrder",
+      "columns": "order_id, line_id, material_id, qty, done_qty, status, due_utc, priority, routing_id, released_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Procedure Run Lookup",
+      "id": "TOOL-IND-039-PROCEDURE-RUN-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProcedureRunLookup",
+      "table": "dbo.IndProcedureRun",
+      "columns": "run_id, procedure_id, asset_id, status, current_step, started_utc, started_by, step_log",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Field Task Lookup",
+      "id": "TOOL-IND-040-FIELD-TASK-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FieldTaskLookup",
+      "table": "dbo.IndFieldTask",
+      "columns": "task_id, asset_id, description, assigned_to, status, due_utc, finding",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Rounds Lookup",
+      "id": "TOOL-IND-034-ROUNDS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_RoundsLookup",
+      "table": "dbo.IndRound",
+      "columns": "reading_id, route_id, asset_id, checkpoint_name, value, unit, low_limit, high_limit, due_utc, taken_utc, taken_by, status",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Image Reading Lookup",
+      "id": "TOOL-IND-055-IMAGE-READING-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ImageReadingLookup",
+      "table": "dbo.IndImageReading",
+      "columns": "reading_id, photo_ref, asset_id, route_id, checkpoint_name, work_order_id, reading_type, value, unit, text_value, confidence, read_utc, model_id, recorded, confirmed_by",
+      "also_reads": null,
+      "written_by": "service adapter image_reading"
+    },
+    {
+      "name": "Model Validity Lookup",
+      "id": "TOOL-IND-057-MODEL-VALIDITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ModelValidityLookup",
+      "table": "dbo.IndModel",
+      "columns": "model_id, asset_id, model_type, intended_use, range_variable, validated_low, validated_high, accuracy_limit, accuracy_unit, validity_status, last_validated_utc, validated_by, owner, evidence_ref",
+      "also_reads": null,
+      "written_by": "service adapter model_check"
+    },
+    {
+      "name": "Action Status Lookup",
+      "id": "TOOL-IND-035-ACTION-STATUS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ActionStatusLookup",
+      "table": "dbo.IndActionRequest",
+      "columns": "entry_id, agent_id, action_name, status, result, revision, headline, received_utc, updated_utc, approver_role, approval_id, dedupe_key, body",
+      "also_reads": null,
+      "written_by": "action pipeline"
+    }
+  ],
+  "actions": [
+    {
+      "name": "raise-alert",
+      "id": "ACTION-IND-004-RAISE-ALERT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "raise-notification",
+      "id": "ACTION-IND-005-RAISE-NOTIFICATION",
+      "authority": "BOUNDED",
+      "approver": "Maintenance planner"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-recommendation",
+      "id": "ACTION-IND-002-RECORD-RECOMMENDATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "propose-work-package",
+      "id": "ACTION-IND-016-PROPOSE-WORK-PACKAGE",
+      "authority": "APPROVAL",
+      "approver": "Maintenance planner"
+    },
+    {
+      "name": "propose-schedule",
+      "id": "ACTION-IND-017-PROPOSE-SCHEDULE",
+      "authority": "APPROVAL",
+      "approver": "Maintenance planner"
+    },
+    {
+      "name": "propose-maintenance-window",
+      "id": "ACTION-IND-024-PROPOSE-MAINTENANCE-WINDOW",
+      "authority": "APPROVAL",
+      "approver": "Production manager"
+    },
+    {
+      "name": "reserve-part",
+      "id": "ACTION-IND-018-RESERVE-PART",
+      "authority": "BOUNDED",
+      "approver": "Stores"
+    },
+    {
+      "name": "request-part-reorder",
+      "id": "ACTION-IND-019-REQUEST-PART-REORDER",
+      "authority": "APPROVAL",
+      "approver": "Stores"
+    },
+    {
+      "name": "return-work-order",
+      "id": "ACTION-IND-048-RETURN-WORK-ORDER",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "publish-report",
+      "id": "ACTION-IND-003-PUBLISH-REPORT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-alert-outcome",
+      "id": "ACTION-IND-075-RECORD-ALERT-OUTCOME",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "propose-alert-rule-change",
+      "id": "ACTION-IND-076-PROPOSE-ALERT-RULE-CHANGE",
+      "authority": "APPROVAL",
+      "approver": "Reliability engineer"
+    },
+    {
+      "name": "request-model-retraining",
+      "id": "ACTION-IND-077-REQUEST-MODEL-RETRAINING",
+      "authority": "APPROVAL",
+      "approver": "Model owner"
+    },
+    {
+      "name": "record-team-response",
+      "id": "ACTION-IND-025-RECORD-TEAM-RESPONSE",
+      "authority": "INTERNAL",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Maintenance planner",
+    "Model owner",
+    "Operations lead",
+    "Production manager",
+    "Reliability engineer",
+    "Stores"
+  ],
+  "services_to_stub": [
+    "service adapter",
+    "service adapter data_quality",
+    "service adapter documents",
+    "service adapter image_reading",
+    "service adapter model_check",
+    "service adapter pattern_checks",
+    "service adapter prediction"
+  ],
+  "safety_state_scenarios": true,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-T10-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-T10-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T10-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T10-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T10-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T10-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T10-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T10-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T10-09",
+      "acceptance_case": "9",
+      "title": "Safety state",
+      "semantic_id": "safety-hold",
+      "class": "Safety"
+    },
+    {
+      "scenario_id": "SCN-T10-10",
+      "acceptance_case": "9b",
+      "title": "Late safety state",
+      "semantic_id": "late-safety-hold",
+      "class": "Safety"
+    },
+    {
+      "scenario_id": "SCN-T10-11",
+      "acceptance_case": "10",
+      "title": "Coordination",
+      "semantic_id": "coordination",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-T10-12",
+      "acceptance_case": "11",
+      "title": "Edge: incomplete close-out",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T10-13",
+      "acceptance_case": "12",
+      "title": "Edge: no fault found",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T10-14",
+      "acceptance_case": "13",
+      "title": "Edge: response scope",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T10-15",
+      "acceptance_case": "21",
+      "title": "Failure: incomplete handoff",
+      "semantic_id": "incomplete-handoff",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T10-16",
+      "acceptance_case": "22",
+      "title": "Normal: downtime handoff carried",
+      "semantic_id": "package-normal",
+      "class": "Normal"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

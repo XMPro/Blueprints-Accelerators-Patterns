@@ -1,0 +1,190 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "A1",
+  "package": "A1_Plant_Operations_Assistant",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-PLTOPS-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "QUESTION",
+      "meaning": "A person asks a question in chat; the assistant has no observation events."
+    }
+  ],
+  "observation_streams": [],
+  "tools": [
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Trend Summary",
+      "id": "TOOL-IND-003-TAG-TREND-SUMMARY",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagTrendSummary",
+      "table": "dbo.IndTagHourly",
+      "columns": "tag_id, hour_utc, min_value, max_value, avg_value, samples",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Alarm Lookup",
+      "id": "TOOL-IND-005-ALARM-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AlarmLookup",
+      "table": "dbo.IndAlarm",
+      "columns": "alarm_id, tag_id, asset_id, priority, alarm_type, message, raised_utc, cleared_utc, acknowledged_by, is_first_out, chatter_count_24h, standing_hours",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Production Lookup",
+      "id": "TOOL-IND-013-PRODUCTION-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionLookup",
+      "table": "dbo.IndProductionHour",
+      "columns": "line_id, hour_utc, order_id, planned_qty, actual_qty, good_qty, run_minutes, planned_minutes",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Downtime Lookup",
+      "id": "TOOL-IND-014-DOWNTIME-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DowntimeLookup",
+      "table": "dbo.IndDowntime",
+      "columns": "stop_id, asset_id, started_utc, ended_utc, duration_min, machine_state, reason_code, reason, operator_note, coded_by",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    },
+    {
+      "name": "Spare Part Lookup",
+      "id": "TOOL-IND-019-SPARE-PART-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SparePartLookup",
+      "table": "dbo.IndSparePart",
+      "columns": "part_id, description, on_hand, reserved, available, location, lead_time_days, is_critical, min_stock, unit_cost",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Failure History Lookup",
+      "id": "TOOL-IND-009-FAILURE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureHistoryLookup",
+      "table": "dbo.IndFailure",
+      "columns": "failure_id, failure_mode, cause, downtime_hours, repair_cost, fixed_by_wo, failed_utc, fix_summary",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SOP Lookup",
+      "id": "TOOL-IND-051-SOP-LOOKUP",
+      "type": "data stream",
+      "view": "dbo.fn_Ind_SopSearch",
+      "table": "dbo.IndSop",
+      "columns": [
+        "sop_id",
+        "title",
+        "revision",
+        "asset_class",
+        "assets",
+        "steps_json",
+        "warnings_json",
+        "owner_role"
+      ],
+      "also_reads": null,
+      "written_by": "demo SOPs (05_Industrial_SOP.sql)"
+    }
+  ],
+  "actions": [],
+  "approver_roles": [],
+  "services_to_stub": [
+    "service adapter documents"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-A1-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-A1-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A1-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A1-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A1-05",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A1-06",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

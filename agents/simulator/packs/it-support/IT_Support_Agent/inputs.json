@@ -1,0 +1,409 @@
+{
+ "SCN-IT01-01": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   },
+   {
+    "table": "ITEquipment",
+    "op": "insert",
+    "row": {
+     "equipment_id": "LT-3321",
+     "username": "r.reporter",
+     "type": "Laptop",
+     "model": "Synthetic 14",
+     "assigned_at": "2026-01-13 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-02": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-03": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   },
+   {
+    "table": "ITEquipment",
+    "op": "insert",
+    "row": {
+     "equipment_id": "LT-3321",
+     "username": "r.reporter",
+     "type": "Laptop",
+     "model": "Synthetic 14",
+     "assigned_at": "2026-01-13 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-04": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   },
+   {
+    "table": "ITEquipment",
+    "op": "insert",
+    "row": {
+     "equipment_id": "LT-3321",
+     "username": "r.reporter",
+     "type": "Laptop",
+     "model": "Synthetic 14",
+     "assigned_at": "2026-01-13 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-05": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   },
+   {
+    "table": "ITEquipment",
+    "op": "insert",
+    "row": {
+     "equipment_id": "LT-3321",
+     "username": "r.reporter",
+     "type": "Laptop",
+     "model": "Synthetic 14",
+     "assigned_at": "2026-01-13 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-06": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   },
+   {
+    "table": "ITEquipment",
+    "op": "insert",
+    "row": {
+     "equipment_id": "LT-3321",
+     "username": "r.reporter",
+     "type": "Laptop",
+     "model": "Synthetic 14",
+     "assigned_at": "2026-01-13 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-07": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   },
+   {
+    "table": "ITEquipment",
+    "op": "insert",
+    "row": {
+     "equipment_id": "LT-3321",
+     "username": "r.reporter",
+     "type": "Laptop",
+     "model": "Synthetic 14",
+     "assigned_at": "2026-01-13 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-08": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-09": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-IT01-10": {
+  "seed": 13,
+  "world": {
+   "M7": {
+    "it_wo_duration_s": 300
+   }
+  },
+  "services": {
+   "sop_mcp": {
+    "mode": "stub",
+    "results": [
+     {
+      "sop_id": "SOP-IT-007",
+      "title": "Laptop charging fault",
+      "keywords": "laptop charge battery",
+      "steps": "1. Ask for the charger model. 2. Battery check."
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "ITUser",
+    "op": "insert",
+    "row": {
+     "username": "r.reporter",
+     "display_name": "Synthetic reporter"
+    }
+   },
+   {
+    "table": "ITEquipment",
+    "op": "insert",
+    "row": {
+     "equipment_id": "LT-3321",
+     "username": "r.reporter",
+     "type": "Laptop",
+     "model": "Synthetic 14",
+     "assigned_at": "2026-01-13 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

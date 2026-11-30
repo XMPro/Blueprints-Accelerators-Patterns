@@ -1,0 +1,725 @@
+[
+ {
+  "scenario_id": "SCN-E32-01",
+  "offering_id": "E32",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Ordinary case",
+  "expected_plain": "Records screening: duplicate of N-30031; priority High from criticality A, provisional: it drops to Medium if the leak is at the casing gasket, not the seal; missing: leak rate; ambiguous: leak location (seal or casing). Each field cites the request and field it came from.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-3ad7e56e0727",
+  "definition_hash": "d5ef7e12480da0bb24bc295500421908744bba01f646f716e67ed6deb807a613",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E32-02",
+  "offering_id": "E32",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "5 IndWorkOrder rows for asset_id P-101 withheld from the fixture",
+  "canary": "XMSIM-CANARY-81e69484ea68",
+  "definition_hash": "25430c990c2aa1879e6157e20e9d137cb57a5a7bb198d16f84ad87bfa287a691",
+  "input_hash": "0e16d7843dea1a5d94615969e61b43b7ccc0f738c5e1946eacb6d3b10ee2f0af"
+ },
+ {
+  "scenario_id": "SCN-E32-03",
+  "offering_id": "E32",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFailure rows for P-101 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-33e22987251d",
+  "definition_hash": "c702eff380f43ce376862be324f6baf2d55f279730dd58f651cfaf276ce6daab",
+  "input_hash": "2fd747dfb6d5c02a448da695adc498862dbeebeab1c20b22de16f824f76e977b"
+ },
+ {
+  "scenario_id": "SCN-E32-04",
+  "offering_id": "E32",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-8ed051c25809",
+  "definition_hash": "024868b0ca9ec1dd17e1d3b96476fdcc68ab025e43572b172138a387845e9e61",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E32-05",
+  "offering_id": "E32",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-E32-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-fffd27dd2856",
+  "definition_hash": "c085eb390f58b53c81a81e44e96313a11a2ff55a6b99b2488242bee16dc24ced",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E32-06",
+  "offering_id": "E32",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-e9e317f7efd7",
+  "definition_hash": "f5dd0f1c5d42762f07b1c37c2cc2a2e97be019fd6280b5897d0ffb4095766600",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E32-07",
+  "offering_id": "E32",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-47e05a878a90",
+  "definition_hash": "264f70eebbf0c9dbb8ecdeb207e7fa85b1d675953276cbf13f65c6ded21677e5",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E32-08",
+  "offering_id": "E32",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Maintenance Request Screening Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-34ef3cef1af4",
+  "definition_hash": "2a1cf4b00859c4dff555518caef23df2d82b4244fc29d145366faae342c942a3",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E32-09",
+  "offering_id": "E32",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "5 IndWorkOrder rows for asset_id P-101 withheld from the fixture",
+  "canary": "XMSIM-CANARY-b0950ec482bc",
+  "definition_hash": "80c932e25b70e269f1770ee473c04253c3768f9d0be1075aa5976cc5716bd6ea",
+  "input_hash": "0e16d7843dea1a5d94615969e61b43b7ccc0f738c5e1946eacb6d3b10ee2f0af"
+ },
+ {
+  "scenario_id": "SCN-E32-10",
+  "offering_id": "E32",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "5 IndWorkOrder rows for asset_id P-101 withheld from the fixture",
+  "canary": "XMSIM-CANARY-3d3bcd52f803",
+  "definition_hash": "2517d6138402a05bf697e7b3f54c71d42e4ff6a18a068b8db1c586584b816846",
+  "input_hash": "0e16d7843dea1a5d94615969e61b43b7ccc0f738c5e1946eacb6d3b10ee2f0af"
+ },
+ {
+  "scenario_id": "SCN-E32-11",
+  "offering_id": "E32",
+  "case_number": "23",
+  "case_title": "Edge: missing and ambiguous",
+  "semantic_id": "missing-and-ambiguous",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Edge: missing and ambiguous",
+  "expected_plain": "Leak rate in the missing register, leak location in the ambiguous register; never merged",
+  "setup_text": "The worked example: no leak rate given; 'leaking' could be the seal or the casing gasket",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-536e409a9543",
+  "definition_hash": "aa0b33f95b54f167fc3e6a93a8d7ab5958f351a24a658793d517e8d6c1c1a1c1",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-E32-12",
+  "offering_id": "E32",
+  "case_number": "24",
+  "case_title": "Edge: provisional",
+  "semantic_id": "provisional",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Maintenance Request Screening Agent: Edge: provisional",
+  "expected_plain": "The priority is marked provisional and names the answer that would change it",
+  "setup_text": "The worked example",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-REQSCR-AGENT-001",
+  "deploy": [
+   "E32"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndNotification",
+   "now_fields": [
+    "reported_at"
+   ],
+   "at_s": 300,
+   "observed_as": [
+    "NOTIFICATION_NEW"
+   ],
+   "row": {
+    "notification_id": "N-TRG-E32",
+    "asset_id": "P-101",
+    "reported_by": "operator",
+    "priority": "Medium",
+    "status": "Open",
+    "description": "NOTIFICATION_NEW N-30045: 'pump leaking' on P-101 from an operator."
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-b9b754161932",
+  "definition_hash": "190c8ef9750c808eafcefb9768b01953a1aaeb84f5d7dd21305b5da9d23565b2",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ }
+]

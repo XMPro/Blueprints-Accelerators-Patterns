@@ -1,0 +1,462 @@
+{
+ "SCN-SC08-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC08-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "agent_id": "SC-FULFIL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "allocate-order"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-FULFIL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supervisor"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

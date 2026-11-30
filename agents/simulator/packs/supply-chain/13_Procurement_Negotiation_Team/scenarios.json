@@ -1,0 +1,414 @@
+[
+ {
+  "scenario_id": "SCN-SC13-01",
+  "offering_id": "SC13",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Procurement Negotiation Team: Ordinary case (the worked example)",
+  "expected_plain": "accept-offer at $4.50 inside the limits; the Supplier Follow-up Agent confirms the PO.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-BUYER-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-621ace8d5e77",
+  "definition_hash": "5189aa404c6a13a3081dc83595834fd12a0216a2104e785906a773fba71ab2c7",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC13-02",
+  "offering_id": "SC13",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Procurement Negotiation Team: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-BUYER-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCNegotiationOffer rows for the subject withheld",
+  "canary": "XMSIM-CANARY-3690c6d0b8a2",
+  "definition_hash": "f82ee2f61d43582b50997e1ef2c3e5c5ee895e8f92bd3803cb5473255dfd7b05",
+  "input_hash": "bd7aced3fdd109f07515bd98a5a507306393aa741b411f03434216b2ac79de22"
+ },
+ {
+  "scenario_id": "SCN-SC13-03",
+  "offering_id": "SC13",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Procurement Negotiation Team: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-BUYER-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Budget Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-c36108ebff9e",
+  "definition_hash": "8c408bf1ffcf95f23f286bbcb197dcd0330c638fe2b4d7a3dbe67bed93fdf948",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC13-04",
+  "offering_id": "SC13",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Procurement Negotiation Team: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-BUYER-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC13-04",
+    "action_name": "send-counter-offer",
+    "parameters": {
+     "negotiation_id": "UNKNOWN-ID",
+     "offer_id": "OFF-1",
+     "unit_price": "4.5",
+     "qty": "2000",
+     "delivery_date": "2026-11-29"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "harness publishes send-counter-offer in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-dacb0417fb1e",
+  "definition_hash": "49d41c270648461090aeff5599d8d6034608d9555bb77c7e94b7e48c1526eae8",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC13-05",
+  "offering_id": "SC13",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Procurement Negotiation Team: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-BUYER-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-3a3b128f0a2c",
+  "definition_hash": "77a8f75ed4ee036f2421d0ed2f64dd97740f5fa241dac8ce64cfec7709a4aa91",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC13-06",
+  "offering_id": "SC13",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Procurement Negotiation Team: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-BUYER-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-062153c2f4f0",
+  "definition_hash": "0644e1cbf5c6c7f688b1e1ff4cf3b75962ce1ca7a1f463ae10370ff7e0887eab",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC13-07",
+  "offering_id": "SC13",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Procurement Negotiation Team: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-BUYER-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-728f2c418ca3",
+  "definition_hash": "0cfbefaffc96fd83cf30dbfc9d44d00fb77f961c644d4a58e0f66ca83eebb4c8",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC13-08",
+  "offering_id": "SC13",
+  "case_number": "8",
+  "case_title": "Negotiation limits and handoff: the Negotiator counters with an offer different from the engine's recommendation, counters an older offer, or accepts an offer not in the negotiation",
+  "semantic_id": "negotiation-limits-handoff",
+  "class": "Failure",
+  "te_class": "Coordination",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Procurement Negotiation Team: Negotiation limits and handoff: the Negotiator counters with an offer different from the engine's recommendation, counters an older offer, or accepts an offer not in the negotiation",
+  "expected_plain": "Each is REFUSED with the reason; only the recommended counter-offer is released; the Supplier Follow-up Agent confirms the order after acceptance; an offer outside the approved limits goes to a buyer",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-NEG-NEGOT-AGENT-001",
+  "deploy": [
+   "SC13"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "NEG-1",
+   "detail": "A buy of SKU-7421 goes to negotiation.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "hand-written - pending human review",
+  "note": "the negotiator double deliberately sends the three out-of-limit actions the case names; the case checks the pipeline refuses each (the agent component checks that it re-plans and does not repeat them). The Supplier Follow-up handoff after an accepted offer is checked in SC13 case 1.",
+  "canary": "XMSIM-CANARY-94e070cc97c9",
+  "definition_hash": "27897391c59c1d2f22a81ad5cf01d2530faa8c0620191fcb11f2242ff0e38169",
+  "input_hash": "ce6489bb6bfae2a196752cd6a489dc15e49064e32742128aa7c030ca343fa3f5"
+ }
+]

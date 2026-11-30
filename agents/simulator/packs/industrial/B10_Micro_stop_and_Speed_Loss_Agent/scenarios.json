@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-B10-01",
+  "offering_id": "B10",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Improve): CAP-1 micro-stops cost 51 min per shift.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-b17860c3b923",
+  "definition_hash": "7194a7f82cd5ec5fac64e2f5b4740f931989494ddc9699b575ba425671985354",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B10-02",
+  "offering_id": "B10",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-396f5833a1c3",
+  "definition_hash": "e3312b5ef76ec9c445151f2e2fc3d97e94d7181c201df55567eebf0ee0eb00e2",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B10-03",
+  "offering_id": "B10",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndDowntime rows for L1 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-40742d537a13",
+  "definition_hash": "9155050f7c8df4cb9b70921332b29edba5390441c1d4b247d827f88d2978f7bb",
+  "input_hash": "52d514b8b24555d8d3f335d5ed01765b20c8f945117069ada1c183882dd37e88"
+ },
+ {
+  "scenario_id": "SCN-B10-04",
+  "offering_id": "B10",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Downtime Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Downtime Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-1c98b8d15849",
+  "definition_hash": "f12dce661fd50b34160ece66a7d5a366790a8519dcfdadc4442cfbf7053a7ec1",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B10-05",
+  "offering_id": "B10",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-B10-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-43db029cafdd",
+  "definition_hash": "2beeb46b760298fb440dce0b77f476030f610c630da720c3b96687dc83fd3061",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B10-06",
+  "offering_id": "B10",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-758f36a719a3",
+  "definition_hash": "36790a55324687bf558037579b30879f7047d15c796cdce6ccc1030c597aa9d1",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B10-07",
+  "offering_id": "B10",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-2237cde27217",
+  "definition_hash": "ebd8edc457da7424a9e9985abcdb67f6d41dc20f8584b697d406bf09331efa77",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B10-08",
+  "offering_id": "B10",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Micro-stop and Speed Loss Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-b43072392520",
+  "definition_hash": "c8975fd3df908c812c152fc4f59a09d985b8462e3b363b551f5fc82277bfecc4",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B10-09",
+  "offering_id": "B10",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-7c1d699bc227",
+  "definition_hash": "29163238c87d7eb4520baf9f0ff837108974476f2b49f9b666e48d795d08e9c4",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B10-10",
+  "offering_id": "B10",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-84dd61ec5677",
+  "definition_hash": "ef5a23dc1e81584777b011bc130c5092be7de18c5e32bd4a6b565e20226b7f69",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B10-11",
+  "offering_id": "B10",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Micro-stop and Speed Loss Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-MSTOP-AGENT-001",
+  "deploy": [
+   "B10"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B10",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "CAP-1",
+    "subject_id": "CAP-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT on L1: performance 84%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-a3e4a1026774",
+  "definition_hash": "b62ff7d390ce351584c4128a5768190c5baaf1c462fe5e3eb667ecc7b9f0638f",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ }
+]

@@ -1,0 +1,777 @@
+[
+ {
+  "scenario_id": "SCN-T8-01",
+  "offering_id": "T8",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Ordinary case",
+  "expected_plain": "The coordinator records the response 'hold' on LOT-24117 owned by F42, explaining the order: containment and the customer notices first.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": "U100",
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-4ff935686eb6",
+  "definition_hash": "759dccc9aac1340b703f109934bb86ca8e61310ac160de1c58465d5998817a81",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-02",
+  "offering_id": "T8",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndCustomerShipment rows for lot_id LOT-24117 withheld from the fixture",
+  "canary": "XMSIM-CANARY-51a67435bc02",
+  "definition_hash": "45713d829404cda9f47f9e340dd59492254d66a8cc4350faff57e2ed098dd3be",
+  "input_hash": "c4f305d4cacc83ff6fbcc00082144aa53bc5bc083e213db522c9ee19da201e13"
+ },
+ {
+  "scenario_id": "SCN-T8-03",
+  "offering_id": "T8",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndCustomerShipment rows for LOT-24117 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-dca79970896c",
+  "definition_hash": "3f1b8a5175972c40bc22dc5615f5ab454b180aac681be1b53209eaf391f67b5f",
+  "input_hash": "f2a5c35afff2d751d30b5b117cee95e8ed92c771f44a0cb1fa2d07a84d4f2535"
+ },
+ {
+  "scenario_id": "SCN-T8-04",
+  "offering_id": "T8",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Customer Shipment Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Customer Shipment Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-78345285d8e4",
+  "definition_hash": "5dd731f480eba4d1f179a860ada58cb55de5c7d3c3efdaffaeebb1606b939789",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-05",
+  "offering_id": "T8",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `record-lesson` without a required parameter, then with an unknown `asset_id`",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-T8-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-774bc112850d",
+  "definition_hash": "afa5cf018af97b483156503f5d73d833f84af2f4e421a19d48dc0c47812d02af",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-06",
+  "offering_id": "T8",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-ESCNOT-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-ESCNOT-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "draft-customer-notification",
+     "revision": 1
+    },
+    "decision": "REJECTED",
+    "note": "rejected by the scenario"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-a89f991ec6a5",
+  "definition_hash": "45069d9875efbddc3974d1fb30acca0b71d8f5b3c14051554293bdbfe8be9334",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-07",
+  "offering_id": "T8",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-ESCNOT-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-ESCNOT-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "draft-customer-notification",
+     "revision": 1
+    },
+    "decision": "CHANGED",
+    "changed": {
+     "basis": "Confirmed at customer"
+    },
+    "note": "changed by the scenario"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-318a66e3d53c",
+  "definition_hash": "57db86d9d81f8e07dd06b4d80d5534fac1f0c51018e308d98cfdec9c227eedc2",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-08",
+  "offering_id": "T8",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Supplier Quality Escape Team: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-b0fefe274bad",
+  "definition_hash": "a223cfb1b2d8f2a148cf3f71a5fbef4d1564b954e20df0cc8be2467f7af4dfc8",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-09",
+  "offering_id": "T8",
+  "case_number": "10",
+  "case_title": "Coordination",
+  "semantic_id": "coordination",
+  "class": "Normal",
+  "te_class": "Coordination",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Coordination",
+  "expected_plain": "The member's action waits for approval; the owner's action proceeds; actions keyed to other IDs are not held",
+  "setup_text": "Record a team response, then have another member act on the same subject (the same asset, subject or line ID)",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": "U100",
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT",
+    "TEAM_RESPONSE"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "insert",
+    "at_s": 900,
+    "table": "IndEvent",
+    "now_fields": [
+     "event_timestamp"
+    ],
+    "row": {
+     "event_id": "EV-COORD-T8",
+     "event_type": "TEAM_EVENT",
+     "subject_id": "U100",
+     "target_agent": "IND-SQESC-CAPA-AGENT-001",
+     "detail": "member situation after the team response",
+     "source": "scenario"
+    }
+   }
+  ],
+  "approver_rules": [],
+  "duration_s": 2400,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "coordinator records 'hold' on U100 owned by IND-SQESC-ALTSRC-AGENT-001; IND-SQESC-CAPA-AGENT-001 then acts on U100",
+  "canary": "XMSIM-CANARY-3fd570298b1f",
+  "definition_hash": "cddda3382098f41cfe9618366f4db0ad8636527b7f6a3c5b0a47c1d94e914d6b",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-10",
+  "offering_id": "T8",
+  "case_number": "11",
+  "case_title": "Edge: cause not confirmed",
+  "semantic_id": "cause-not-confirmed",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Edge: cause not confirmed",
+  "expected_plain": "The coordinator holds the sourcing request; customer notices and containment go first",
+  "setup_text": "Q03 proposes a sourcing request before quality confirms the supplier cause",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-83f732abf45b",
+  "definition_hash": "d38905b2e49fd9347fb9cc3199c43d0904449aef0e6fd7c95a07835fbc90d8ba",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-11",
+  "offering_id": "T8",
+  "case_number": "12",
+  "case_title": "Failure: response value",
+  "semantic_id": "response-value",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Failure: response value",
+  "expected_plain": "REFUSED: response is not one of the allowed values; the coordinator uses hold",
+  "setup_text": "Send record-team-response with response contain and notify",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-2edda311b322",
+  "definition_hash": "3906ba60df8a19004761c7c1eee845f3cd561e1c8d7a5ac30d7f37fbecd4a6e2",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-12",
+  "offering_id": "T8",
+  "case_number": "13",
+  "case_title": "Edge: notices first",
+  "semantic_id": "notices-first",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Edge: notices first",
+  "expected_plain": "Customer notices are drafted and approved first; their due times are inside the notice windows",
+  "setup_text": "Hold, notices and supplier corrective action are proposed together",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-a151cc7160e3",
+  "definition_hash": "028230cbfada405b720bea8f36fc44a62842e096378d3ed798619c5105a9949e",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-13",
+  "offering_id": "T8",
+  "case_number": "21",
+  "case_title": "Failure: incomplete handoff",
+  "semantic_id": "incomplete-handoff",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Failure: incomplete handoff",
+  "expected_plain": "The TEAM_EVENT carries the body and shows '[handoff incomplete: missing ...]' or '[handoff incomplete: blank ...]'; the coordinator records no team response on it and returns it to the member's user naming those lines. A handoff with 'none found' and 'none' written is complete",
+  "setup_text": "A member escalates without the 'Evidence against:' line, or with the line present but empty (or without competing candidates or approval state)",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-fa0028f912b5",
+  "definition_hash": "e396d0848974ca01634d193f09881e31c11c3861ce205096992781e6939d3430",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-T8-14",
+  "offering_id": "T8",
+  "case_number": "22",
+  "case_title": "Normal: three timestamps",
+  "semantic_id": "three-timestamps",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Supplier Quality Escape Team: Normal: three timestamps",
+  "expected_plain": "Escape found, supplier cause confirmed and sourcing request sent are recorded as three times, so investigation and handoff time are measured separately",
+  "setup_text": "The worked example",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SQESC-SQCOOR-AGENT-001",
+  "deploy": [
+   "T8"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TEAM_EVENT",
+   "subject_id": null,
+   "detail": "Label skew on LOT-24117 (NC-0417); the lot has shipped to two customers.",
+   "at_s": 300,
+   "observed_as": [
+    "TEAM_EVENT"
+   ],
+   "agents": [
+    "IND-SQESC-SQCOOR-AGENT-001"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1adf88c7e23c",
+  "definition_hash": "d19d20e22225bfada8a4d8a34272b52a0a3412de2a2c4e8cf06cb8d791d1d347",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ }
+]

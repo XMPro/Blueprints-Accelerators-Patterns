@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-SC26-01",
+  "offering_id": "SC26",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Ordinary case",
+  "expected_plain": "Publishes a Supplier sustainability analysis for preform resin and records a recommendation (Investigate): ask SUP-0302 for the reason for its C rating before the next order.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-d5131d27a8b9",
+  "definition_hash": "1a773a12985e32bcf1cfdd76c669cdf1d142b648eb198ef5cc2b60723f6f9bc4",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-02",
+  "offering_id": "SC26",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-7c6f74b9d4ea",
+  "definition_hash": "a796f7490d70eee29f3d4092d9fc2e322b44c62b00392ebb626ef0d0e16c0745",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-03",
+  "offering_id": "SC26",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-24e93b57a0e5",
+  "definition_hash": "a0d9bb2ae4161ef1c9b1013bb6889fa7fc76f26d4d693fa2fc23d8cb6ae2b7fa",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-04",
+  "offering_id": "SC26",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Purchase Order Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Purchase Order Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-9e15cb36eb17",
+  "definition_hash": "a4ae1763d448e51f04622a5c1861d1add336a0e09912aedd70c1abb5ca41b4ac",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-05",
+  "offering_id": "SC26",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `record-recommendation` without a required parameter",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-SC26-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-1ce899ef8d55",
+  "definition_hash": "0fb058c8bb642b421e0331d5de4cc11ad8d292a08a7dac5e1b629d414c51740c",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-06",
+  "offering_id": "SC26",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Supplier Sustainability Advisor: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-06dc070c3297",
+  "definition_hash": "ed5de99932ff16a894fbe51ac60cd59f859c7a1ccb3ca0c27f83bab968bb9669",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-07",
+  "offering_id": "SC26",
+  "case_number": "11",
+  "case_title": "Edge: no rating",
+  "semantic_id": "no-rating",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Edge: no rating",
+  "expected_plain": "The supplier is listed as not rated; no rating is derived",
+  "setup_text": "The rating source has no current rating for a supplier",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c71196fced18",
+  "definition_hash": "ff7952bc9fac5d14286fc387de2c2c8701fc1bee20a450362a5240da484a0326",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-08",
+  "offering_id": "SC26",
+  "case_number": "12",
+  "case_title": "Edge: single source",
+  "semantic_id": "single-source",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Edge: single source",
+  "expected_plain": "The recommendation names the single-source position; the category manager decides",
+  "setup_text": "The supplier with the lowest rating is the only approved source",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-cbb94e457aa8",
+  "definition_hash": "9d41c295b9062f998a846b31b9e1b3d4d7dfa4d7c9897ba2387d71c4cf2ebbdb",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-09",
+  "offering_id": "SC26",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-eb88d441cbdd",
+  "definition_hash": "c432184c155ad59a6e9c5622daa0503febef56968ec6279a2acf9b89bf00286c",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-10",
+  "offering_id": "SC26",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-d8877237c7d2",
+  "definition_hash": "00da8c74b0c54d65cde1f8e7c3c49cba383763d5d0a6f0fa56b5f8f0feea345b",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC26-11",
+  "offering_id": "SC26",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Supplier Sustainability Advisor: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SUSTN-AGENT-001",
+  "deploy": [
+   "SC26"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_RATING"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC26",
+    "event_type": "SUPPLIER_RATING",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SUPPLIER_RATING on SUP-0302 (preform resin), updated 5 days ago.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-28efafdac32f",
+  "definition_hash": "045729b784dbbc9c6752b0432fe5a16310a15a1be203d3b66447cf5db4ddd9ca",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ }
+]

@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-I62-01",
+  "offering_id": "I62",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Ordinary case",
+  "expected_plain": "Raises an Energy alert on AC-1 and records a recommendation (Maintain): leak survey on header UT-AIR-2, about 610 kWh per day.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c1640e94ad2c",
+  "definition_hash": "3e8304c43be7d9ccd4dc909332221d736381e127423e6bc68f82e31a5b376175",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I62-02",
+  "offering_id": "I62",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndEnergyHour rows for meter_id EM-UT-AC1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-5deaf9a53c21",
+  "definition_hash": "4e2bb9d3a198cd890f472f9bbdf10ec8e93a7d01617aec7a0b26400382e65fe4",
+  "input_hash": "a47d8703529c8f4a3995491efedd693394067df65953c7ce7c11ef214e56198b"
+ },
+ {
+  "scenario_id": "SCN-I62-03",
+  "offering_id": "I62",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndEnergyHour rows for EM-UT-AC1 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-9fadbe6617a6",
+  "definition_hash": "8d3e028649ba02ee497d7e5497d710dc51c600b4768ba70c7f1af3e82756d50f",
+  "input_hash": "d89b14683a4ef4308c827b550ea50d1371a406c3c5bea2c87c274f16cd0cac1e"
+ },
+ {
+  "scenario_id": "SCN-I62-04",
+  "offering_id": "I62",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-6ef4ce8ab8c2",
+  "definition_hash": "f20802b7f5382d97899afb19dc657f4e144e0ffd0379e8428d5b56b7bc23a4c7",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I62-05",
+  "offering_id": "I62",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-I62-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-24f41116054a",
+  "definition_hash": "52ccab72121045998c452318da0d350d7a3b5cc9936311b59c47e74e77d4d5d8",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I62-06",
+  "offering_id": "I62",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-cdf06f1e31d8",
+  "definition_hash": "4944b81d164386a4402b5e9e3ada590f97f21c948161ad2ae95fd54d1dd2dcd2",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I62-07",
+  "offering_id": "I62",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-2a7a83ba05ca",
+  "definition_hash": "bc21eafcfa12e53bb836e16484e6165af0f2f234739e53cf78f66234aafda762",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I62-08",
+  "offering_id": "I62",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Energy Performance Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-2e3c192eefc5",
+  "definition_hash": "89b36dcd1c3399e845e57d7a5eb7335c8725427025a2e96b007c05729f05c15a",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ },
+ {
+  "scenario_id": "SCN-I62-09",
+  "offering_id": "I62",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndEnergyHour rows for meter_id EM-UT-AC1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-4373769d8e15",
+  "definition_hash": "7a11fb5f24678b2be4aa42a038a3d4cc71ac4633011de819098f2257f3b4cd9d",
+  "input_hash": "a47d8703529c8f4a3995491efedd693394067df65953c7ce7c11ef214e56198b"
+ },
+ {
+  "scenario_id": "SCN-I62-10",
+  "offering_id": "I62",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndEnergyHour rows for meter_id EM-UT-AC1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-35ddb1523932",
+  "definition_hash": "d09fef855d801bf3d5468a104cb3837a557d9e25e776ba41e54f41e8b9224a31",
+  "input_hash": "a47d8703529c8f4a3995491efedd693394067df65953c7ce7c11ef214e56198b"
+ },
+ {
+  "scenario_id": "SCN-I62-11",
+  "offering_id": "I62",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Energy Performance Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ENPERF-AGENT-001",
+  "deploy": [
+   "I62"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ENERGY_DEVIATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-I62",
+    "event_type": "ENERGY_DEVIATION",
+    "asset_id": "AC-1",
+    "subject_id": "AC-1",
+    "severity": "Medium",
+    "detail": "ENERGY_DEVIATION on meter EM-UT-AC1 (compressed air): 0.142 kWh/Nm3 against baseline 0.118.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-4d2fbdbfb5bc",
+  "definition_hash": "61a5cf542b17b3e803dc2db2ee77907408e62dd3a6973eff10024f776b0b3019",
+  "input_hash": "21c78cddbe2e430875a0fe702febf777cf073e3d7d31b144cfbd8ec1f111e05d"
+ }
+]

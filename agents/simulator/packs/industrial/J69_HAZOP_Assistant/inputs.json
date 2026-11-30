@@ -1,0 +1,253 @@
+{
+ "SCN-J69-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3011"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3012"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3013"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "update",
+    "key": {
+     "alarm_id": "AL-3011"
+    },
+    "row": {
+     "raised_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "update",
+    "key": {
+     "alarm_id": "AL-3012"
+    },
+    "row": {
+     "raised_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "update",
+    "key": {
+     "alarm_id": "AL-3013"
+    },
+    "row": {
+     "raised_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3011"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3012"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3013"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3011"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3012"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3013"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J69-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

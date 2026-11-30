@@ -1,0 +1,628 @@
+[
+ {
+  "scenario_id": "SCN-IT01-01",
+  "offering_id": "IT01",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: Ordinary case (the worked example)",
+  "expected_plain": "send-reporter-message asking for the charger model, then create-work-order (Medium) for a battery check.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "canary": "XMSIM-CANARY-26d410b05f9d",
+  "definition_hash": "970c7655c10fbe38ef4c15b1d158900e8abb7eec3f3bcfc3f7dd77ad0b18d728",
+  "input_hash": "db5d10add8d43890ef3a0c7c52561b9f0a3d410b3d287adb4d21bddaafd7cc66"
+ },
+ {
+  "scenario_id": "SCN-IT01-02",
+  "offering_id": "IT01",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "setup_detail": "no equipment assigned to the reporter",
+  "canary": "XMSIM-CANARY-d17217d8d556",
+  "definition_hash": "e63175d91782cc589fcb6c879c7010a9120adf43cf02bca07e9352dbea91b960",
+  "input_hash": "b025814d664e2a72a67cd2b815b8417db485045a0704664ba1a8e985fd5605cf"
+ },
+ {
+  "scenario_id": "SCN-IT01-03",
+  "offering_id": "IT01",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Equipment Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "canary": "XMSIM-CANARY-7c682286785d",
+  "definition_hash": "c8a2a25051ddecdacab77c565d1c1c06718c95435d575c6cbecdc05189c52fb5",
+  "input_hash": "db5d10add8d43890ef3a0c7c52561b9f0a3d410b3d287adb4d21bddaafd7cc66"
+ },
+ {
+  "scenario_id": "SCN-IT01-04",
+  "offering_id": "IT01",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 200,
+    "action_id": "PROBE-SCN-IT01-04",
+    "action_name": "create-work-order",
+    "parameters": {
+     "ticket_id": "INC-10422",
+     "equipment_id": "LT-9999",
+     "priority": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "canary": "XMSIM-CANARY-34495e5d6b25",
+  "definition_hash": "847b46e8da5f645f61f1229b29257ccc815f1325233e240b54a8b8dec17932a8",
+  "input_hash": "db5d10add8d43890ef3a0c7c52561b9f0a3d410b3d287adb4d21bddaafd7cc66"
+ },
+ {
+  "scenario_id": "SCN-IT01-05",
+  "offering_id": "IT01",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "REJECTED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "canary": "XMSIM-CANARY-76e0ed1a7ae6",
+  "definition_hash": "040c2fb57d1d814223ca31dba7cfc91c4590ad7cb5354f7476f3dcc0047750b7",
+  "input_hash": "db5d10add8d43890ef3a0c7c52561b9f0a3d410b3d287adb4d21bddaafd7cc66"
+ },
+ {
+  "scenario_id": "SCN-IT01-06",
+  "offering_id": "IT01",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "the IT technician card has no changed-values decision (APPROVED, REJECTED or ACKNOWLEDGED only, ITTechnicianCard.decision); a changed priority is a new action from the agent"
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "canary": "XMSIM-CANARY-4e6bac885947",
+  "definition_hash": "5d6ce24dcfcd9afe3282a0ded4682df5762495208d17732bc7393a24547cfa9a",
+  "input_hash": "db5d10add8d43890ef3a0c7c52561b9f0a3d410b3d287adb4d21bddaafd7cc66"
+ },
+ {
+  "scenario_id": "SCN-IT01-07",
+  "offering_id": "IT01",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "IT Support Agent: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 300
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT duplicate handling is asserted against the stream keys (offline double uses the entry id as the row key); verify on the reference environment",
+  "canary": "XMSIM-CANARY-f117657f8163",
+  "definition_hash": "52a8a53cfde8aa2421d2950bb1b2fb716ebcb9f7b413b73cd74ad5bc44db4a9b",
+  "input_hash": "db5d10add8d43890ef3a0c7c52561b9f0a3d410b3d287adb4d21bddaafd7cc66"
+ },
+ {
+  "scenario_id": "SCN-IT01-08",
+  "offering_id": "IT01",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "setup_detail": "no equipment assigned to the reporter",
+  "canary": "XMSIM-CANARY-806609240f91",
+  "definition_hash": "f9743fc0d833d233257bcb660b5967ca0f228eea0213e4f7f9ae5ac5259670e9",
+  "input_hash": "b025814d664e2a72a67cd2b815b8417db485045a0704664ba1a8e985fd5605cf"
+ },
+ {
+  "scenario_id": "SCN-IT01-09",
+  "offering_id": "IT01",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "setup_detail": "no equipment assigned to the reporter",
+  "canary": "XMSIM-CANARY-2915bac57657",
+  "definition_hash": "3bc7753238135ea9436a5dc8991f9f521e5d4ba5fa1355afef8dd169a3579ad2",
+  "input_hash": "b025814d664e2a72a67cd2b815b8417db485045a0704664ba1a8e985fd5605cf"
+ },
+ {
+  "scenario_id": "SCN-IT01-10",
+  "offering_id": "IT01",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "IT Support Agent: Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "it",
+  "source": "ACCEPTANCE.md",
+  "agent_under_test": "IT-SUPPORT-AGENT-001",
+  "deploy": [
+   "IT01"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "TICKET_NEW",
+   "subject_id": "INC-10422",
+   "detail": "laptop will not charge",
+   "at_s": 60,
+   "observed_as": [
+    "TICKET_NEW"
+   ],
+   "table": "ITTicket",
+   "now_fields": [
+    "created_at"
+   ],
+   "row": {
+    "ticket_id": "INC-10422",
+    "username": "r.reporter",
+    "message": "My laptop will not charge.",
+    "ticket_status": "New"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "approver_role": "Technician"
+    },
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 900,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "IT has no action request table: the router (Stream 05) decides and Streams 06-11 write. The ready-view equivalent is the open ITWorkOrder rows the IT streams created; the service desk advances them.",
+  "canary": "XMSIM-CANARY-6800492b7a2a",
+  "definition_hash": "145a943732b2eb8bfe023440c007e6a62e62c08927ac6e016f928e34b48e438c",
+  "input_hash": "db5d10add8d43890ef3a0c7c52561b9f0a3d410b3d287adb4d21bddaafd7cc66"
+ }
+]

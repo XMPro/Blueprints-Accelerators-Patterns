@@ -1,0 +1,315 @@
+{
+ "SCN-A3-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-50012"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49955"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49990"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-48811"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49300"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndNotification",
+    "op": "update",
+    "key": {
+     "notification_id": "N-30031"
+    },
+    "row": {
+     "reported_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndNotification",
+    "op": "update",
+    "key": {
+     "notification_id": "N-30045"
+    },
+    "row": {
+     "reported_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": [
+   {
+    "table": "IndLimit",
+    "key": {
+     "action_name": "raise-notification"
+    },
+    "values": {
+     "value_limit": 0
+    },
+    "note": "test-policy override"
+   }
+  ]
+ },
+ "SCN-A3-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": [
+   {
+    "table": "IndLimit",
+    "key": {
+     "action_name": "raise-notification"
+    },
+    "values": {
+     "value_limit": 0
+    },
+    "note": "test-policy override"
+   }
+  ]
+ },
+ "SCN-A3-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-50012"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49955"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49990"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-48811"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49300"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-50012"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49955"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49990"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-48811"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49300"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-A3-13": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

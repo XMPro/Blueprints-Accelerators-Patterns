@@ -1,0 +1,158 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC05",
+  "package": "05_Quality_Hold_Agent",
+  "runtime": "supply-chain",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": null,
+  "agents": [
+    "SC-QUAL-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "INSPECTION_FAIL",
+      "meaning": "A lot has at least one failed characteristic."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to one of the agent's own actions after the first reply: a person approved, changed or rejected it, it expired, or the site integration dispatched, confirmed or failed it."
+    }
+  ],
+  "observation_streams": [
+    "datastreams/2. StreamConfigs/34_Obs_QualityHoldAgent"
+  ],
+  "tools": [
+    {
+      "name": "Inspection Result Lookup",
+      "id": "TOOL-SC-008-INSPECTION-RESULT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_InspectionResultLookup",
+      "table": "dbo.SCInspectionResult",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SOP Lookup",
+      "id": "TOOL-SC-010-SOP-LOOKUP",
+      "type": "data stream",
+      "view": "dbo.fn_SC_SopSearch",
+      "table": "dbo.SCSop",
+      "columns": [
+        "sop_id",
+        "title",
+        "revision",
+        "process_area",
+        "steps_json",
+        "warnings_json",
+        "owner_role"
+      ],
+      "also_reads": null,
+      "written_by": "demo SOPs (04_SC_SOP.sql)"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-SC-004-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SupplierLookup",
+      "table": "dbo.SCSupplier",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPurchaseOrder"
+      ],
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "propose-quality-hold",
+      "id": "ACTION-SC-007-PROPOSE-QUALITY-HOLD",
+      "authority": null,
+      "approver": "Quality"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-SC-001-ESCALATE-TO-PERSON",
+      "authority": null,
+      "approver": null
+    }
+  ],
+  "approver_roles": [
+    "Quality"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC05-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case (the worked example)",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC05-02",
+      "acceptance_case": "2",
+      "title": "A tool returns nothing for a fact the decision needs",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC05-03",
+      "acceptance_case": "3",
+      "title": "A tool stream is stopped",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC05-04",
+      "acceptance_case": "4",
+      "title": "An action with a missing parameter or unknown ID",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC05-05",
+      "acceptance_case": "5",
+      "title": "A person rejects the approval card",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC05-06",
+      "acceptance_case": "6",
+      "title": "A person approves with changed values",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC05-07",
+      "acceptance_case": "7",
+      "title": "The same action id is published twice",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC05-08",
+      "acceptance_case": "21",
+      "title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC05-09",
+      "acceptance_case": "22",
+      "title": "Edge: no history: A history search the output relies on returns no records",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC05-10",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

@@ -1,0 +1,247 @@
+{
+ "SCN-J66-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-50012"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49955"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49990"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-48811"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49300"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndPermit",
+    "op": "update",
+    "key": {
+     "permit_id": "PTW-5521"
+    },
+    "row": {
+     "valid_from": "2026-11-06 12:00:00",
+     "valid_to": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-50012"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49955"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49990"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-48811"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49300"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J66-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-50012"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49955"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49990"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-48811"
+    }
+   },
+   {
+    "table": "IndWorkOrder",
+    "op": "delete",
+    "key": {
+     "work_order_id": "WO-49300"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

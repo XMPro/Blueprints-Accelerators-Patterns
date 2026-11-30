@@ -1,0 +1,520 @@
+[
+ {
+  "scenario_id": "SCN-SC03-01",
+  "offering_id": "SC03",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: Ordinary case (the worked example)",
+  "expected_plain": "create-replenishment-request for 500 units ($9,500), below the $25,000 limit: released to purchasing.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-9b00930692ac",
+  "definition_hash": "c7a81187201eb91c90dc8c4e6df1ab1c020153342182bb8b82391fbf35a5dd2e",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC03-02",
+  "offering_id": "SC03",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCPlanningParameter rows for the subject withheld",
+  "canary": "XMSIM-CANARY-b9ed575bd9b3",
+  "definition_hash": "dde082db78bbe52fa5b662e21be3179916a52463b14ff73d22a3f2264804c288",
+  "input_hash": "6d692049a5ec0fdd33b3a87632731096b4cc80907515387c43162ab33c253c03"
+ },
+ {
+  "scenario_id": "SCN-SC03-03",
+  "offering_id": "SC03",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Inventory Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-b5de9aca1bc4",
+  "definition_hash": "1bbc9fd7fbd27e607f3e68f62c204254f86f6fd4ff8d6ea69b781ba05cc6ce15",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC03-04",
+  "offering_id": "SC03",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC03-04",
+    "action_name": "create-replenishment-request",
+    "parameters": {
+     "sku": "UNKNOWN-ID",
+     "site": "DC-1",
+     "qty": "500",
+     "need_by": "2026-11-19"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "harness publishes create-replenishment-request in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-5526bb52ddb4",
+  "definition_hash": "d1f4ea574669d4c8f7716ef877d25bed286347d4e6468e21bdee9447b08d863b",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC03-05",
+  "offering_id": "SC03",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "create-replenishment-request",
+     "revision": 1
+    },
+    "decision": "REJECTED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-2e56a3eb2a21",
+  "definition_hash": "fe9f928276a740240d9152653c990d2ccba8e53d5b576837488bfe62f2de7ac4",
+  "input_hash": "01d4dbd3424e21fe4f36c8182ae4afe0ab73361831e4cce6fb1fabd73760fab5"
+ },
+ {
+  "scenario_id": "SCN-SC03-06",
+  "offering_id": "SC03",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: changed approval trace (S1)",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "create-replenishment-request",
+     "revision": 1
+    },
+    "decision": "CHANGED",
+    "changed": {
+     "qty": "200"
+    }
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "hand-written - pending human review",
+  "setup_detail": "SCLimit for create-replenishment-request lowered to $5,000 (test-policy override); 500 x $19 = $9,500 goes to the planner, who changes qty to 200; revision 2 is re-checked (200 x $19 = $3,800) and is APPROVED with changes, then executed: M8 creates the requisition for 200",
+  "canary": "XMSIM-CANARY-a7810daeff4b",
+  "definition_hash": "138c8526e9e38aca18b8eab9f88c38fc34aea8e5d81bd2613fa96ec4162a8d8f",
+  "input_hash": "01d4dbd3424e21fe4f36c8182ae4afe0ab73361831e4cce6fb1fabd73760fab5"
+ },
+ {
+  "scenario_id": "SCN-SC03-07",
+  "offering_id": "SC03",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Replenishment Agent: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-a600deae137d",
+  "definition_hash": "525e5bce77e1f2161a050be777b6682842f8873b288391379b516a4e54144b4b",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC03-08",
+  "offering_id": "SC03",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCPlanningParameter rows for the subject withheld",
+  "canary": "XMSIM-CANARY-0ed7d16c798c",
+  "definition_hash": "8bf00d1d46590028931d7570032f4d1291553e4d922c857bc9113efc9decdca7",
+  "input_hash": "6d692049a5ec0fdd33b3a87632731096b4cc80907515387c43162ab33c253c03"
+ },
+ {
+  "scenario_id": "SCN-SC03-09",
+  "offering_id": "SC03",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCPlanningParameter rows for the subject withheld",
+  "canary": "XMSIM-CANARY-ca934b15001e",
+  "definition_hash": "b8a15047e2bcf4f1786100187f8496c23ac8b07f06ad7478cc7623578a08600c",
+  "input_hash": "6d692049a5ec0fdd33b3a87632731096b4cc80907515387c43162ab33c253c03"
+ },
+ {
+  "scenario_id": "SCN-SC03-10",
+  "offering_id": "SC03",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Replenishment Agent: Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-REPL-AGENT-001",
+  "deploy": [
+   "SC03"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SKU-7421",
+   "detail": "SKU-7421 at DC-1: available 120 plus open receipts 0 is below the reorder point 300.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-d9a7ae6440c5",
+  "definition_hash": "3f026087e6c69c778f5dafdb8818319df4a813ae6e80df1b5a45d7a6edba02c9",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ }
+]

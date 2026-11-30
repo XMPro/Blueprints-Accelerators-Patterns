@@ -1,0 +1,12 @@
+{
+  "scenario": "SCN-C15-01",
+  "packs": "/opt/xmsim/packs",
+  "sql": {
+    "server": "your-sql-server",
+    "port": 1433,
+    "database": "Masterdata",
+    "user": "xmsim_sim"
+  },
+  "password_file": "/run/xmsim/sql_password",
+  "demo_load_time": ""
+}

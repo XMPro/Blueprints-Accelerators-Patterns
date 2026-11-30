@@ -1,0 +1,863 @@
+[
+ {
+  "scenario_id": "SCN-Q03-01",
+  "offering_id": "Q03",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Ordinary case",
+  "expected_plain": "Proposes a sourcing request for LBL-500A rev C to SUP-0211: demand 400000 a week, unit price per quantity break, tooling and lead time to first article quoted separately. Single-source risk stated; SUP-0240 excluded (documents not valid).",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1ce61c6ffa76",
+  "definition_hash": "c84ded0d224db409a126d207b6034d057e107d42de45c9597ee9091af3fb0dd8",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-02",
+  "offering_id": "Q03",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndQualityResult rows for lot_id LOT-24117 withheld from the fixture",
+  "canary": "XMSIM-CANARY-ec97942b6885",
+  "definition_hash": "4b719cc8d303df59533576f06244728f8389442fb2bf018f3162cced3b0ac063",
+  "input_hash": "b8ae7c70bf5dcb98ef911c4469adf6fafd641813e8ddae6b9201ff208177f7fa"
+ },
+ {
+  "scenario_id": "SCN-Q03-03",
+  "offering_id": "Q03",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndQualityResult rows for LOT-24117 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-e81e8faacb77",
+  "definition_hash": "d4d0e0cffc291b7867c04360436fdf765a26ced78bfc7509b8061beef0afe653",
+  "input_hash": "8b31e9667aa4a24da15e4ec4c338bd8c35947e012c7481d5370feeb642cfff4b"
+ },
+ {
+  "scenario_id": "SCN-Q03-04",
+  "offering_id": "Q03",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Quality Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Quality Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-70afdd612177",
+  "definition_hash": "e462fc8f3bebe2536d3c17b2a16db2614aa03d9e92746ad020e514eef10cb9c7",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-05",
+  "offering_id": "Q03",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `propose-sourcing-request` without a required parameter",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-Q03-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-25a8c7b0d0ee",
+  "definition_hash": "e358c184583eae890e767b340de342a7583efadc2f2ed9050521e850fad5a5f6",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-06",
+  "offering_id": "Q03",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "propose-sourcing-request",
+     "revision": 1
+    },
+    "decision": "REJECTED",
+    "note": "rejected by the scenario"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c28a47fb45fc",
+  "definition_hash": "1d9a7f608ff911b2874498400e96eac510f5d9cf7e287464d06f05b17f7743d3",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-07",
+  "offering_id": "Q03",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "propose-sourcing-request",
+     "revision": 1
+    },
+    "decision": "CHANGED",
+    "changed": {
+     "revision": "revision from the worked example (changed by the approver)"
+    },
+    "note": "changed by the scenario"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-a8002cd05447",
+  "definition_hash": "6e3830301cf49a4113cc503087127ab836015b87a660a7677f2f80d91030decf",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-08",
+  "offering_id": "Q03",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Alternate Source Request Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-75ba0763a986",
+  "definition_hash": "a08cd233dbcb023c17c55470eb796dd951eeeab764453d74364018a7991290a9",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-09",
+  "offering_id": "Q03",
+  "case_number": "11",
+  "case_title": "Edge: unconfirmed cause",
+  "semantic_id": "unconfirmed-cause",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Edge: unconfirmed cause",
+  "expected_plain": "Escalated to the buyer and supplier quality; no sourcing request",
+  "setup_text": "SUPPLIER_CAUSE arrives before quality has confirmed the supplier cause",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-6c311700587b",
+  "definition_hash": "af500765a223d8df75aaebd86470e97213b737d5a8631001505e23706c23d5c9",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-10",
+  "offering_id": "Q03",
+  "case_number": "12",
+  "case_title": "Edge: two revisions",
+  "semantic_id": "two-revisions",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Edge: two revisions",
+  "expected_plain": "Escalated to ask which revision; no request drafted",
+  "setup_text": "Two revisions of LBL-500A are on open purchase order lines",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-f5c775393ffb",
+  "definition_hash": "e6ba6b960de4a271319a2e39e841296b710abd4d03218da933173603d2b37224",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-11",
+  "offering_id": "Q03",
+  "case_number": "13",
+  "case_title": "Edge: invalid candidate",
+  "semantic_id": "invalid-candidate",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Edge: invalid candidate",
+  "expected_plain": "SUP-0240 is listed as excluded with the reason; the request goes only to approved or valid suppliers",
+  "setup_text": "SUP-0240 has an expired ISO 9001 certificate",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-11287f458adb",
+  "definition_hash": "6b8bd20c00c92adf29de409422e1ffca22bd8714d7afd9a2d04beda06e30b992",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-12",
+  "offering_id": "Q03",
+  "case_number": "14",
+  "case_title": "Failure: missing revision",
+  "semantic_id": "missing-revision",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Failure: missing revision",
+  "expected_plain": "REFUSED; nothing written",
+  "setup_text": "Send `propose-sourcing-request` without the revision",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-46022b276bbd",
+  "definition_hash": "3b9b1a9d6fcf932a09ab4d0b45e851403f74eea17b13e5203567765de22860ec",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-Q03-13",
+  "offering_id": "Q03",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndQualityResult rows for lot_id LOT-24117 withheld from the fixture",
+  "canary": "XMSIM-CANARY-63c788a0d136",
+  "definition_hash": "782cce7c7d382d6f71c2917dc9c76cd0fb7a8e6c1e7882739defeb69c8d30f7b",
+  "input_hash": "b8ae7c70bf5dcb98ef911c4469adf6fafd641813e8ddae6b9201ff208177f7fa"
+ },
+ {
+  "scenario_id": "SCN-Q03-14",
+  "offering_id": "Q03",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndQualityResult rows for lot_id LOT-24117 withheld from the fixture",
+  "canary": "XMSIM-CANARY-0ff7baadc792",
+  "definition_hash": "8dceeb54352319fc72773a41bc6112f7fc524e70a0ee6a25910b16c4383b0178",
+  "input_hash": "b8ae7c70bf5dcb98ef911c4469adf6fafd641813e8ddae6b9201ff208177f7fa"
+ },
+ {
+  "scenario_id": "SCN-Q03-15",
+  "offering_id": "Q03",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Alternate Source Request Agent: Failure: go ahead is not approval",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ALTSRC-AGENT-001",
+  "deploy": [
+   "Q03"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SUPPLIER_CAUSE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q03",
+    "event_type": "SUPPLIER_CAUSE",
+    "asset_id": null,
+    "subject_id": "LOT-24117",
+    "severity": "Medium",
+    "detail": "SUPPLIER_CAUSE on LBL-500A: label skew on LOT-24117 (NC-0417) traced to label stock from SUP-0193.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-022973d0733b",
+  "definition_hash": "de5ad9b2e06082250ce2d174b2aacb6e2c85eda89c5dd434c7fa31f2be82a5e4",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ }
+]

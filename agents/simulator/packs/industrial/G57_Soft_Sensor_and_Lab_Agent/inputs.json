@@ -1,0 +1,582 @@
+{
+ "SCN-G57-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 8,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "Suspect"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [
+   {
+    "at_s": 0,
+    "kind": "fault",
+    "target": "observation",
+    "payload": {
+     "sensor": "C-401/Overall velocity",
+     "type": "freeze"
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-G57-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": [
+   {
+    "table": "IndLimit",
+    "key": {
+     "action_name": "raise-notification"
+    },
+    "values": {
+     "value_limit": 0
+    },
+    "note": "test-policy override"
+   }
+  ]
+ },
+ "SCN-G57-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": [
+   {
+    "table": "IndLimit",
+    "key": {
+     "action_name": "raise-notification"
+    },
+    "values": {
+     "value_limit": 0
+    },
+    "note": "test-policy override"
+   }
+  ]
+ },
+ "SCN-G57-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G57-13": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "TIC-406.PV"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

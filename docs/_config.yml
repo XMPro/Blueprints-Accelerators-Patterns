@@ -31,6 +31,9 @@ collections:
   accelerators:
     output: true
     permalink: /accelerators/:path/
+  agents:
+    output: true
+    permalink: /agents/:path/
   patterns:
     output: true
     permalink: /patterns/:path/
@@ -63,6 +66,11 @@ defaults:
   - scope:
       path: ""
       type: accelerators
+    values:
+      layout: project
+  - scope:
+      path: ""
+      type: agents
     values:
       layout: project
   - scope:
@@ -204,7 +212,7 @@ menu:
 footer:
   enable_footer: false # show/hide the entire footer
   footer_title: "XMPro"
-  footer_description: "AI, Metablocks, Blueprints, Accelerators & Patterns"
+  footer_description: "AI, Agents, Metablocks, Blueprints, Accelerators & Patterns"
   enable_social_media_icons: true
   enable_contact_details: false
   enable_menu_footer_primary: false

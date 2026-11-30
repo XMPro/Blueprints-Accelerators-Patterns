@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-V05-01",
+  "offering_id": "V05",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Maintain): offline compressor wash at the next low-demand window.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-7c0c48af4d1b",
+  "definition_hash": "8e1b5a5009366917f3526a4a98de0b421ce0490186c199a3b83454ff6019d63f",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-02",
+  "offering_id": "V05",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-a161f231bf15",
+  "definition_hash": "d102392c647178c180636518438868a9304577fe2c2a54827b44dcfaa05e667e",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-03",
+  "offering_id": "V05",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-6b1d4bf454cc",
+  "definition_hash": "2a75c1ce94332c204412f646a781ace734b067f4b54162a8eb6831f87b951ce0",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-04",
+  "offering_id": "V05",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-329a94f0ecd7",
+  "definition_hash": "43be9eb166b8756e6379b4ef3a1ff9d6be4f8359a2382daaae37eac87afbacb1",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-05",
+  "offering_id": "V05",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-V05-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-8bf18b926481",
+  "definition_hash": "b0db8a677cc1886befa0fe39d7355a64c8e7c14318e03cf95377da8e992df349",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-06",
+  "offering_id": "V05",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-30e2d352d5c5",
+  "definition_hash": "ee2f4c3767b75e00603bf2dc181b9fb9c115bcc39c42a18243621efcc015558e",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-07",
+  "offering_id": "V05",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-43ccbea05870",
+  "definition_hash": "50fcfd63daf0e5315a2f315bc8c542fe1e07f8b8be73ced4bb3fc89bd7aa45a3",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-08",
+  "offering_id": "V05",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Turbine Performance Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-ae77576a7544",
+  "definition_hash": "0555632e7182df5304e18e2dc94a32f2fae68085d9300387fc899a77aa4d5332",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-09",
+  "offering_id": "V05",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-a5a6eef12e78",
+  "definition_hash": "e8780e4de67a80c663a6ae0e86334d97582d96b5f58c8fd06896b185988c0aa8",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-10",
+  "offering_id": "V05",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-856797027dde",
+  "definition_hash": "244b08e57c861fed47347b868bfea61aae122a0c11cd05ec5f858d3df4d7f7c2",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ },
+ {
+  "scenario_id": "SCN-V05-11",
+  "offering_id": "V05",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Turbine Performance Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TURBPF-AGENT-001",
+  "deploy": [
+   "V05"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V05",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "GT-1",
+    "subject_id": "GT-1",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on GT-1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1908509b0a2d",
+  "definition_hash": "e6e640c2169e6e547df245f5b77448288942321379163422459a5dd64130357b",
+  "input_hash": "e966e1ecea6f55a8db2547e0bbc321a6d0ec58ce72f7e39cf57926a30309f301"
+ }
+]

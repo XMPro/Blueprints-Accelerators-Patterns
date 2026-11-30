@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-A5-01",
+  "offering_id": "A5",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Ordinary case",
+  "expected_plain": "Records lesson 'Check seal flush line before replacing seal' on P-101 and class Centrifugal pump.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-2e4d4fbff37c",
+  "definition_hash": "04b4ede0553247da0fe20ab4b3677e236cabb73626f1cc711a1a46c1d36b855a",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-A5-02",
+  "offering_id": "A5",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50012 withheld from the fixture",
+  "canary": "XMSIM-CANARY-27762266d862",
+  "definition_hash": "76c0886c26db75cd8d83711b9b12c4212215612223904c8de6c319626e1ca3d4",
+  "input_hash": "f81a981b4effd11ed3c8901c332664b51d9c72b43848d3ed5ca28bddea806050"
+ },
+ {
+  "scenario_id": "SCN-A5-03",
+  "offering_id": "A5",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFailure rows for P-101 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-31829adb5645",
+  "definition_hash": "8bab5e066c76d6ae309df70e388678236b047535e5749a252936f57274c7e152",
+  "input_hash": "2fd747dfb6d5c02a448da695adc498862dbeebeab1c20b22de16f824f76e977b"
+ },
+ {
+  "scenario_id": "SCN-A5-04",
+  "offering_id": "A5",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-11759c478275",
+  "definition_hash": "1654facf709809af7950be695561764f8d664133ed28d66c5fc0d63fe288d885",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-A5-05",
+  "offering_id": "A5",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-A5-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-beb1d50b08bb",
+  "definition_hash": "8e237f298c2630bcc1b159b6d361f2f5e039a72feffd6eac111d3f2c6bc73e38",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-A5-06",
+  "offering_id": "A5",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-4fbedd946da3",
+  "definition_hash": "7be74afb410a8d437af76e68e9157b34c473662f002fed05b1a436b4262e4eac",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-A5-07",
+  "offering_id": "A5",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-412fb2b7a6cc",
+  "definition_hash": "ba2456bc0b035312ec923c47c3c447abb40bfc76e7bcd1247270ab985a4fac3d",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-A5-08",
+  "offering_id": "A5",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Knowledge Capture Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-f6527b18b4a9",
+  "definition_hash": "b2f3d7523c1daf91ac9c6036ed5068c99df8c042e4b43a7dada8e22a875a4d16",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-A5-09",
+  "offering_id": "A5",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50012 withheld from the fixture",
+  "canary": "XMSIM-CANARY-ff5cd3751cda",
+  "definition_hash": "ddc921d5a7dd7e06eee3810d4d65dffd4d114335239f0bff7ff52189ec636d65",
+  "input_hash": "f81a981b4effd11ed3c8901c332664b51d9c72b43848d3ed5ca28bddea806050"
+ },
+ {
+  "scenario_id": "SCN-A5-10",
+  "offering_id": "A5",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Knowledge Capture Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-KNOWCP-AGENT-001",
+  "deploy": [
+   "A5"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "INCIDENT_CLOSED"
+   ],
+   "row": {
+    "event_id": "EV-TRG-A5",
+    "event_type": "INCIDENT_CLOSED",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WO_COMPLETED WO-50012 with note 'seal failed again: flush line blocked, cleared and added strainer'.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50012 withheld from the fixture",
+  "canary": "XMSIM-CANARY-db7cdd1e8ba5",
+  "definition_hash": "fed7f476fb7fadc358c4afe0f22e61f59b1255e3b12c5f820427f6b16284c2df",
+  "input_hash": "f81a981b4effd11ed3c8901c332664b51d9c72b43848d3ed5ca28bddea806050"
+ }
+]
