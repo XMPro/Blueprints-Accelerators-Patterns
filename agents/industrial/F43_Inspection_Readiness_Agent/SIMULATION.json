@@ -1,0 +1,164 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "F43",
+  "package": "F43_Inspection_Readiness_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-INSRDY-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "ORDER_RELEASE",
+      "meaning": "A production order is about to be released."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-INSRDY-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Production Master Data Lookup",
+      "id": "TOOL-IND-044-PRODUCTION-MASTER-DATA-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionMasterDataLookup",
+      "table": "dbo.IndMaterialMaster",
+      "columns": "material_id, description, routing_id, recipe_id, inspection_plan_id, bom_complete, last_changed_utc, issues",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Characteristic Lookup",
+      "id": "TOOL-IND-045-CHARACTERISTIC-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_CharacteristicLookup",
+      "table": "dbo.IndCharacteristic",
+      "columns": "characteristic_id, material_id, name, unit, lsl, usl, target, is_critical",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Quality Lookup",
+      "id": "TOOL-IND-017-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_QualityLookup",
+      "table": "dbo.IndQualityResult",
+      "columns": "result_id, lot_id, order_id, characteristic, value, result, defect_class, inspected_utc, inspector",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    }
+  ],
+  "actions": [
+    {
+      "name": "record-inspection-result",
+      "id": "ACTION-IND-050-RECORD-INSPECTION-RESULT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter documents"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-F43-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-F43-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F43-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F43-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F43-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F43-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F43-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F43-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F43-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F43-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

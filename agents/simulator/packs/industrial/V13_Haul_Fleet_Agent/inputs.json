@@ -1,0 +1,458 @@
+{
+ "SCN-V13-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V13-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "TRK-07": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   },
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

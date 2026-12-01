@@ -1,0 +1,160 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "F49",
+  "package": "F49_Traceability_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-TRACE-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "SHIP_REQUEST",
+      "meaning": "A serial number or lot is about to ship."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-TRACE-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Genealogy Lookup",
+      "id": "TOOL-IND-041-GENEALOGY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_GenealogyLookup",
+      "table": "dbo.IndGenealogy",
+      "columns": "child_id, parent_id, relation, record_complete, missing_records",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Quality Lookup",
+      "id": "TOOL-IND-017-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_QualityLookup",
+      "table": "dbo.IndQualityResult",
+      "columns": "result_id, lot_id, order_id, characteristic, value, result, defect_class, inspected_utc, inspector",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Batch Lookup",
+      "id": "TOOL-IND-023-BATCH-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_BatchLookup",
+      "table": "dbo.IndBatch",
+      "columns": "batch_id, recipe_id, phase, status, started_utc, golden_batch_id, deviation_score, record_status, deviations",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "propose-quality-hold",
+      "id": "ACTION-IND-034-PROPOSE-QUALITY-HOLD",
+      "authority": "APPROVAL",
+      "approver": "Quality"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead",
+    "Quality"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-F49-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-F49-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F49-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F49-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F49-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F49-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F49-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F49-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F49-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F49-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F49-11",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

@@ -1,0 +1,704 @@
+{
+ "SCN-E35-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-12": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-E35-13": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "agent_id": "IND-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-SPARES-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

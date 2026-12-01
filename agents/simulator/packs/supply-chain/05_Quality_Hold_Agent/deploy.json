@@ -1,0 +1,462 @@
+{
+ "SCN-SC05-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC05-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "agent_id": "SC-QUAL-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-QUAL-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

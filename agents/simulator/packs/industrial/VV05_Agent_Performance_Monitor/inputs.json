@@ -1,0 +1,191 @@
+{
+ "SCN-VV05-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAgentChange",
+    "op": "delete",
+    "key": {
+     "change_id": "AC-0031"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAgentChange",
+    "op": "update",
+    "key": {
+     "change_id": "AC-0031"
+    },
+    "row": {
+     "changed_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAgentChange",
+    "op": "delete",
+    "key": {
+     "change_id": "AC-0031"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAgentChange",
+    "op": "delete",
+    "key": {
+     "change_id": "AC-0031"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-VV05-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

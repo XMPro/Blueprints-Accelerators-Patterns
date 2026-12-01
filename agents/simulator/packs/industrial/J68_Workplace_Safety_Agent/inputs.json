@@ -1,0 +1,222 @@
+{
+ "SCN-J68-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-J68-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndSafetyObservation",
+    "op": "insert",
+    "row": {
+     "observation_id": "SYN-OBSERVATION-1"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

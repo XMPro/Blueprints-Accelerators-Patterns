@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-S1-01",
+  "offering_id": "S1",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Ordinary case",
+  "expected_plain": "Raises a Process alert on H-301: TMT limit in about 50 minutes; cause feed rate rising 2%/h.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c7dacc5111fc",
+  "definition_hash": "bfed8a1be378500eaa82399919379dac278b87eed59cb2f0730609dd0ec556bd",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-S1-02",
+  "offering_id": "S1",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFRSRun rows for asset_id H-301 withheld from the fixture",
+  "canary": "XMSIM-CANARY-4913e26e2b10",
+  "definition_hash": "af2b8c644ec8a67d3a7d943b38ec3685f6d0d239ce75ef46ed6d82b97d0fb747",
+  "input_hash": "b50e1564a27dbbd16a8f10dcbfd7c19aa225efcecb967c6048d995bc8b0967d2"
+ },
+ {
+  "scenario_id": "SCN-S1-03",
+  "offering_id": "S1",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFRSRun rows for H-301 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-3d74c28d7a3e",
+  "definition_hash": "a1c6c5f99ac22b40233a21cadfee2e1bab3f621bfdfb4913ea24daeda996f22f",
+  "input_hash": "5ce8f885726d15f814264abd2958ba115aaa1659495a4b6844132f799769b2e8"
+ },
+ {
+  "scenario_id": "SCN-S1-04",
+  "offering_id": "S1",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-c7db7127cdeb",
+  "definition_hash": "f8e04932716b21973380c82db51c1db94129c4542313136bdd5561d1e5dea4bd",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-S1-05",
+  "offering_id": "S1",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-S1-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-016fbcc7ae85",
+  "definition_hash": "ce87c1046d64bae5d6edf71977b0ced6ea91b04bc9db3d7ee23bf7e9af723a3b",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-S1-06",
+  "offering_id": "S1",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-78b6c1290d53",
+  "definition_hash": "944aa862bed47568930dba0585665387ce89378164925cafecad80c15c6cebf8",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-S1-07",
+  "offering_id": "S1",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-624c1106b77d",
+  "definition_hash": "6de63337ae23a94fe09e14b01c1e15e4e1cdf1140d77b1472bef31755430a738",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-S1-08",
+  "offering_id": "S1",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Overwatch Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-09ec1261c4ab",
+  "definition_hash": "3769a66113c56d0d93e06b12f45ea65db63357278b493df30bb38e43040ce898",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-S1-09",
+  "offering_id": "S1",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFRSRun rows for asset_id H-301 withheld from the fixture",
+  "canary": "XMSIM-CANARY-3201d8f02712",
+  "definition_hash": "7c16986332a8d8ee3948e87eeacce14acab02291375378b49839d9e39285be63",
+  "input_hash": "b50e1564a27dbbd16a8f10dcbfd7c19aa225efcecb967c6048d995bc8b0967d2"
+ },
+ {
+  "scenario_id": "SCN-S1-10",
+  "offering_id": "S1",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Overwatch Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OVRWCH-AGENT-001",
+  "deploy": [
+   "S1"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_DUE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-S1",
+    "event_type": "FRS_DUE",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_DUE: 30-minute overwatch on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFRSRun rows for asset_id H-301 withheld from the fixture",
+  "canary": "XMSIM-CANARY-2c8aa605c67a",
+  "definition_hash": "c25deb7433bb08d43a8100edee1df61200d6b47e2b6a8047cb36cf6140dad96e",
+  "input_hash": "b50e1564a27dbbd16a8f10dcbfd7c19aa225efcecb967c6048d995bc8b0967d2"
+ }
+]

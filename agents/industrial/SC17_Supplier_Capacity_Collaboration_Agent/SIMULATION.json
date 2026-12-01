@@ -1,0 +1,215 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC17",
+  "package": "SC17_Supplier_Capacity_Collaboration_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-SUPCAP-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "PLAN_CYCLE",
+      "meaning": "A planning cycle is due, or demand, supply or capacity moved beyond the configured percent."
+    },
+    {
+      "event": "SUPPLIER_CAPACITY",
+      "meaning": "A supplier confirmed, changed or missed a capacity commitment, or a forecast is due to be shared."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-SUPCAP-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Supplier Capacity Lookup",
+      "id": "TOOL-IND-069-SUPPLIER-CAPACITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SupplierCapacityLookup",
+      "table": "dbo.IndSupplierCapacity",
+      "columns": "supplier_id, item_id, period_start_utc, forecast_shared, forecast_new, capacity_confirmed, unit, confirmed_utc, status",
+      "also_reads": null,
+      "written_by": "simulated external system"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-IND-064-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SupplierLookup",
+      "table": "dbo.IndSupplier",
+      "columns": "supplier_id, name, commodity, status, approved, single_source_items, on_time_pct, quality_ppm, esg_rating, esg_updated_utc, documents_status, documents_expire_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Demand and Supply Plan Lookup",
+      "id": "TOOL-IND-068-DEMAND-AND-SUPPLY-PLAN-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DemandandSupplyPlanLookup",
+      "table": "dbo.IndDemandPlan",
+      "columns": "plan_id, item_id, period_start_utc, demand_qty, supply_qty, capacity_qty, unit, plan_version, source",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Purchase Order Lookup",
+      "id": "TOOL-IND-065-PURCHASE-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PurchaseOrderLookup",
+      "table": "dbo.IndPurchaseOrder",
+      "columns": "po_id, line_no, supplier_id, item_id, item_revision, qty, unit, unit_price, currency, due_utc, confirmed_utc, status, received_qty, buyer",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "share-forecast-with-supplier",
+      "id": "ACTION-IND-060-SHARE-FORECAST-WITH-SUPPLIER",
+      "authority": "BOUNDED",
+      "approver": "Planner"
+    },
+    {
+      "name": "record-capacity-confirmation",
+      "id": "ACTION-IND-061-RECORD-CAPACITY-CONFIRMATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead",
+    "Planner"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC17-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC17-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC17-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC17-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC17-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC17-09",
+      "acceptance_case": "11",
+      "title": "Edge: increase at the limit",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-10",
+      "acceptance_case": "12",
+      "title": "Edge: decrease above the limit",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-11",
+      "acceptance_case": "13",
+      "title": "Edge: no earlier shared forecast",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-12",
+      "acceptance_case": "14",
+      "title": "Failure: negative magnitude",
+      "semantic_id": "package-failure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC17-13",
+      "acceptance_case": "15",
+      "title": "Edge: missed confirmation",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-14",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-15",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC17-16",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

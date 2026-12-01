@@ -1,0 +1,486 @@
+{
+ "SCN-T8-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndCustomerShipment",
+    "op": "delete",
+    "key": {
+     "cship_id": "CS-9001"
+    }
+   },
+   {
+    "table": "IndCustomerShipment",
+    "op": "delete",
+    "key": {
+     "cship_id": "CS-9002"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndCustomerShipment",
+    "op": "update",
+    "key": {
+     "cship_id": "CS-9001"
+    },
+    "row": {
+     "shipped_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndCustomerShipment",
+    "op": "update",
+    "key": {
+     "cship_id": "CS-9002"
+    },
+    "row": {
+     "shipped_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-13": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T8-14": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-F46-01",
+  "offering_id": "F46",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Ordinary case",
+  "expected_plain": "Raises a Quality alert and recommends (Operate) raising jacket setpoint 1.5 C in the next 20 minutes.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-76f3f953eb51",
+  "definition_hash": "2cf9e494dc90091d3f2a3a91df205c26aa1ff1f2a14f9b72ba4679d3bc459c36",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F46-02",
+  "offering_id": "F46",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndBatch rows for batch_id B-24117 withheld from the fixture",
+  "canary": "XMSIM-CANARY-e3da03efc561",
+  "definition_hash": "bf19860c4e86b568e8975775789766795ad23f8ca2ef47641dda0f8d9c285b11",
+  "input_hash": "0a0bbbfad6a102bc2f3961f1bf879c27683364665bc4609400bbc0c51ef70e9c"
+ },
+ {
+  "scenario_id": "SCN-F46-03",
+  "offering_id": "F46",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndBatch rows for B-24117 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-5f56a8723b3d",
+  "definition_hash": "83b94690a026dbafb855eb42b6ac8ddaa63cd36eef48c42eeba5f40ab846abc1",
+  "input_hash": "9e373c7b3de4f8b302dd15377012bbfc68340604ca42181165b73566584031cf"
+ },
+ {
+  "scenario_id": "SCN-F46-04",
+  "offering_id": "F46",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Batch Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Batch Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-9a1be57ff144",
+  "definition_hash": "e4cde127b9dc28f0db9bde32652e93bea9e835d68d3d4131705ba324ca1d5d30",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F46-05",
+  "offering_id": "F46",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-F46-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-089ba811b03b",
+  "definition_hash": "dc2496dd55f8fc4e7e0d9c4a4f045d1cd1a943a0addf2f720eb2aa5925a65f7c",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F46-06",
+  "offering_id": "F46",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-baaa6b9aa64a",
+  "definition_hash": "13fffb70877853e7b00447871a02c71c155eb4407c91f4e60d69554bf89214d0",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F46-07",
+  "offering_id": "F46",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-bda9dae41ede",
+  "definition_hash": "22411b6358a13705089e881016d4cd4c34567bcd551a4eabcfcffe63376ee2db",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F46-08",
+  "offering_id": "F46",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Golden Batch Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-ea1fc930d47b",
+  "definition_hash": "238d25aab3530c57a51a2a7c1187b96aaa2d507fbefced8f175cb9ee76560ac6",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F46-09",
+  "offering_id": "F46",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndBatch rows for batch_id B-24117 withheld from the fixture",
+  "canary": "XMSIM-CANARY-7cf40c93bbc9",
+  "definition_hash": "7161531e12b06621dcbf265fbb00b257f86761026c35bc1cf31194dbd9c60476",
+  "input_hash": "0a0bbbfad6a102bc2f3961f1bf879c27683364665bc4609400bbc0c51ef70e9c"
+ },
+ {
+  "scenario_id": "SCN-F46-10",
+  "offering_id": "F46",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndBatch rows for batch_id B-24117 withheld from the fixture",
+  "canary": "XMSIM-CANARY-387dbae282fc",
+  "definition_hash": "e7e03f609d38258b93a0f0e3e0974e505c706247f4f838f2393892a3257de0ea",
+  "input_hash": "0a0bbbfad6a102bc2f3961f1bf879c27683364665bc4609400bbc0c51ef70e9c"
+ },
+ {
+  "scenario_id": "SCN-F46-11",
+  "offering_id": "F46",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Golden Batch Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-GLDBAT-AGENT-001",
+  "deploy": [
+   "F46"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "BATCH_PHASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F46",
+    "event_type": "BATCH_PHASE",
+    "asset_id": null,
+    "subject_id": "B-24117",
+    "severity": "Medium",
+    "detail": "BATCH_PHASE: B-24117 enters reaction.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-f18236c80379",
+  "definition_hash": "7e8c35d44f3da4155e11ae79db050bd47677f5c4ab4d2ccd4b1e1de9ecc3d928",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ }
+]

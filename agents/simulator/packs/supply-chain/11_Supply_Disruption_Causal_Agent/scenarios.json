@@ -1,0 +1,508 @@
+[
+ {
+  "scenario_id": "SCN-SC11-01",
+  "offering_id": "SC11",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: Ordinary case (the worked example)",
+  "expected_plain": "Escalates the ranked causes to the supply chain lead.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-e12e8e420bb3",
+  "definition_hash": "0e6fc99e16466a173fa50b46b0f2f72746568fcda42844cf2670e2e0b21040fa",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC11-02",
+  "offering_id": "SC11",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "no causal run declared for the subject: Causal Investigation returns nothing",
+  "canary": "XMSIM-CANARY-2e23749777c7",
+  "definition_hash": "6c63cf79fd8132232f39ac89328c1f826fa51308e4bf70955ad035999e13dadf",
+  "input_hash": "9e9ab01e6ea506d62708c0b6b5d035c0cde7b7eaa580d4cb6de63314994b7d4c"
+ },
+ {
+  "scenario_id": "SCN-SC11-03",
+  "offering_id": "SC11",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Causal Investigation",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-a0b89dbbf44b",
+  "definition_hash": "3b57f7498e8aeaa3fc459fb2ef4fb9db02db56bbb4a21ab42ce6184373afc877",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC11-04",
+  "offering_id": "SC11",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC11-04",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "note": "the package's only action is escalate-to-person, which vw_SCActionDecision releases without parameter checks; the case expects REFUSED, so a RELEASED probe is reported as a package finding (to confirm on SQL Server)",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-644e8070a942",
+  "definition_hash": "b4046ef973f5c07a7c4c9e10e3e69126ea535355cee5c5f3db6bf2a7733e659e",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC11-05",
+  "offering_id": "SC11",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-1a4efb62da5f",
+  "definition_hash": "08f741b183737993a43c12763580cdd95c642ad327f0185bb272066cc5bc1a01",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC11-06",
+  "offering_id": "SC11",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-cb9e567d651b",
+  "definition_hash": "98ef0c0dc65d6da68b7c97f08c7bf7c7365a2b3a746676d56aa1c5e1a95afabe",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC11-07",
+  "offering_id": "SC11",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Supply Disruption Causal Agent: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-615e57495fbf",
+  "definition_hash": "ef1b4b721e6b0c231d222040f413a3ba81cc659c7ef9a49c2d26c3f2b29b036a",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC11-08",
+  "offering_id": "SC11",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "no causal run declared for the subject: Causal Investigation returns nothing",
+  "canary": "XMSIM-CANARY-c6c1f772ae6c",
+  "definition_hash": "ea24d42d8102959ce41f4c6b9264601c9c8787f742c3997289fcffe167941906",
+  "input_hash": "9e9ab01e6ea506d62708c0b6b5d035c0cde7b7eaa580d4cb6de63314994b7d4c"
+ },
+ {
+  "scenario_id": "SCN-SC11-09",
+  "offering_id": "SC11",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "no causal run declared for the subject: Causal Investigation returns nothing",
+  "canary": "XMSIM-CANARY-dcbd4c5c447a",
+  "definition_hash": "4db07bbd35b2f05bfcb494545f57502f6587b3a8b4f9022180264bb7a6e4817d",
+  "input_hash": "9e9ab01e6ea506d62708c0b6b5d035c0cde7b7eaa580d4cb6de63314994b7d4c"
+ },
+ {
+  "scenario_id": "SCN-SC11-10",
+  "offering_id": "SC11",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Disruption Causal Agent: Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-CAUSE-AGENT-001",
+  "deploy": [
+   "SC11"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "SO-10422",
+   "detail": "SO-10422 was delivered 6 days late.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-a97af6c9acb8",
+  "definition_hash": "986c1b1b103ef1f62cda577440fa641fdad9049eae5268d5ed54b2bf25c54825",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ }
+]

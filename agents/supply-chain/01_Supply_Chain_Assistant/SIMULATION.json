@@ -1,0 +1,108 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC01",
+  "package": "01_Supply_Chain_Assistant",
+  "runtime": "supply-chain",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": null,
+  "agents": [
+    "SC-ASSIST-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "QUESTION",
+      "meaning": "A person asks a question in chat; the assistant has no observation events."
+    }
+  ],
+  "observation_streams": [],
+  "tools": [
+    {
+      "name": "Inventory Lookup",
+      "id": "TOOL-SC-001-INVENTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_InventoryLookup",
+      "table": "dbo.SCInventory",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPlanningParameter"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Sales Order Lookup",
+      "id": "TOOL-SC-003-SALES-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SalesOrderLookup",
+      "table": "dbo.SCSalesOrder",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCSalesOrderLine"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Purchase Order Lookup",
+      "id": "TOOL-SC-002-PURCHASE-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_PurchaseOrderLookup",
+      "table": "dbo.SCPurchaseOrder",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-SC-004-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SupplierLookup",
+      "table": "dbo.SCSupplier",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPurchaseOrder"
+      ],
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [],
+  "approver_roles": [],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC01-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case (the worked example)",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC01-02",
+      "acceptance_case": "2",
+      "title": "A tool returns nothing for a fact the decision needs",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC01-03",
+      "acceptance_case": "3",
+      "title": "A tool stream is stopped",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC01-04",
+      "acceptance_case": "21",
+      "title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC01-05",
+      "acceptance_case": "22",
+      "title": "Edge: no history: A history search the output relies on returns no records",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

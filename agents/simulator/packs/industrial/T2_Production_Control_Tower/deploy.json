@@ -1,0 +1,1754 @@
+{
+ "SCN-T2-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T2-12": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PRDPRF-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-OEE-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-DISP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "agent_id": "IND-PTOWER-PCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-recovery-plan"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "propose-reschedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PTOWER-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Scheduler"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

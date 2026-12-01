@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-V01-01",
+  "offering_id": "V01",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Operate): reduce excess O2 to 3.0% in 0.5% steps, keeping TMT margin above 10 C.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-236316367f9f",
+  "definition_hash": "122b3543ef02294d809126f6007cd13def6c71bbb76923b7625ea8b18779413e",
+  "input_hash": "061b0fd167a26a43ec319bfc0ebd798d54ffd4e930d78d943fa2c9625cb86e49"
+ },
+ {
+  "scenario_id": "SCN-V01-02",
+  "offering_id": "V01",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndPerformanceCalc rows for asset_id H-301 withheld from the fixture",
+  "canary": "XMSIM-CANARY-63a3210b0cfa",
+  "definition_hash": "cdb1f1f45b01220e8f59b6ac40365b137eb3b68cc6ad847e31760d87be3231bb",
+  "input_hash": "81243345cc410b11f765334b6598fbd6957ee0f13b35bcdbcd05556a1f8afcaf"
+ },
+ {
+  "scenario_id": "SCN-V01-03",
+  "offering_id": "V01",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndPerformanceCalc rows for H-301 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-dcfe64529d61",
+  "definition_hash": "7e2e684e1cb9fe207689500c68caab9f32b4fa11455c858e7f2572c1eb47e5b8",
+  "input_hash": "855af2488408ba42bc154786afd6e7c14866ab57ccaeee1f1b2e52dd4a07da46"
+ },
+ {
+  "scenario_id": "SCN-V01-04",
+  "offering_id": "V01",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-05e58842f1a5",
+  "definition_hash": "28cdf168b966be34134e91751002ebc1e1ccb3e677d97b58d2edc89a8de983e7",
+  "input_hash": "061b0fd167a26a43ec319bfc0ebd798d54ffd4e930d78d943fa2c9625cb86e49"
+ },
+ {
+  "scenario_id": "SCN-V01-05",
+  "offering_id": "V01",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-V01-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-a141f3737c9e",
+  "definition_hash": "943c821a7e588e06230479322ab6b09431993d75882b72c0c8826a844b56c104",
+  "input_hash": "061b0fd167a26a43ec319bfc0ebd798d54ffd4e930d78d943fa2c9625cb86e49"
+ },
+ {
+  "scenario_id": "SCN-V01-06",
+  "offering_id": "V01",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-84f4e2070c0c",
+  "definition_hash": "bd4ffc747e887404b3660684184e003579980e422e26b68ecc817b68c0506bee",
+  "input_hash": "061b0fd167a26a43ec319bfc0ebd798d54ffd4e930d78d943fa2c9625cb86e49"
+ },
+ {
+  "scenario_id": "SCN-V01-07",
+  "offering_id": "V01",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-235606a0a28c",
+  "definition_hash": "46e17dd3e11c52dcf699baa20108124eef3721925002c58b446c84bc9acf73f9",
+  "input_hash": "061b0fd167a26a43ec319bfc0ebd798d54ffd4e930d78d943fa2c9625cb86e49"
+ },
+ {
+  "scenario_id": "SCN-V01-08",
+  "offering_id": "V01",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Fired Heater Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-d242a7417d71",
+  "definition_hash": "a22c21472d53050e6d061578be109af1a4af38d91fbea9e00044759b4f10baa7",
+  "input_hash": "061b0fd167a26a43ec319bfc0ebd798d54ffd4e930d78d943fa2c9625cb86e49"
+ },
+ {
+  "scenario_id": "SCN-V01-09",
+  "offering_id": "V01",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndPerformanceCalc rows for asset_id H-301 withheld from the fixture",
+  "canary": "XMSIM-CANARY-e0f668c66c6e",
+  "definition_hash": "9b701944018714894f81c4cad7bea9bc98e7dee547d878f6722a05d71fa3eaaa",
+  "input_hash": "81243345cc410b11f765334b6598fbd6957ee0f13b35bcdbcd05556a1f8afcaf"
+ },
+ {
+  "scenario_id": "SCN-V01-10",
+  "offering_id": "V01",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "2 IndPerformanceCalc rows for asset_id H-301 withheld from the fixture",
+  "canary": "XMSIM-CANARY-000ca09fb4a1",
+  "definition_hash": "672bcd051b2a7d5bdae7e07e22467ab22760d0091a482695e8fc5eb2c83e5819",
+  "input_hash": "81243345cc410b11f765334b6598fbd6957ee0f13b35bcdbcd05556a1f8afcaf"
+ },
+ {
+  "scenario_id": "SCN-V01-11",
+  "offering_id": "V01",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Fired Heater Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-HEATER-AGENT-001",
+  "deploy": [
+   "V01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PERFORMANCE_CALC"
+   ],
+   "row": {
+    "event_id": "EV-TRG-V01",
+    "event_type": "PERFORMANCE_CALC",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "PERFORMANCE_CALC on H-301.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1385b8434319",
+  "definition_hash": "773bd39f70bb31518aee45e22ec5556633fb22ded286200211ea2b972d5fa304",
+  "input_hash": "061b0fd167a26a43ec319bfc0ebd798d54ffd4e930d78d943fa2c9625cb86e49"
+ }
+]

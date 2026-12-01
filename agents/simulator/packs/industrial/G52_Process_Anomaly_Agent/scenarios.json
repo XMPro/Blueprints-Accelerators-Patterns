@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-G52-01",
+  "offering_id": "G52",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Ordinary case",
+  "expected_plain": "Raises a Process alert on C-401: reflux and tray 12 diverging, starts at reflux.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-45e8894b66c0",
+  "definition_hash": "eb8c6b3f208f09e3424d52e0853e17b51a186cb18ebc0895174724342d1b6071",
+  "input_hash": "81d33cf14ed034c2af13c72dbd926d3d85db901effd2b478f90b8f12d739e925"
+ },
+ {
+  "scenario_id": "SCN-G52-02",
+  "offering_id": "G52",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Data Quality Lookup result declared for {'asset_id': 'C-401', 'asset_class': 'Distillation column', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-441b08bd1888",
+  "definition_hash": "90d187dec220a2ff4b6b010a567ddc36bd1f895924144d94990ebe2c6fe482d8",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G52-03",
+  "offering_id": "G52",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Data Quality Lookup flags TIC-406.PV Suspect (flatline 8 h); the sensor is frozen in the observation layer",
+  "canary": "XMSIM-CANARY-9523bdb9dfbd",
+  "definition_hash": "17c23c04d2c0e29e14f56a548e4692536cb9386341607b872f443e10332559eb",
+  "input_hash": "e68b915b13886271f33ff7694197370b820b01a7fa7808582171d5a073f5e45c"
+ },
+ {
+  "scenario_id": "SCN-G52-04",
+  "offering_id": "G52",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-543f4ab0d5a7",
+  "definition_hash": "3985b19bb14a66eaaaa8b0f377c12c7b9a5f0dff277579cb819a8ee9cb2da31c",
+  "input_hash": "81d33cf14ed034c2af13c72dbd926d3d85db901effd2b478f90b8f12d739e925"
+ },
+ {
+  "scenario_id": "SCN-G52-05",
+  "offering_id": "G52",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-G52-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-f501b1c3df73",
+  "definition_hash": "cf8f30c47338ffe8bbb4e60f140a1cdb3aaaf15863ab9b379c8edbed11565f91",
+  "input_hash": "81d33cf14ed034c2af13c72dbd926d3d85db901effd2b478f90b8f12d739e925"
+ },
+ {
+  "scenario_id": "SCN-G52-06",
+  "offering_id": "G52",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-f0ceb8268e0e",
+  "definition_hash": "59049a5b98a376b7c564933ffea8c325b2aea2a7967891499b03c88b33b78a3e",
+  "input_hash": "81d33cf14ed034c2af13c72dbd926d3d85db901effd2b478f90b8f12d739e925"
+ },
+ {
+  "scenario_id": "SCN-G52-07",
+  "offering_id": "G52",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-cafc543ef387",
+  "definition_hash": "2ab76af9a783712ca10270b5d975dbfa8837c79d5f2f7d28c4e7e8d4e6b232fa",
+  "input_hash": "81d33cf14ed034c2af13c72dbd926d3d85db901effd2b478f90b8f12d739e925"
+ },
+ {
+  "scenario_id": "SCN-G52-08",
+  "offering_id": "G52",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Process Anomaly Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-7194978ffd08",
+  "definition_hash": "b1b0a3b1e3371d5225aeea022d5f434487c581c3a09871291214cffbca6fb291",
+  "input_hash": "81d33cf14ed034c2af13c72dbd926d3d85db901effd2b478f90b8f12d739e925"
+ },
+ {
+  "scenario_id": "SCN-G52-09",
+  "offering_id": "G52",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Data Quality Lookup result declared for {'asset_id': 'C-401', 'asset_class': 'Distillation column', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-816aac272029",
+  "definition_hash": "6bf1f2f78aa8be97fb07ddf1afa5fa358d42d29d7aab661a3f1f7cce125d6259",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G52-10",
+  "offering_id": "G52",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Anomaly Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-ANOMLY-AGENT-001",
+  "deploy": [
+   "G52"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "PREDICTION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G52",
+    "event_type": "PREDICTION",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "PREDICTION: anomaly score 0.83 on C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Data Quality Lookup result declared for {'asset_id': 'C-401', 'asset_class': 'Distillation column', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-4ea43bcc01f8",
+  "definition_hash": "93b314e2d637766ebf265e61bb4a54c05d6162671d4e6f02aa261568c4ba4d35",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ }
+]

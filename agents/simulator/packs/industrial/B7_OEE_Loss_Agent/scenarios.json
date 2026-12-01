@@ -1,0 +1,1019 @@
+[
+ {
+  "scenario_id": "SCN-B7-01",
+  "offering_id": "B7",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Improve) on FIL-1: filler jams lead the ranking by minutes, 52 min in 7 stops, 55.9% of unplanned stop minutes (Downtime Ranking Lookup); starved infeed second by minutes and first by stops; planned changeover (13 min) is kept out of the ranking; label skew rejects (1,140 units) lead the quality loss; the Other share is reported as a coding gap; the loss value is unknown (no rate source).",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-cfd653803b72",
+  "definition_hash": "085e690cac608e4012a5bb29a842fc0faf278c8632a06c399238a562fa63ac37",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-02",
+  "offering_id": "B7",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-9aa932d77b4d",
+  "definition_hash": "fb840ec3a846cf6a5abcd5c91c8125757f1a754da0429d341b57b50f6541cf07",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B7-03",
+  "offering_id": "B7",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndDowntime rows for L1 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-3ed7606d3c6a",
+  "definition_hash": "c9d118abbdcb8196a78da5d145d8921ca5d26e38532d3dbdb0f5b999cec8bdb7",
+  "input_hash": "52d514b8b24555d8d3f335d5ed01765b20c8f945117069ada1c183882dd37e88"
+ },
+ {
+  "scenario_id": "SCN-B7-04",
+  "offering_id": "B7",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Downtime Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Downtime Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-01fc2283d6da",
+  "definition_hash": "de83f309e617660a03d6b69e6ee42923c68040ebb60d43edef74045f27b7acff",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-05",
+  "offering_id": "B7",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-B7-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-f1be0ed79d9e",
+  "definition_hash": "180b49039a04d6a0ff3d717bbcb40e1ad15232f833250e42d434ae162099d72d",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-06",
+  "offering_id": "B7",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-4ea2626b670a",
+  "definition_hash": "348e27bb539fd49f7538561850b94feb08530cf2a57109ec9b57f773dbadce69",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-07",
+  "offering_id": "B7",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-4aa800870f2c",
+  "definition_hash": "b3ab4ec914b0abd6c659d2ad296a24d657ed1b34ff5144d179ecd58e4348b876",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-08",
+  "offering_id": "B7",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "OEE Loss Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-a1e07b0b21fc",
+  "definition_hash": "23463d56b3d1a432a4c4d9410bb12fdc2b53742316557977fc9c9bdae882b5c6",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-09",
+  "offering_id": "B7",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-33a6b1484cbf",
+  "definition_hash": "9c96ce37c16f66311d826608488432fef686f8d4f5f21b6c80075ce801352f46",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B7-10",
+  "offering_id": "B7",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-4f4cc4bdc42f",
+  "definition_hash": "fd6b082214e8cb38c6e3ae7dece4117f6f6c2133f120d452e060ba80a30a9ec8",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B7-11",
+  "offering_id": "B7",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-8031cf567532",
+  "definition_hash": "b8ce19e0f1d058c157ac116632f5748159539dc957c714bd61ef877b6bc1c290",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-12",
+  "offering_id": "B7",
+  "case_number": "24",
+  "case_title": "Edge: missing export",
+  "semantic_id": "missing-export",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: missing export",
+  "expected_plain": "No OEE is published as current; the gap is stated first with the time of the last arrival",
+  "setup_text": "Source Freshness Lookup shows the MES feed Missing",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-f50e80ac9ed2",
+  "definition_hash": "d8f9857c166115dfed93c781a319c5aa3de838e0377a1a5b48f4917221a63eda",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-13",
+  "offering_id": "B7",
+  "case_number": "25",
+  "case_title": "Edge: missing component",
+  "semantic_id": "missing-component",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: missing component",
+  "expected_plain": "Availability and performance are reported; no OEE is given and no component is taken as 100%",
+  "setup_text": "OEE Lookup returns no quality figure for the shift",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-e040e35fba16",
+  "definition_hash": "9ee0d7218c78e2fd248242a77a5abfb938f5b59793f919bc5a992a34413cadd8",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-14",
+  "offering_id": "B7",
+  "case_number": "26",
+  "case_title": "Edge: other-heavy reason codes",
+  "semantic_id": "other-heavy-reason-codes",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: other-heavy reason codes",
+  "expected_plain": "Other stays outside the ranking; its share of unplanned stop minutes is reported as a finding",
+  "setup_text": "Recode the STARVED stops as OTHER so Other is the largest group by minutes",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-78bc71ecdcee",
+  "definition_hash": "a51abf0e2c64fcfe268908f5c47308db63a0033fbed1b8e5edf45149395814f0",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-15",
+  "offering_id": "B7",
+  "case_number": "28",
+  "case_title": "Edge: unattended run",
+  "semantic_id": "unattended-run",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: unattended run",
+  "expected_plain": "No question is asked; one OEE loss report with publish-report and no recommendation; the body opens 'Provisional (unattended run)', then the safety line, then the data age line; gaps are shown as gaps",
+  "setup_text": "The scheduled shift run with no one present",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-bdf6fad337d7",
+  "definition_hash": "70fd89f324447e999e9456043c202f5c4dbb9be500264dd6df1c9c0ffd518b6d",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-16",
+  "offering_id": "B7",
+  "case_number": "29",
+  "case_title": "Edge: unknown interval",
+  "semantic_id": "unknown-interval",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: unknown interval",
+  "expected_plain": "The source is named with its last arrival and 'age not judged: no expected interval'; nothing from it is reported as current",
+  "setup_text": "Source Freshness Lookup returns Unknown for a source (no expected interval configured)",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-154d1fd78ed9",
+  "definition_hash": "bc99109d5de0b01b2834e3bfff8a9a5a7b79f1b86d4e6087d51721e805d2cb9b",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-17",
+  "offering_id": "B7",
+  "case_number": "30",
+  "case_title": "Edge: new period with the same headline",
+  "semantic_id": "new-period-with-the-same-headline",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Edge: new period with the same headline",
+  "expected_plain": "A different report key; the report is published",
+  "setup_text": "Run for the next shift with the same headline",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-0ea7b3235570",
+  "definition_hash": "a2dda4693b1b578e74ad86e2b88b81fd91ec82207d913af0c004020f9680f9b0",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B7-18",
+  "offering_id": "B7",
+  "case_number": "31",
+  "case_title": "Normal: figures as returned",
+  "semantic_id": "figures-as-returned",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "OEE Loss Agent: Normal: figures as returned",
+  "expected_plain": "Every figure is a field returned by OEE Lookup or Downtime Ranking Lookup with its key and shift; no share of lost minutes is worked out; planned, unplanned and Other are kept apart",
+  "setup_text": "The worked example",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-OEE-AGENT-001",
+  "deploy": [
+   "B7"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "OEE_SHIFT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B7",
+    "event_type": "OEE_SHIFT",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "OEE_SHIFT for L1, the shift before last: OEE 60.9%.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-23ca15094feb",
+  "definition_hash": "5d8545fb20654523dd5b844c506185d3c960ac9477c68f210dbe61e51d098c07",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ }
+]

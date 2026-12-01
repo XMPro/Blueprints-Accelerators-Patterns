@@ -1,0 +1,132 @@
+{
+ "SCN-SC01-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001",
+     "agent_id": "SC-ASSIST-AGENT-001"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC01-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001",
+     "agent_id": "SC-ASSIST-AGENT-001"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC01-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001",
+     "agent_id": "SC-ASSIST-AGENT-001"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC01-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001",
+     "agent_id": "SC-ASSIST-AGENT-001"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC01-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-ASSIST-TEAM-001",
+     "agent_id": "SC-ASSIST-AGENT-001"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

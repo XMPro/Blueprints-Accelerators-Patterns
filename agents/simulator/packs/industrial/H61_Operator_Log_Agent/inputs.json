@@ -1,0 +1,385 @@
+{
+ "SCN-H61-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3011"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3012"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3013"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "update",
+    "key": {
+     "alarm_id": "AL-3011"
+    },
+    "row": {
+     "raised_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "update",
+    "key": {
+     "alarm_id": "AL-3012"
+    },
+    "row": {
+     "raised_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "update",
+    "key": {
+     "alarm_id": "AL-3013"
+    },
+    "row": {
+     "raised_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3011"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3012"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3013"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3011"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3012"
+    }
+   },
+   {
+    "table": "IndAlarm",
+    "op": "delete",
+    "key": {
+     "alarm_id": "AL-3013"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-H61-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

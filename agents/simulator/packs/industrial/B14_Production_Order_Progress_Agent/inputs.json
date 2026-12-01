@@ -1,0 +1,170 @@
+{
+ "SCN-B14-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "update",
+    "key": {
+     "order_id": "MO-8812"
+    },
+    "row": {
+     "due_at": "2026-11-06 12:00:00",
+     "released_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-B14-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "delete",
+    "key": {
+     "order_id": "MO-8812"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

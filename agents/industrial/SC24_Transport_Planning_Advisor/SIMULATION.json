@@ -1,0 +1,162 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC24",
+  "package": "SC24_Transport_Planning_Advisor",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-TRNPLN-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "SHIPMENT_PLAN",
+      "meaning": "Shipments are ready to plan, or a planned shipment is at risk."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-TRNPLN-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Shipment Lookup",
+      "id": "TOOL-IND-072-SHIPMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ShipmentLookup",
+      "table": "dbo.IndShipment",
+      "columns": "shipment_id, origin, destination, lane, mode, carrier_id, weight_t, ready_utc, due_utc, status, agreed_rate, currency",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Carrier Rate Lookup",
+      "id": "TOOL-IND-073-CARRIER-RATE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_CarrierRateLookup",
+      "table": "dbo.IndCarrierRate",
+      "columns": "carrier_id, lane, mode, rate_per_t, min_charge, currency, rate_valid_to_utc, on_time_pct",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "publish-analysis",
+      "id": "ACTION-IND-067-PUBLISH-ANALYSIS",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-recommendation",
+      "id": "ACTION-IND-002-RECORD-RECOMMENDATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC24-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC24-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC24-06",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC24-07",
+      "acceptance_case": "11",
+      "title": "Edge: arithmetic",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-08",
+      "acceptance_case": "12",
+      "title": "Edge: expired rate",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-09",
+      "acceptance_case": "13",
+      "title": "Edge: cost against service",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-10",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-11",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC24-12",
+      "acceptance_case": "23",
+      "title": "Failure: figure without a source",
+      "semantic_id": "unsourced-figure",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

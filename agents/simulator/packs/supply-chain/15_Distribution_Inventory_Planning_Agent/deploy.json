@@ -1,0 +1,622 @@
+{
+ "SCN-SC15-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-SC15-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "SCTeamScope",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCTeamAgent",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "agent_id": "SC-DIP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "flag-override-pattern"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "propose-plan-adjustment"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "SCActionPermission",
+    "row": {
+     "team_id": "XMPRO-SC-DIP-TEAM-001",
+     "action_name": "send-depot-plan-briefing"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "SCApprover",
+    "role": "Planner"
+   },
+   {
+    "table": "SCApprover",
+    "role": "Supply chain lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

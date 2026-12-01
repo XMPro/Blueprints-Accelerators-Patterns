@@ -1,0 +1,646 @@
+{
+ "SCN-K73-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-12": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-13": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-K73-14": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "agent_id": "IND-STRBLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-STRBLD-TEAM-001",
+     "action_name": "propose-data-stream"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Data Stream engineer"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

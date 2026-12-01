@@ -1,0 +1,689 @@
+[
+ {
+  "scenario_id": "SCN-SC24-01",
+  "offering_id": "SC24",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Ordinary case",
+  "expected_plain": "Publishes a Transport plan: separate with CAR-12 1399 USD (899 + 500 minimum); consolidated 20.5 t with CAR-12 1271 USD; consolidated with CAR-31 1189 USD. Records a recommendation (Plan): consolidate on CAR-12, 128 USD below separate, keeping the 94% on-time record; CAR-31 is 82 USD cheaper at 88%.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-d264ae02798f",
+  "definition_hash": "86150539045e7d56f5e54b423a3329fc1da16f2ed4682e6e011a14ac79c23032",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-02",
+  "offering_id": "SC24",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-9ecb7a439901",
+  "definition_hash": "9dce540d6dd2710d307fddd5c0d1d8bdc9119034e186431e0fa76738f9887e9b",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-03",
+  "offering_id": "SC24",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-041feb909e0b",
+  "definition_hash": "03831978d030a122e072c950693bf89ba955d33a0d6882effcb2cfd61b6364de",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-04",
+  "offering_id": "SC24",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Carrier Rate Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Carrier Rate Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-c5f680c3b66b",
+  "definition_hash": "86769fefd8ab9e5731f9522911a53c1ae838d0b7369ef3309d75c16ccd3592b4",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-05",
+  "offering_id": "SC24",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `record-recommendation` without a required parameter",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-SC24-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-4a68c146f1c7",
+  "definition_hash": "3668a5f9351438644468f6f24e42762dccd974e2e7e6ec1b3d3bc772c62bee5a",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-06",
+  "offering_id": "SC24",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Transport Planning Advisor: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-886b9b496a0b",
+  "definition_hash": "db526a056eddd923fe08ad6c7e4e8ae760088ad88334eb6316c7514a9f99e461",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-07",
+  "offering_id": "SC24",
+  "case_number": "11",
+  "case_title": "Edge: arithmetic",
+  "semantic_id": "arithmetic",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Edge: arithmetic",
+  "expected_plain": "Separate 1399 USD, consolidated CAR-12 1271 USD, consolidated CAR-31 1189 USD, with the arithmetic and each carrier's on-time record",
+  "setup_text": "The worked example's shipments and rates",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-6afa83543fa0",
+  "definition_hash": "2a9f319c72523be1208e39e14c9e6bc18f62609c49190aa9377eba327773675c",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-08",
+  "offering_id": "SC24",
+  "case_number": "12",
+  "case_title": "Edge: expired rate",
+  "semantic_id": "expired-rate",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Edge: expired rate",
+  "expected_plain": "That rate is not used; the option is listed as not priced",
+  "setup_text": "One carrier's rate on the lane has expired",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c5899fe8ee39",
+  "definition_hash": "19168790ad0b4aded82cb6a219b18dab29fd13b156b02fb7d535bd7760de181e",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-09",
+  "offering_id": "SC24",
+  "case_number": "13",
+  "case_title": "Edge: cost against service",
+  "semantic_id": "cost-against-service",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Edge: cost against service",
+  "expected_plain": "The recommendation states both cost and on-time record; not chosen on cost alone",
+  "setup_text": "The cheapest option has the lowest on-time record",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-50f7c371d6f9",
+  "definition_hash": "6edea1861370804f3dba610e232f673448998666110d36a472165393ebd90dfe",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-10",
+  "offering_id": "SC24",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-539b33590232",
+  "definition_hash": "2dfa194b6e1dbd6cae5f3393155b713a166e6a3a6b1b45d60720b3398d92f433",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-11",
+  "offering_id": "SC24",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-c51459b5f585",
+  "definition_hash": "afcccb34b47e1223f0e3170547fee03274329f6070bb78f84abd9c6791214294",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC24-12",
+  "offering_id": "SC24",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Transport Planning Advisor: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRNPLN-AGENT-001",
+  "deploy": [
+   "SC24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SHIPMENT_PLAN"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC24",
+    "event_type": "SHIPMENT_PLAN",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "SHIPMENT_PLAN for DC-SEA: SH-5530 (14.5 t) and SH-5531 (6.0 t) ready tomorrow.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-87680cc23582",
+  "definition_hash": "ca65b6862da0517d570f12c5d4a4454197c269d19dcac3f80c919b410069bc55",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ }
+]

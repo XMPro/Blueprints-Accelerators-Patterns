@@ -1,0 +1,259 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC13",
+  "package": "13_Procurement_Negotiation_Team",
+  "runtime": "supply-chain",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": null,
+  "agents": [
+    "SC-NEG-BUYER-AGENT-001",
+    "SC-NEG-NEGOT-AGENT-001",
+    "SC-NEG-SUPFU-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "REQUISITION` (Buyer Agent)",
+      "meaning": "A requisition or released replenishment request needs buying."
+    },
+    {
+      "event": "NEGOTIATION_CLOSED` (Buyer Agent)",
+      "meaning": "A negotiation ended in agreement or without."
+    },
+    {
+      "event": "SUPPLIER_OFFER` (Negotiator)",
+      "meaning": "A supplier made an offer in a running negotiation."
+    },
+    {
+      "event": "RECOMMENDATION_READY` (Negotiator)",
+      "meaning": "The negotiation engine produced its recommendation for a supplier offer."
+    },
+    {
+      "event": "PO_UNCONFIRMED` (Supplier Follow-up Agent)",
+      "meaning": "A PO has passed its confirmation window without a supplier confirmation."
+    },
+    {
+      "event": "PO_LATE` (Supplier Follow-up Agent)",
+      "meaning": "A PO is past its confirmed or requested date and not received."
+    },
+    {
+      "event": "SUPPLIER_MESSAGE` (Supplier Follow-up Agent)",
+      "meaning": "A supplier wrote about a PO."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to one of the agent's own actions after the first reply: a person approved, changed or rejected it, it expired, or the site integration dispatched, confirmed or failed it."
+    }
+  ],
+  "observation_streams": [
+    "datastreams/2. StreamConfigs/42_Obs_BuyerAgent_NEG",
+    "datastreams/2. StreamConfigs/43_Obs_Negotiator_NEG",
+    "datastreams/2. StreamConfigs/44_Obs_SupplierFollowupAgent_NEG"
+  ],
+  "tools": [
+    {
+      "name": "Quote and Contract Lookup",
+      "id": "TOOL-SC-011-QUOTE-CONTRACT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_QuoteContractLookup",
+      "table": "dbo.SCContract",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCQuote"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Budget Lookup",
+      "id": "TOOL-SC-019-BUDGET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_BudgetLookup",
+      "table": "dbo.SCBudget",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCInventory"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-SC-004-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SupplierLookup",
+      "table": "dbo.SCSupplier",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPurchaseOrder"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SOP Lookup",
+      "id": "TOOL-SC-010-SOP-LOOKUP",
+      "type": "data stream",
+      "view": "dbo.fn_SC_SopSearch",
+      "table": "dbo.SCSop",
+      "columns": [
+        "sop_id",
+        "title",
+        "revision",
+        "process_area",
+        "steps_json",
+        "warnings_json",
+        "owner_role"
+      ],
+      "also_reads": null,
+      "written_by": "demo SOPs (04_SC_SOP.sql)"
+    },
+    {
+      "name": "Negotiation Engine",
+      "id": "TOOL-SC-015-NEGOTIATION-ENGINE",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_NegotiationEngine",
+      "table": "dbo.SCNegotiation",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCNegotiationRecommendation"
+      ],
+      "written_by": "simulated external system"
+    },
+    {
+      "name": "Purchase Order Lookup",
+      "id": "TOOL-SC-002-PURCHASE-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_PurchaseOrderLookup",
+      "table": "dbo.SCPurchaseOrder",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Supplier Message Lookup",
+      "id": "TOOL-SC-005-SUPPLIER-MESSAGE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SupplierMessageLookup",
+      "table": "dbo.SCSupplierMessage",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPurchaseOrder"
+      ],
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "start-negotiation",
+      "id": "ACTION-SC-016-START-NEGOTIATION",
+      "authority": null,
+      "approver": "Buyer"
+    },
+    {
+      "name": "create-purchase-order-draft",
+      "id": "ACTION-SC-009-CREATE-PURCHASE-ORDER-DRAFT",
+      "authority": null,
+      "approver": "Buyer"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-SC-001-ESCALATE-TO-PERSON",
+      "authority": null,
+      "approver": null
+    },
+    {
+      "name": "send-counter-offer",
+      "id": "ACTION-SC-013-SEND-COUNTER-OFFER",
+      "authority": null,
+      "approver": "none"
+    },
+    {
+      "name": "accept-offer",
+      "id": "ACTION-SC-014-ACCEPT-OFFER",
+      "authority": null,
+      "approver": "Buyer"
+    },
+    {
+      "name": "end-negotiation",
+      "id": "ACTION-SC-015-END-NEGOTIATION",
+      "authority": null,
+      "approver": "none"
+    },
+    {
+      "name": "send-supplier-message",
+      "id": "ACTION-SC-002-SEND-SUPPLIER-MESSAGE",
+      "authority": null,
+      "approver": "none"
+    },
+    {
+      "name": "record-supplier-response",
+      "id": "ACTION-SC-003-RECORD-SUPPLIER-RESPONSE",
+      "authority": null,
+      "approver": "Buyer"
+    }
+  ],
+  "approver_roles": [
+    "Buyer",
+    "none"
+  ],
+  "services_to_stub": [
+    "service adapter sc_negotiation"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC13-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case (the worked example)",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC13-02",
+      "acceptance_case": "2",
+      "title": "A tool returns nothing for a fact the decision needs",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC13-03",
+      "acceptance_case": "3",
+      "title": "A tool stream is stopped",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC13-04",
+      "acceptance_case": "4",
+      "title": "An action with a missing parameter or unknown ID",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC13-05",
+      "acceptance_case": "5",
+      "title": "A person rejects the approval card",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC13-06",
+      "acceptance_case": "6",
+      "title": "A person approves with changed values",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC13-07",
+      "acceptance_case": "7",
+      "title": "The same action id is published twice",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC13-08",
+      "acceptance_case": "8",
+      "title": "Negotiation limits and handoff: the Negotiator counters with an offer different from the engine's recommendation, counters an older offer, or accepts an offer not in the negotiation",
+      "semantic_id": "negotiation-limits-handoff",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

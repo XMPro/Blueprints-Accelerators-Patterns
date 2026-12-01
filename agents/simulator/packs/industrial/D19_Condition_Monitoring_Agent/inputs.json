@@ -1,0 +1,1326 @@
+{
+ "SCN-D19-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 8,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "Suspect"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 0,
+    "kind": "fault",
+    "target": "observation",
+    "payload": {
+     "sensor": "P-101/DE bearing velocity",
+     "type": "flatline"
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": [
+   {
+    "table": "IndLimit",
+    "key": {
+     "action_name": "raise-notification"
+    },
+    "values": {
+     "value_limit": 2
+    },
+    "note": "test-policy override: High priority notifications need the maintenance planner (design 2.9)"
+   }
+  ]
+ },
+ "SCN-D19-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": [
+   {
+    "table": "IndLimit",
+    "key": {
+     "action_name": "raise-notification"
+    },
+    "values": {
+     "value_limit": 2
+    },
+    "note": "test-policy override: High priority notifications need the maintenance planner (design 2.9)"
+   }
+  ]
+ },
+ "SCN-D19-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": [
+   {
+    "table": "IndLimit",
+    "key": {
+     "action_name": "raise-notification"
+    },
+    "values": {
+     "value_limit": 2
+    },
+    "note": "test-policy override: the notification waits for approval, so the hold can land between approval and execution"
+   }
+  ]
+ },
+ "SCN-D19-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ },
+ "SCN-D19-13": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Bearing wear": {
+        "health": 0.55,
+        "rate_per_day": 0.0,
+        "fail_at": 0.02,
+        "signature": {
+         "measurement": "DE bearing velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "exponent": 1.5,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.0
+        }
+       }
+      },
+      "sample_every_s": 600
+     }
+    }
+   },
+   "M7": {
+    "notification_to_wo_s": 1800,
+    "wo_duration_s": 3600
+   }
+  },
+  "services": {
+   "data_quality": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndDataQuality",
+      "op": "upsert",
+      "key": {
+       "tag_id": "VI-101.DE"
+      },
+      "row": {
+       "check_at": "2026-11-09 12:00:00",
+       "flatline_hours": 0,
+       "gap_minutes": 0,
+       "drift_pct": 0,
+       "bad_timestamps": 0,
+       "status": "OK"
+      }
+     }
+    ]
+   },
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-D19-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN-VIB",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndTag",
+    "op": "insert",
+    "row": {
+     "tag_id": "VI-101.DE",
+     "asset_id": "P-101",
+     "description": "DE bearing velocity (synthetic fixture)",
+     "unit": "mm/s",
+     "tag_type": "PV",
+     "is_setpoint": 0,
+     "writable": 0,
+     "historian_ref": "SYN:VI101DE"
+    }
+   }
+  ],
+  "faults": [
+   {
+    "at_s": 590,
+    "kind": "set_health",
+    "target": "M3",
+    "payload": {
+     "asset": "P-101",
+     "mode": "Bearing wear",
+     "health": 0.289
+    }
+   }
+  ],
+  "policy_overrides": []
+ }
+}

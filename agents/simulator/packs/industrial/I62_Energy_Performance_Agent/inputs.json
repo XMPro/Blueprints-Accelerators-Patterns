@@ -1,0 +1,315 @@
+{
+ "SCN-I62-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndEnergyHour",
+    "op": "delete",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "IndEnergyHour",
+    "op": "delete",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 11:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndEnergyHour",
+    "op": "update",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 10:00:00"
+    },
+    "row": {
+     "hour_start": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndEnergyHour",
+    "op": "update",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 11:00:00"
+    },
+    "row": {
+     "hour_start": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndEnergyHour",
+    "op": "delete",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "IndEnergyHour",
+    "op": "delete",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 11:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndEnergyHour",
+    "op": "delete",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "IndEnergyHour",
+    "op": "delete",
+    "key": {
+     "meter_id": "EM-UT-AC1",
+     "hour_start": "2026-11-09 11:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I62-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   },
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

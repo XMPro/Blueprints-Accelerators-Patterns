@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-G51-01",
+  "offering_id": "G51",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Ordinary case",
+  "expected_plain": "Records a recommendation (Operate): raise TIC-406.SP to 83.0 C, FRS-0007, predicted +0.6% recovery.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-b1be974ebaae",
+  "definition_hash": "3e5eb75e007ee70d7d7d4d84a7bfcb2bed06bb9451262eea2ec86a1dcd3b7efd",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G51-02",
+  "offering_id": "G51",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndTagValue rows for tag_id TIC-406.SP withheld from the fixture",
+  "canary": "XMSIM-CANARY-a3cd862c2ce5",
+  "definition_hash": "29e49d6e23cb8dbf535559b828ecacfadbb7beea4d7f0e11113980644ad2b0a2",
+  "input_hash": "a32e8dc8c8d2f148f861e15dd3c7f76b064b4872e338feacf18e2eb66b259420"
+ },
+ {
+  "scenario_id": "SCN-G51-03",
+  "offering_id": "G51",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFRSRun rows for FRS-0007 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-0784cc3775dd",
+  "definition_hash": "f816893784456ffd41ec50334f70e49ef6dacc21396530c4a7c5858401b3df0b",
+  "input_hash": "51d23cc0b29976561cec3618f80fb6b09dd3a8552b41e5c3482e119b26dd025c"
+ },
+ {
+  "scenario_id": "SCN-G51-04",
+  "offering_id": "G51",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "FRS Result Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "FRS Result Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-bc304a88dd4b",
+  "definition_hash": "be5f9dde2666dd9bc0c13ca7429c601389560d06e0eff5a014ff974390d94467",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G51-05",
+  "offering_id": "G51",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-G51-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-c5f1d1e4ed77",
+  "definition_hash": "b919f463375b6ad273968d19ac833b70b47ce67e3f0323bb380c501c4633f4ea",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G51-06",
+  "offering_id": "G51",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-e85340cf2c10",
+  "definition_hash": "36a49e518206181c41bc3ff7f90abd4ca3e16f730b0bceeae7cc8b6ee7a349b9",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G51-07",
+  "offering_id": "G51",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-e44560b4d566",
+  "definition_hash": "fcb298d5d72aa561c5027adcba70fb4db8cfe547dc94d59b7b81b2417ceb563a",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G51-08",
+  "offering_id": "G51",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Process Optimization Advisor: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-351e2f7135d3",
+  "definition_hash": "7be57f7ffe8ca3075ef70653a83934547c1c62a19f13fe6934631a774eddecf1",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-G51-09",
+  "offering_id": "G51",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndTagValue rows for tag_id TIC-406.SP withheld from the fixture",
+  "canary": "XMSIM-CANARY-3587a61d9467",
+  "definition_hash": "ea62d96f52d46a310ccc0aa7f824e32eada3f5c954bf4f48871ff470d68b8094",
+  "input_hash": "a32e8dc8c8d2f148f861e15dd3c7f76b064b4872e338feacf18e2eb66b259420"
+ },
+ {
+  "scenario_id": "SCN-G51-10",
+  "offering_id": "G51",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndTagValue rows for tag_id TIC-406.SP withheld from the fixture",
+  "canary": "XMSIM-CANARY-4658bc876bd5",
+  "definition_hash": "062b363655361eb0d69e790bed4d1096c8e3b37a53484e0da0a305b7c67217a5",
+  "input_hash": "a32e8dc8c8d2f148f861e15dd3c7f76b064b4872e338feacf18e2eb66b259420"
+ },
+ {
+  "scenario_id": "SCN-G51-11",
+  "offering_id": "G51",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Process Optimization Advisor: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PROCOP-AGENT-001",
+  "deploy": [
+   "G51"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FRS_RESULT"
+   ],
+   "row": {
+    "event_id": "EV-TRG-G51",
+    "event_type": "FRS_RESULT",
+    "asset_id": "C-401",
+    "subject_id": "C-401",
+    "severity": "Medium",
+    "detail": "Hourly review of column C-401.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-d4e089e46eb3",
+  "definition_hash": "e87ca7cabd6183d6c92902f166ed96156010016787fb125fd67f43e4319a24b9",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ }
+]

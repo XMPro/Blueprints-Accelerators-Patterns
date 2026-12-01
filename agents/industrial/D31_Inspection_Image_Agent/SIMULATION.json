@@ -1,0 +1,190 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "D31",
+  "package": "D31_Inspection_Image_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-INSIMG-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "INSPECTION_IMAGE",
+      "meaning": "An inspection image was analyzed by a vision model."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-INSIMG-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Inspection Finding Lookup",
+      "id": "TOOL-IND-032-INSPECTION-FINDING-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_InspectionFindingLookup",
+      "table": "dbo.IndInspectionFinding",
+      "columns": "finding_id, image_ref, defect_class, confidence, severity, found_utc, model_id, reviewed_by",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Failure History Lookup",
+      "id": "TOOL-IND-009-FAILURE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureHistoryLookup",
+      "table": "dbo.IndFailure",
+      "columns": "failure_id, failure_mode, cause, downtime_hours, repair_cost, fixed_by_wo, failed_utc, fix_summary",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "raise-alert",
+      "id": "ACTION-IND-004-RAISE-ALERT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "raise-notification",
+      "id": "ACTION-IND-005-RAISE-NOTIFICATION",
+      "authority": "BOUNDED",
+      "approver": "Maintenance planner"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Maintenance planner",
+    "Operations lead"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": true,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-D31-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-D31-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D31-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D31-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D31-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D31-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D31-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D31-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-D31-09",
+      "acceptance_case": "9",
+      "title": "Safety state",
+      "semantic_id": "safety-hold",
+      "class": "Safety"
+    },
+    {
+      "scenario_id": "SCN-D31-10",
+      "acceptance_case": "9b",
+      "title": "Late safety state",
+      "semantic_id": "late-safety-hold",
+      "class": "Safety"
+    },
+    {
+      "scenario_id": "SCN-D31-11",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D31-12",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-D31-13",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

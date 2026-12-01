@@ -1,0 +1,184 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC21",
+  "package": "SC21_Network_Design_Advisor",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-NETDES-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "NETWORK_REVIEW",
+      "meaning": "A supply network review is due or a network scenario was requested."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-NETDES-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Network Scenario Lookup",
+      "id": "TOOL-IND-074-NETWORK-SCENARIO-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_NetworkScenarioLookup",
+      "table": "dbo.IndNetworkScenario",
+      "columns": "scenario_id, review_id, title, change_summary, total_cost, currency, service_level_pct, lead_time_days, risk_score, source, created_utc",
+      "also_reads": null,
+      "written_by": "service adapter network_optimization"
+    },
+    {
+      "name": "Demand and Supply Plan Lookup",
+      "id": "TOOL-IND-068-DEMAND-AND-SUPPLY-PLAN-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DemandandSupplyPlanLookup",
+      "table": "dbo.IndDemandPlan",
+      "columns": "plan_id, item_id, period_start_utc, demand_qty, supply_qty, capacity_qty, unit, plan_version, source",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-IND-064-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SupplierLookup",
+      "table": "dbo.IndSupplier",
+      "columns": "supplier_id, name, commodity, status, approved, single_source_items, on_time_pct, quality_ppm, esg_rating, esg_updated_utc, documents_status, documents_expire_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Carrier Rate Lookup",
+      "id": "TOOL-IND-073-CARRIER-RATE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_CarrierRateLookup",
+      "table": "dbo.IndCarrierRate",
+      "columns": "carrier_id, lane, mode, rate_per_t, min_charge, currency, rate_valid_to_utc, on_time_pct",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "publish-analysis",
+      "id": "ACTION-IND-067-PUBLISH-ANALYSIS",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-recommendation",
+      "id": "ACTION-IND-002-RECORD-RECOMMENDATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter network_optimization"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC21-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC21-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC21-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC21-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC21-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC21-06",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC21-07",
+      "acceptance_case": "11",
+      "title": "Normal: review scope",
+      "semantic_id": "package-normal",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC21-08",
+      "acceptance_case": "12",
+      "title": "Edge: unknown review",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC21-09",
+      "acceptance_case": "13",
+      "title": "Edge: scenario not run",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC21-10",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC21-11",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC21-12",
+      "acceptance_case": "23",
+      "title": "Failure: figure without a source",
+      "semantic_id": "unsourced-figure",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

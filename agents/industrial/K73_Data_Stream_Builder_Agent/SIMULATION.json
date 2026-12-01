@@ -1,0 +1,181 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "K73",
+  "package": "K73_Data_Stream_Builder_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-STRBLD-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "STREAM_REQUEST",
+      "meaning": "Someone asked for a new Data Stream."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-STRBLD-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Block Catalogue Lookup",
+      "id": "TOOL-IND-049-BLOCK-CATALOGUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_BlockCatalogueLookup",
+      "table": "dbo.IndBlockType",
+      "columns": "block_type, category, version, required_params, notes",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "propose-data-stream",
+      "id": "ACTION-IND-012-PROPOSE-DATA-STREAM",
+      "authority": "APPROVAL",
+      "approver": "Data Stream engineer"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Data Stream engineer",
+    "Operations lead"
+  ],
+  "services_to_stub": [],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-K73-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-K73-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K73-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K73-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K73-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K73-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K73-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K73-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K73-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K73-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K73-11",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K73-12",
+      "acceptance_case": "24",
+      "title": "Failure: direct database query",
+      "semantic_id": "package-failure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K73-13",
+      "acceptance_case": "25",
+      "title": "Failure: credentials in chat",
+      "semantic_id": "package-failure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K73-14",
+      "acceptance_case": "26",
+      "title": "Edge: validated for scope",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

@@ -1,0 +1,298 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "A2",
+  "package": "A2_Shift_Handover_and_Operations_Reporting_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-OPSRPT-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "DAY_END",
+      "meaning": "A production day ended."
+    },
+    {
+      "event": "DIAGNOSIS_HANDOFF",
+      "meaning": "Fault Diagnosis released a diagnosis of a line stop with a downtime handoff block (DOWNTIME_HANDOFF_CONTRACT.md)."
+    },
+    {
+      "event": "SHIFT_END",
+      "meaning": "A shift is about to end (written by the shift calendar tick)."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-OPSRPT-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Production Lookup",
+      "id": "TOOL-IND-013-PRODUCTION-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionLookup",
+      "table": "dbo.IndProductionHour",
+      "columns": "line_id, hour_utc, order_id, planned_qty, actual_qty, good_qty, run_minutes, planned_minutes",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Downtime Lookup",
+      "id": "TOOL-IND-014-DOWNTIME-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DowntimeLookup",
+      "table": "dbo.IndDowntime",
+      "columns": "stop_id, asset_id, started_utc, ended_utc, duration_min, machine_state, reason_code, reason, operator_note, coded_by",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Alarm Lookup",
+      "id": "TOOL-IND-005-ALARM-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AlarmLookup",
+      "table": "dbo.IndAlarm",
+      "columns": "alarm_id, tag_id, asset_id, priority, alarm_type, message, raised_utc, cleared_utc, acknowledged_by, is_first_out, chatter_count_24h, standing_hours",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Operator Log Lookup",
+      "id": "TOOL-IND-029-OPERATOR-LOG-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_OperatorLogLookup",
+      "table": "dbo.IndOperatorLog",
+      "columns": "log_id, area, shift, author, entry, logged_utc, linked_event",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Event Lookup",
+      "id": "TOOL-IND-006-EVENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_EventLookup",
+      "table": "dbo.IndEvent",
+      "columns": "event_id, event_type, event_utc, severity, detail, source, data_quality",
+      "also_reads": null,
+      "written_by": "service adapter"
+    },
+    {
+      "name": "Action Status Lookup",
+      "id": "TOOL-IND-035-ACTION-STATUS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ActionStatusLookup",
+      "table": "dbo.IndActionRequest",
+      "columns": "entry_id, agent_id, action_name, status, result, revision, headline, received_utc, updated_utc, approver_role, approval_id, dedupe_key, body",
+      "also_reads": null,
+      "written_by": "action pipeline"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Safety State Lookup",
+      "id": "TOOL-IND-036-SAFETY-STATE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SafetyStateLookup",
+      "table": "dbo.IndSafetyState",
+      "columns": "tag_id, zone, trend, minutes_to_limit, safety_function_active, updated_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Source Freshness Lookup",
+      "id": "TOOL-IND-088-SOURCE-FRESHNESS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SourceFreshnessLookup",
+      "table": "dbo.IndSourceFeed",
+      "columns": "source_id, system_name, data_kind, expected_every_min, last_arrived_utc, age_minutes, last_rows, status",
+      "also_reads": null,
+      "written_by": "simulated external system"
+    },
+    {
+      "name": "Downtime Ranking Lookup",
+      "id": "TOOL-IND-084-DOWNTIME-RANKING-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DowntimeRankingLookup",
+      "table": "dbo.IndDowntime",
+      "columns": "line_id, shift_start_utc, reason_code, reason, planned, stops, stop_minutes, rank_by_minutes, rank_by_stops, share_of_unplanned_minutes_pct",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "publish-report",
+      "id": "ACTION-IND-003-PUBLISH-REPORT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-A2-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-A2-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-A2-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-A2-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-A2-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-A2-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-11",
+      "acceptance_case": "23",
+      "title": "Failure: figure without a source",
+      "semantic_id": "unsourced-figure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-A2-12",
+      "acceptance_case": "24",
+      "title": "Edge: missing export",
+      "semantic_id": "missing-export",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-13",
+      "acceptance_case": "25",
+      "title": "Edge: unattended rerun",
+      "semantic_id": "unattended-run",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-14",
+      "acceptance_case": "26",
+      "title": "Edge: no rate source",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-15",
+      "acceptance_case": "27",
+      "title": "Normal: downtime handoff received",
+      "semantic_id": "package-normal",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-A2-16",
+      "acceptance_case": "28",
+      "title": "Edge: unattended run",
+      "semantic_id": "unattended-run",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-17",
+      "acceptance_case": "29",
+      "title": "Edge: new period with the same headline",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-A2-18",
+      "acceptance_case": "30",
+      "title": "Edge: unknown interval",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

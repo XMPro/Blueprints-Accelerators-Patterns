@@ -1,0 +1,230 @@
+{
+ "SCN-V08-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V08-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

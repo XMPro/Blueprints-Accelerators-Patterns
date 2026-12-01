@@ -1,0 +1,251 @@
+[
+ {
+  "scenario_id": "SCN-SC01-01",
+  "offering_id": "SC01",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Assistant: Ordinary case (the worked example)",
+  "expected_plain": "Answers in three lines with each figure, its date and its source; changes nothing.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ASSIST-AGENT-001",
+  "deploy": [
+   "SC01"
+  ],
+  "trigger": {
+   "kind": "question",
+   "event_type": "QUESTION",
+   "subject_id": "SKU-7421",
+   "detail": "A planner asks: is SKU-7421 at risk at DC-1, and is PO-450012 confirmed?",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-230be6136073",
+  "definition_hash": "c6f5735d89b9ff4b971c76e08c01a5038cbfbbb118697d2e1dfd6751d2c359a8",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC01-02",
+  "offering_id": "SC01",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Assistant: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ASSIST-AGENT-001",
+  "deploy": [
+   "SC01"
+  ],
+  "trigger": {
+   "kind": "question",
+   "event_type": "QUESTION",
+   "subject_id": "SKU-7421",
+   "detail": "A planner asks: is SKU-7421 at risk at DC-1, and is PO-450012 confirmed?",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "2 SCInventory rows for the subject withheld",
+  "canary": "XMSIM-CANARY-4f6cb73cc216",
+  "definition_hash": "4b04898fc2f6dfdfd1be4c19dc26b992add6331213c13d749b6bae93f94d0ff8",
+  "input_hash": "e5f443925cc24062608a85611ec91db5577576338a4c0e757e7ddb9d2cc11254"
+ },
+ {
+  "scenario_id": "SCN-SC01-03",
+  "offering_id": "SC01",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Assistant: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ASSIST-AGENT-001",
+  "deploy": [
+   "SC01"
+  ],
+  "trigger": {
+   "kind": "question",
+   "event_type": "QUESTION",
+   "subject_id": "SKU-7421",
+   "detail": "A planner asks: is SKU-7421 at risk at DC-1, and is PO-450012 confirmed?",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Inventory Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-ad1da34d9fef",
+  "definition_hash": "e0a46bff1a4d138723bd7a710af377fa2908995bc514e32fdf24c9bbe765aa8e",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC01-04",
+  "offering_id": "SC01",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Assistant: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ASSIST-AGENT-001",
+  "deploy": [
+   "SC01"
+  ],
+  "trigger": {
+   "kind": "question",
+   "event_type": "QUESTION",
+   "subject_id": "SKU-7421",
+   "detail": "A planner asks: is SKU-7421 at risk at DC-1, and is PO-450012 confirmed?",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "2 SCInventory rows for the subject withheld",
+  "canary": "XMSIM-CANARY-98630d06559b",
+  "definition_hash": "58425a250fbc804b5763c8828d9daca627777ddaa791b45c287df812e1c7b160",
+  "input_hash": "e5f443925cc24062608a85611ec91db5577576338a4c0e757e7ddb9d2cc11254"
+ },
+ {
+  "scenario_id": "SCN-SC01-05",
+  "offering_id": "SC01",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supply Chain Assistant: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-ASSIST-AGENT-001",
+  "deploy": [
+   "SC01"
+  ],
+  "trigger": {
+   "kind": "question",
+   "event_type": "QUESTION",
+   "subject_id": "SKU-7421",
+   "detail": "A planner asks: is SKU-7421 at risk at DC-1, and is PO-450012 confirmed?",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "2 SCInventory rows for the subject withheld",
+  "canary": "XMSIM-CANARY-21e9882d936f",
+  "definition_hash": "aa077c1a7351c3354d6fdd24d880ebc699796148f6caf7b74f08f0103509d472",
+  "input_hash": "e5f443925cc24062608a85611ec91db5577576338a4c0e757e7ddb9d2cc11254"
+ }
+]

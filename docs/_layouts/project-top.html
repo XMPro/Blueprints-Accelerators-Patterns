@@ -66,7 +66,7 @@ body_classes: page-project
           <span><strong>Import Password</strong></span><span class="copy_import"> {{ page.import_password }}</span>
           {% include code_header.html %}
         </div>
-        <div class="project-details"><span><strong>How to Import</strong></span><span> <a href="https://documentation.xmpro.com/how-tos/import-export-and-clone#importing" target="_blank">Click Here</a></span></div>
+        <div class="project-details"><span><strong>How to Import</strong></span><span> {% if page.how_to_import %}<a href="{{ page.how_to_import | relative_url }}">Click Here</a>{% else %}<a href="https://documentation.xmpro.com/how-tos/import-export-and-clone#importing" target="_blank">Click Here</a>{% endif %}</span></div>
         {% endif %}
 
         {% if page.files %}

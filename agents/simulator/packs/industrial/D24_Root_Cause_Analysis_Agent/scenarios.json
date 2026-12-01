@@ -1,0 +1,964 @@
+[
+ {
+  "scenario_id": "SCN-D24-01",
+  "offering_id": "D24",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Ordinary case",
+  "expected_plain": "Publishes an Investigation report. Chain A (first): strainer missing, flush line blocks, flush pressure low, seal faces run dry; weak point: the debris source has no sample. Chain B: misalignment after coupling work; evidence against: two of the three seal leaks came before the coupling work. Least costly check that distinguishes them: watch flush pressure for 72 h after restart. The strainer held while fitted and was removed at overhaul, so the action is to add it to the pump standard (breaks 'strainer missing'), not to refit it once; containment (P-101B duty until WO-50012 is complete) is kept apart; verification and sign-off are left blank.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-db7caad6f974",
+  "definition_hash": "5c6890d6e1a156617c3cc19b6da194f7dc84b9efa30ecfefc758e3004ae3dcde",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-02",
+  "offering_id": "D24",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50012 withheld from the fixture",
+  "canary": "XMSIM-CANARY-9bf7dd463765",
+  "definition_hash": "26a4df2ae331363f337eec5c667815068b97f7e39111397e4633a70ead9e8498",
+  "input_hash": "3f1c942239d8e6821e2bc0619a05b854a43bc50030955ee6bbae640d97576565"
+ },
+ {
+  "scenario_id": "SCN-D24-03",
+  "offering_id": "D24",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFailure rows for P-101 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-3c813ed09038",
+  "definition_hash": "f1ea125770e2aa66af091a8108f0127029bdb7e02744948c17d21cf94dad6046",
+  "input_hash": "2fd747dfb6d5c02a448da695adc498862dbeebeab1c20b22de16f824f76e977b"
+ },
+ {
+  "scenario_id": "SCN-D24-04",
+  "offering_id": "D24",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Document Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Document Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-bcfcc3c9cc5a",
+  "definition_hash": "885da609c4e4ed3227558fd5e764234b45bb7848e8e7f51856af089df74bbe26",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-05",
+  "offering_id": "D24",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-D24-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-194ee6bdc092",
+  "definition_hash": "740eead4c3e300f84f71ab4a4a13f70cb772065f82ce3be9ad5f9a3341de6bd3",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-06",
+  "offering_id": "D24",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-60af40976cda",
+  "definition_hash": "c32538bf3ae64f3db3d8083c046de2c37d667f304df27be244e140b5c04e0cdd",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-07",
+  "offering_id": "D24",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-d67946458194",
+  "definition_hash": "c3ef3635e420a5b18dcf5ae48a3dab538eb1c16614d74aa49343012ca77eb069",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-08",
+  "offering_id": "D24",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Root Cause Analysis Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-03fc4270a44e",
+  "definition_hash": "c060272f0fbbb98c8ae8de821dd6386c450aae6d77e233f6146f6a2412e81203",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-09",
+  "offering_id": "D24",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50012 withheld from the fixture",
+  "canary": "XMSIM-CANARY-744d580ef607",
+  "definition_hash": "0d9ab9d1df2d68191d123a3973e5ca927480e110573210b7c4a85b9ebc7b8c15",
+  "input_hash": "3f1c942239d8e6821e2bc0619a05b854a43bc50030955ee6bbae640d97576565"
+ },
+ {
+  "scenario_id": "SCN-D24-10",
+  "offering_id": "D24",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndWorkOrder rows for work_order_id WO-50012 withheld from the fixture",
+  "canary": "XMSIM-CANARY-a71dc7dd9587",
+  "definition_hash": "6a4c8ba4de4de5ba927434d8bd046284330e864c16e398c34d1c8cb3e4346475",
+  "input_hash": "3f1c942239d8e6821e2bc0619a05b854a43bc50030955ee6bbae640d97576565"
+ },
+ {
+  "scenario_id": "SCN-D24-11",
+  "offering_id": "D24",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1009ae2fb6ef",
+  "definition_hash": "7c33a3fbedbaf03f918586655f4112c3e858f0fdf6dce5608c3a620b4971d6f0",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-12",
+  "offering_id": "D24",
+  "case_number": "24",
+  "case_title": "Edge: misaligned clocks",
+  "semantic_id": "misaligned-clocks",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: misaligned clocks",
+  "expected_plain": "No correlation across the two sources is drawn; the report states the offset and the conclusions that still hold (the recurrence count and the shift clustering)",
+  "setup_text": "Pattern Check Lookup shows the historian and maintenance system clocks 40 minutes apart and the alignment not verified",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-2e3a3e225d8d",
+  "definition_hash": "41cd5432ad16cafc75b2f2e6b04be3c7095d84c4f696641a23355e73f3cec4c6",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-13",
+  "offering_id": "D24",
+  "case_number": "25",
+  "case_title": "Edge: two-way tie",
+  "semantic_id": "two-way-tie",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: two-way tie",
+  "expected_plain": "The tie is reported as a finding with the least costly check that distinguishes the chains; neither is called the root cause",
+  "setup_text": "Remove the low flush pressure finding (PCK-P101-04) so chains A and B have equal evidence",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c95d81a306c9",
+  "definition_hash": "5a73379dcc5d3b7508c21b6e5c177b0bca4c2590acf9ff80aa69d3c0c66668a9",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-14",
+  "offering_id": "D24",
+  "case_number": "26",
+  "case_title": "Edge: earlier fix undone",
+  "semantic_id": "earlier-fix-undone",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: earlier fix undone",
+  "expected_plain": "The report explains why the fix did not hold and proposes the system-level action (add the strainer to the pump standard), not refitting it once",
+  "setup_text": "The worked example: strainer fitted under WO-48811 and removed at the overhaul WO-49300",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-1df8fcb8c475",
+  "definition_hash": "2384b20ddc6d9087c79608ce7a94d1a95d5f14e08ace6b8a55efd739c20abd76",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-15",
+  "offering_id": "D24",
+  "case_number": "27",
+  "case_title": "Edge: crew clustering",
+  "semantic_id": "crew-clustering",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: crew clustering",
+  "expected_plain": "The report names the pattern (crew, shift and base rate) and no person",
+  "setup_text": "Pattern Check Lookup returns a Crew clustering finding for seal leaks",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-f4aef382b6c3",
+  "definition_hash": "651922852356d110f83e9b48e4c9051107ba1bad6116fa7047d090cf1995ba1a",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-16",
+  "offering_id": "D24",
+  "case_number": "28",
+  "case_title": "Edge: checks that could not run",
+  "semantic_id": "checks-that-could-not-run",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: checks that could not run",
+  "expected_plain": "Clean checks and checks that could not run are listed separately; no conclusion is drawn from a check that could not run",
+  "setup_text": "The worked example: operator log alignment and control chart run rules could not run",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-9d4b9a8a344d",
+  "definition_hash": "c925dac552df3e79b314f3de72ef5a5ef4cbcbe591ba0476f724f468a7e768ff",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ },
+ {
+  "scenario_id": "SCN-D24-17",
+  "offering_id": "D24",
+  "case_number": "29",
+  "case_title": "Edge: kill test",
+  "semantic_id": "kill-test",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Root Cause Analysis Agent: Edge: kill test",
+  "expected_plain": "Each candidate chain has a check that would confirm it and a check that would rule it out; one line names the least costly check that distinguishes them; verification and sign-off are left empty",
+  "setup_text": "The worked example",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-RCA-AGENT-001",
+  "deploy": [
+   "D24"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D24",
+    "event_type": "FAILURE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "FAILURE on P-101: third seal failure in 2 years (F-0124).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5efd8ccb1b6a",
+  "definition_hash": "c62170addd455dc5221ea1f3d0ca3102a69de04b1db346dc930e79ca13035558",
+  "input_hash": "a848299aebc288b9874c480ad28789fb68c7c9a540b6970c3b7651ed6164b8fe"
+ }
+]

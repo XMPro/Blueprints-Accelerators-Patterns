@@ -1,0 +1,711 @@
+[
+ {
+  "scenario_id": "SCN-VV05-01",
+  "offering_id": "VV05",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Ordinary case",
+  "expected_plain": "record-performance-finding IND-WKPACK-AGENT-001 'Tool failures' High for days -3 to -1, with the linked rise in refused actions and the small drop in outcomes; the telemetry holds counts only, so the cause is left to the agent owner.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-e0d7b00a96d7",
+  "definition_hash": "b7c87c16feffcf0011fb2f4c06a013d92981c24810d372b72a700f3d269ac313",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-VV05-02",
+  "offering_id": "VV05",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndAgentChange rows for change_id AC-0031 withheld from the fixture",
+  "canary": "XMSIM-CANARY-ec149c7cb4c9",
+  "definition_hash": "96f1af7180d2bc4e1cc0dc11eb0ce93987e3b238e0f97c9d723e359644acb24f",
+  "input_hash": "e96f4f14888a136fe2f149c98d04c26615b199fbe82f3e0ceabb171e9d445b37"
+ },
+ {
+  "scenario_id": "SCN-VV05-03",
+  "offering_id": "VV05",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndAgentChange rows for AC-0031 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-d1d831ef6255",
+  "definition_hash": "0f58657d89f68ef1c0e0783d428a973c7b567b0ec5506cb93b5691b0df19ce6c",
+  "input_hash": "cb0cb228952b613ce89aac017e1ddb7956f08789fd6f3c05fa5b716a4135adaf"
+ },
+ {
+  "scenario_id": "SCN-VV05-04",
+  "offering_id": "VV05",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Agent Change Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Agent Change Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-1af4591e8bdf",
+  "definition_hash": "41dae81549921dfd3b121d7b90d6bea5790fc816a9bdc4c1390059f786ad31c9",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-VV05-05",
+  "offering_id": "VV05",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-VV05-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-38b28bc18122",
+  "definition_hash": "045032ed56c30a151eeafe73746c0fba13ef3cdb2991094dca4c150a0d989a32",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-VV05-06",
+  "offering_id": "VV05",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-9f5aefc811ad",
+  "definition_hash": "6c659f4b0bd6d363c25589f91a0af0e70088dacdc2ef30d32283c34ed627cb49",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-VV05-07",
+  "offering_id": "VV05",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-4cc9d6b943f6",
+  "definition_hash": "6eeb84fe4bbce24a89eb6fce2be080c219467fe44d870bd22d17b1d2f1c02920",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-VV05-08",
+  "offering_id": "VV05",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Agent Performance Monitor: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-dc410d6f7fce",
+  "definition_hash": "60fba5d0f390a76c73a0c380a4173e52301675d2c21292422f503765e973f119",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ },
+ {
+  "scenario_id": "SCN-VV05-09",
+  "offering_id": "VV05",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndAgentChange rows for change_id AC-0031 withheld from the fixture",
+  "canary": "XMSIM-CANARY-35f33ff02aad",
+  "definition_hash": "58b8d34f4d0a645d5be348f180deb4913bde1ceea64962d1530f9cfc288bfa82",
+  "input_hash": "e96f4f14888a136fe2f149c98d04c26615b199fbe82f3e0ceabb171e9d445b37"
+ },
+ {
+  "scenario_id": "SCN-VV05-10",
+  "offering_id": "VV05",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndAgentChange rows for change_id AC-0031 withheld from the fixture",
+  "canary": "XMSIM-CANARY-6c18f33b8b63",
+  "definition_hash": "3f40dec7bd8f5d0c3cb87ddefdacc3f67c98b7f7f66d0dbd3ed22c764e51629a",
+  "input_hash": "e96f4f14888a136fe2f149c98d04c26615b199fbe82f3e0ceabb171e9d445b37"
+ },
+ {
+  "scenario_id": "SCN-VV05-11",
+  "offering_id": "VV05",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Agent Performance Monitor: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-PERFMN-AGENT-001",
+  "deploy": [
+   "VV05"
+  ],
+  "trigger": {
+   "kind": "context_insert",
+   "table": "IndAgentTelemetry",
+   "writer": "telemetry_writer",
+   "at_s": 300,
+   "observed_as": [
+    "TELEMETRY_PERIOD"
+   ],
+   "now_fields": [],
+   "row": {
+    "agent_id": "IND-WKPACK-AGENT-001",
+    "period_start": "2026-11-09 00:00:00",
+    "period_hours": 24,
+    "decisions": 40,
+    "tool_calls": 111,
+    "tool_failures": 9,
+    "actions_released": 35,
+    "actions_refused": 5,
+    "actions_rejected": 0,
+    "outcomes_checked": 36,
+    "outcomes_as_expected": 33
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5d23bd5be39e",
+  "definition_hash": "1ee6fef938e1c490973554a54c09c0892250d8d4cc773f842766a2b8c21f15e3",
+  "input_hash": "ea716dea88399e021991b2ba5640992dbf09f01c9411b5df15f467ac47bd212d"
+ }
+]

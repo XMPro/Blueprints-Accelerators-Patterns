@@ -1,0 +1,1784 @@
+{
+ "SCN-T3-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T3-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFMON-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-ALMRCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-PROCEX-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-SAFAUT-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-CRCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-TRANOP-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "agent_id": "IND-AUTOCR-GUARD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "place-safety-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-guardian-decision"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-procedure-step"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-AUTOCR-TEAM-001",
+     "action_name": "start-procedure"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndApprover",
+    "row": {
+     "user_name": "IND-AUTOCR-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operator"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Shift supervisor"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

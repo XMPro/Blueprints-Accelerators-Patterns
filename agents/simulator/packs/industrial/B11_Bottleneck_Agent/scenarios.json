@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-B11-01",
+  "offering_id": "B11",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Improve): FIL-1 limits L1; each minute of FIL-1 stop costs 77 units.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-7b7a07cd77b9",
+  "definition_hash": "d484486c2b022bf65e8e9e24447b0b77f5a1652d57cabbf27ee921daf4548f18",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B11-02",
+  "offering_id": "B11",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-ab453d4f6518",
+  "definition_hash": "061b6c1798a60927f2d83dcb7bdf031b763cc0f6d1d8569af8cfb792a1463cfe",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B11-03",
+  "offering_id": "B11",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndDowntime rows for L1 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-a4426e0c3208",
+  "definition_hash": "fdf3d56c68f866b9a9b0a4e129b34ed47a4120e9e74033690004d04c138737d4",
+  "input_hash": "52d514b8b24555d8d3f335d5ed01765b20c8f945117069ada1c183882dd37e88"
+ },
+ {
+  "scenario_id": "SCN-B11-04",
+  "offering_id": "B11",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Downtime Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Downtime Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-ccf4e1211ddd",
+  "definition_hash": "b66e1223b07583f6e88f6af274f146fc028f32dd1c8240e2833a5968ccc402a0",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B11-05",
+  "offering_id": "B11",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-B11-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-2ae0fe0dfb29",
+  "definition_hash": "2d1bc815b55925f6fc7c4d0934759ff5fbae3fb9c76f31d5a58860a219fbc88f",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B11-06",
+  "offering_id": "B11",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5c3cc1a11626",
+  "definition_hash": "3e9e20303adec86127db5376f005b875dc11040fd722e40cc2c5e9d9ecc250c9",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B11-07",
+  "offering_id": "B11",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-6d8e31e04391",
+  "definition_hash": "70ef631afe44ff8eef11bf068fabf7d15341ec8ff705cad4b84066ced695b890",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B11-08",
+  "offering_id": "B11",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Bottleneck Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-06e2651a6a02",
+  "definition_hash": "2a8f20e72396f54d8c9f6ada7d44c3a72dd1aadbaba8af87476b00a8ca6b2bc0",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-B11-09",
+  "offering_id": "B11",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-8f8c7fdf8b3f",
+  "definition_hash": "68145455e2ee744fe8f7b283d20247b95f2bf2c99b109bf11f3e95f1e544d5b6",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B11-10",
+  "offering_id": "B11",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "3 IndProductionHour rows for line_id L1 withheld from the fixture",
+  "canary": "XMSIM-CANARY-692c02d22db7",
+  "definition_hash": "1f6386b4d4b80906eede914cab73a2842a64371d1f3ce48c958c2a15f63d1593",
+  "input_hash": "ea00be0a3a4191b6a3f86220d81b2751165d594d365f76379657d85fcdd008f1"
+ },
+ {
+  "scenario_id": "SCN-B11-11",
+  "offering_id": "B11",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Bottleneck Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-BTLNCK-AGENT-001",
+  "deploy": [
+   "B11"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DAY_END"
+   ],
+   "row": {
+    "event_id": "EV-TRG-B11",
+    "event_type": "DAY_END",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "DAY_END for L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5ae70ac62229",
+  "definition_hash": "92a156cdf1eef2b4776135a0c548c20e808a05cd8422412d9e408a2b3f8dec1e",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ }
+]

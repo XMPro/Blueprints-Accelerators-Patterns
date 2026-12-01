@@ -1,0 +1,288 @@
+{
+ "SCN-G56-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-G56-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

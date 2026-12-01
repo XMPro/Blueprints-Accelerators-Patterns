@@ -1,0 +1,1898 @@
+{
+ "SCN-T4-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T4-12": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-SPC-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-VISINS-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QHOLD-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-CAPA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QSUPFU-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-RCA-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "agent_id": "IND-QLTEAM-QCOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "open-nonconformance"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-disposition"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "propose-quality-hold"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "publish-report"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "raise-alert"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-lesson"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "request-supplier-corrective-action"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-QLTEAM-TEAM-001",
+     "action_name": "update-capa"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Quality"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

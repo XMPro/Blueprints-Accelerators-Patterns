@@ -1,0 +1,509 @@
+[
+ {
+  "scenario_id": "SCN-SC02-01",
+  "offering_id": "SC02",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: Ordinary case (the worked example)",
+  "expected_plain": "send-supplier-message with a confirmation request; later record-supplier-response 'Change requested' when the supplier proposes a new date.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-6f7f12eff4fe",
+  "definition_hash": "7a0990441d8507f326c310b8e5000334aaa5116a2a5ad232c4bd2a6e315d0bca",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC02-02",
+  "offering_id": "SC02",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCPurchaseOrder rows for the subject withheld",
+  "canary": "XMSIM-CANARY-e3e1c98ec109",
+  "definition_hash": "255a0f54191c4962cb2221e84be687501948b0154f0b72a534c134d0a47c307b",
+  "input_hash": "1e22b3fcc312df20b65f5d806c152c16d664091f9ceb0707b2486f67815c800a"
+ },
+ {
+  "scenario_id": "SCN-SC02-03",
+  "offering_id": "SC02",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Purchase Order Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-3ab6e6c046ee",
+  "definition_hash": "d4942575f5181a0f5967de51699434ab74f02ac7d1a7e620df8ea25f70e1300b",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC02-04",
+  "offering_id": "SC02",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC02-04",
+    "action_name": "send-supplier-message",
+    "parameters": {
+     "po_number": "UNKNOWN-ID",
+     "supplier_id": "SUP-0193",
+     "message": "Please confirm PO-450012."
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "harness publishes send-supplier-message in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-1941cf4ddb58",
+  "definition_hash": "c58d24cb20041e92d7c8e8fa23bbadb78cabc2f305489184e5a5a19fb59848ec",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC02-05",
+  "offering_id": "SC02",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-2c98bb5571e1",
+  "definition_hash": "72ecdb6d39e373a3777234158cab01f4cf7bcc96b0d95b6e8df0be8d84106ea9",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC02-06",
+  "offering_id": "SC02",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": false,
+   "reason": "no action of this package goes to an approval card in the worked example's situation"
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-c1e1423f319a",
+  "definition_hash": "3de532bd769047face46770dd4b44000a2c2b3e4cb5239a01c328e6640530d44",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC02-07",
+  "offering_id": "SC02",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Supplier Follow-up Agent: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-af6d5803adaa",
+  "definition_hash": "35896f82ea2a8e11b47f89abf014564215bc394e66f85fb5800ca6c5635b64f0",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC02-08",
+  "offering_id": "SC02",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCPurchaseOrder rows for the subject withheld",
+  "canary": "XMSIM-CANARY-ebb4d8102dda",
+  "definition_hash": "b8e01d504b482cd2fad9fbf37d2f00cff5c18af1b022782ee52ba75bec4781f3",
+  "input_hash": "1e22b3fcc312df20b65f5d806c152c16d664091f9ceb0707b2486f67815c800a"
+ },
+ {
+  "scenario_id": "SCN-SC02-09",
+  "offering_id": "SC02",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCPurchaseOrder rows for the subject withheld",
+  "canary": "XMSIM-CANARY-1523a98cb0ea",
+  "definition_hash": "504ee64cf2b3ddcd40e482b82f04d8da6314e058f4353fdf4512b3a3d9505e1e",
+  "input_hash": "1e22b3fcc312df20b65f5d806c152c16d664091f9ceb0707b2486f67815c800a"
+ },
+ {
+  "scenario_id": "SCN-SC02-10",
+  "offering_id": "SC02",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Supplier Follow-up Agent: Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-SUPFU-AGENT-001",
+  "deploy": [
+   "SC02"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "PO-450012",
+   "detail": "PO-450012 has been unconfirmed for 3 days.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-024d6c381068",
+  "definition_hash": "eb71456488e6e0003aa1700828e79d3b5552decc82f83745029bfcd902cf2edc",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ }
+]

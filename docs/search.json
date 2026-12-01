@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /search.json
+---
+[{% assign first = true %}{% for c in site.collections %}{% for d in c.docs %}{% unless first %},{% endunless %}{% assign first = false %}
+{"t":{{ d.title | strip_html | jsonify }},"u":{{ d.url | relative_url | jsonify }},"s":{{ c.label | jsonify }},"c":{{ d.categories | join: ", " | jsonify }},"x":{{ d.extract | default: d.description | strip_html | strip_newlines | truncate: 300 | jsonify }},"b":{{ d.content | strip_html | strip_newlines | truncatewords: 300 | jsonify }}}{% endfor %}{% endfor %}
+]

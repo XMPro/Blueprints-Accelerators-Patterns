@@ -1,0 +1,2252 @@
+{
+ "SCN-T7-01": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-02": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-03": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-04": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-05": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-06": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-07": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-08": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-09": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-10": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-11": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-12": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-13": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-14": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ },
+ "SCN-T7-15": {
+  "scope": [
+   {
+    "op": "insert",
+    "table": "IndTeamScope",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PDM-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MWNEGO-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-WKPACK-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-MSCHED-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-SPARES-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndTeamAgent",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "agent_id": "IND-PARMNT-PACOOR-AGENT-001"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "escalate-to-person"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-maintenance-window"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-schedule"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "propose-work-package"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "raise-notification"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-recommendation"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "record-team-response"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "request-part-reorder"
+    }
+   },
+   {
+    "op": "insert",
+    "table": "IndActionPermission",
+    "row": {
+     "team_id": "XMPRO-IND-PARMNT-TEAM-001",
+     "action_name": "reserve-part"
+    }
+   }
+  ],
+  "approvers": [
+   {
+    "table": "IndApprover",
+    "role": "Maintenance planner"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Operations lead"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Production manager"
+   },
+   {
+    "table": "IndApprover",
+    "role": "Stores"
+   }
+  ],
+  "approver_user": "sim.approver"
+ }
+}

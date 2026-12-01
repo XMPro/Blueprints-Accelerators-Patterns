@@ -1,0 +1,422 @@
+{
+ "SCN-V11-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndPerformanceCalc",
+    "op": "delete",
+    "key": {
+     "calc_id": "PC-3"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndPerformanceCalc",
+    "op": "update",
+    "key": {
+     "calc_id": "PC-3"
+    },
+    "row": {
+     "calculated_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndPerformanceCalc",
+    "op": "delete",
+    "key": {
+     "calc_id": "PC-3"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndPerformanceCalc",
+    "op": "delete",
+    "key": {
+     "calc_id": "PC-3"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-V11-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M5": {
+    "meters": {
+     "EM-L1": {
+      "base_kw": 300,
+      "kwh_per_unit": 0.05,
+      "baseline_per_unit": 0.06
+     }
+    }
+   },
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

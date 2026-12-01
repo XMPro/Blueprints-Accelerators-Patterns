@@ -11,7 +11,7 @@ image: "/assets/images/blueprints/general-xmpro-deployment-manager/export-wizard
 gallery:
   - image: "/assets/images/blueprints/general-xmpro-deployment-manager/export-wizard.png"
     caption: "<strong>Above:</strong> Export Wizard Interface"
-  - image: "/assets/images/blueprints/general-xmpro-deployment-manager/import-manager.png"
+  - image: "/assets/images/blueprints/general-xmpro-deployment-manager/import-wizard.png"
     caption: "<strong>Above:</strong> Import Manager Interface"
 ---
 

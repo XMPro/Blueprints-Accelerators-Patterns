@@ -1,0 +1,199 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "R1",
+  "package": "R1_Real_Time_Safety_Monitor",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-SAFMON-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "LIMIT_EXCURSION",
+      "meaning": "A tag left its operating or integrity limits."
+    },
+    {
+      "event": "MODE_CHANGE",
+      "meaning": "An asset's operating mode changed (startup, shutdown, transient, normal)."
+    },
+    {
+      "event": "TRIP",
+      "meaning": "A trip or safety function activated."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-SAFMON-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Safety State Lookup",
+      "id": "TOOL-IND-036-SAFETY-STATE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SafetyStateLookup",
+      "table": "dbo.IndSafetyState",
+      "columns": "tag_id, zone, trend, minutes_to_limit, safety_function_active, updated_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Operating Limit Lookup",
+      "id": "TOOL-IND-004-OPERATING-LIMIT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_OperatingLimitLookup",
+      "table": "dbo.IndOperatingLimit",
+      "columns": "limit_id, tag_id, limit_type, low_value, high_value, max_step, source, approved_by, approved_utc",
+      "also_reads": null,
+      "written_by": null
+    },
+    {
+      "name": "Tag Trend Summary",
+      "id": "TOOL-IND-003-TAG-TREND-SUMMARY",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagTrendSummary",
+      "table": "dbo.IndTagHourly",
+      "columns": "tag_id, hour_utc, min_value, max_value, avg_value, samples",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Alarm Lookup",
+      "id": "TOOL-IND-005-ALARM-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AlarmLookup",
+      "table": "dbo.IndAlarm",
+      "columns": "alarm_id, tag_id, asset_id, priority, alarm_type, message, raised_utc, cleared_utc, acknowledged_by, is_first_out, chatter_count_24h, standing_hours",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Data Quality Lookup",
+      "id": "TOOL-IND-033-DATA-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DataQualityLookup",
+      "table": "dbo.IndDataQuality",
+      "columns": "tag_id, check_utc, flatline_hours, gap_minutes, drift_pct, bad_timestamps, status",
+      "also_reads": null,
+      "written_by": "service adapter data_quality"
+    }
+  ],
+  "actions": [
+    {
+      "name": "raise-alert",
+      "id": "ACTION-IND-004-RAISE-ALERT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "place-safety-hold",
+      "id": "ACTION-IND-045-PLACE-SAFETY-HOLD",
+      "authority": "INTERNAL",
+      "approver": "Shift supervisor"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead",
+    "Shift supervisor"
+  ],
+  "services_to_stub": [
+    "service adapter data_quality"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-R1-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-R1-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R1-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R1-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R1-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R1-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R1-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R1-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-R1-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-R1-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

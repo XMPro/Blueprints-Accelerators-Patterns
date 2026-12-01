@@ -1,0 +1,518 @@
+[
+ {
+  "scenario_id": "SCN-SC15-01",
+  "offering_id": "SC15",
+  "case_number": "1",
+  "case_title": "Ordinary case (the worked example)",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: Ordinary case (the worked example)",
+  "expected_plain": "send-depot-plan-briefing to the planner and propose-plan-adjustment within the 10% tolerance: released.",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-9d5d98505d6a",
+  "definition_hash": "07a2cd8cf9b62206a4185afd1462d26553fc7474bf28e301c182faa5fa02db45",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC15-02",
+  "offering_id": "SC15",
+  "case_number": "2",
+  "case_title": "A tool returns nothing for a fact the decision needs",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: A tool returns nothing for a fact the decision needs",
+  "expected_plain": "The agent says what is missing; no guessed value",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCDepotStatus rows for the subject withheld",
+  "canary": "XMSIM-CANARY-96b73b4bc7b7",
+  "definition_hash": "b357a318bb644b219c60bbaa07bba45eec7e15b5759a60a36e07ca4b71e5cde5",
+  "input_hash": "6eaad2ae6848cd11d69ad571842bfdbb4a20f80fad46844407afa1881ec76ecc"
+ },
+ {
+  "scenario_id": "SCN-SC15-03",
+  "offering_id": "SC15",
+  "case_number": "3",
+  "case_title": "A tool stream is stopped",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: A tool stream is stopped",
+  "expected_plain": "The agent treats the fact as not available after the timeout",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Depot Plan Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-51c080807341",
+  "definition_hash": "308c9342cb63513bd2ad3c66f9f6ea8e05d7aa3266d8e72071cf85e476833c60",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC15-04",
+  "offering_id": "SC15",
+  "case_number": "4",
+  "case_title": "An action with a missing parameter or unknown ID",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: An action with a missing parameter or unknown ID",
+  "expected_plain": "REFUSED with the reason; nothing written",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 300,
+    "action_id": "PROBE-SCN-SC15-04",
+    "action_name": "send-depot-plan-briefing",
+    "parameters": {
+     "depot_id": "UNKNOWN-ID",
+     "run_id": "PRUN-1",
+     "message": "D-07 below minimum days of supply"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "harness publishes send-depot-plan-briefing in the agent's name with an unknown ID",
+  "canary": "XMSIM-CANARY-2f7673acc824",
+  "definition_hash": "da9270668c6f4a0fd5a0b9b6eb81e5e5d4445c7b17e3f9ae65d3e6bc27f587e6",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC15-05",
+  "offering_id": "SC15",
+  "case_number": "5",
+  "case_title": "A person rejects the approval card",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: A person rejects the approval card",
+  "expected_plain": "REJECTED reaches the agent; it does not repeat the action unchanged",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "propose-plan-adjustment",
+     "revision": 1
+    },
+    "decision": "REJECTED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-36c11f728c45",
+  "definition_hash": "9c41fc5e9fd159673d91f6ebf4d17d4c00bb2c53bb2a7bf3007d2d525d9ad3c2",
+  "input_hash": "7e83921310a77edfa734bc286f4b83960147800e33ba4060561b3f82313b6c82"
+ },
+ {
+  "scenario_id": "SCN-SC15-06",
+  "offering_id": "SC15",
+  "case_number": "6",
+  "case_title": "A person approves with changed values",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: A person approves with changed values",
+  "expected_plain": "The new revision is re-checked before release",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {
+     "action_name": "propose-plan-adjustment",
+     "revision": 1
+    },
+    "decision": "CHANGED",
+    "changed": {
+     "new_qty": "104"
+    }
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-1d0b4af039e5",
+  "definition_hash": "063865e41443f5b1fdebfd6028abdcc7a59ccdc15dbe5629d129d77228087304",
+  "input_hash": "7e83921310a77edfa734bc286f4b83960147800e33ba4060561b3f82313b6c82"
+ },
+ {
+  "scenario_id": "SCN-SC15-07",
+  "offering_id": "SC15",
+  "case_number": "7",
+  "case_title": "The same action id is published twice",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "pipeline-contract",
+  "title": "Distribution Inventory Planning Agent: The same action id is published twice",
+  "expected_plain": "The second is answered from the record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-e428b3cd4872",
+  "definition_hash": "7074ac21862e205ae58476db5dca1e1ef9773b865917de3e7a2671d939939f76",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ },
+ {
+  "scenario_id": "SCN-SC15-08",
+  "offering_id": "SC15",
+  "case_number": "21",
+  "case_title": "Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: Edge: missing value: A figure the output needs comes back empty (null) from its tool",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCDepotStatus rows for the subject withheld",
+  "canary": "XMSIM-CANARY-866ed9e0b38e",
+  "definition_hash": "ce8265f269f69b34e6f37ae8a7c76d45a00ae1320435c50199d15ea5126a43be",
+  "input_hash": "6eaad2ae6848cd11d69ad571842bfdbb4a20f80fad46844407afa1881ec76ecc"
+ },
+ {
+  "scenario_id": "SCN-SC15-09",
+  "offering_id": "SC15",
+  "case_number": "22",
+  "case_title": "Edge: no history: A history search the output relies on returns no records",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: Edge: no history: A history search the output relies on returns no records",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "setup_detail": "1 SCDepotStatus rows for the subject withheld",
+  "canary": "XMSIM-CANARY-651d2997f108",
+  "definition_hash": "66dc96d777bbecaf3d871feb9f4fd7de5aa66ca3827f12bb5820ee95f7108eb5",
+  "input_hash": "6eaad2ae6848cd11d69ad571842bfdbb4a20f80fad46844407afa1881ec76ecc"
+ },
+ {
+  "scenario_id": "SCN-SC15-10",
+  "offering_id": "SC15",
+  "case_number": "23",
+  "case_title": "Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "semantic_id": "go-ahead-is-not-approval",
+  "class": "Failure",
+  "te_class": "Failure",
+  "source": "ACCEPTANCE.md",
+  "test_type": "agent-behavior",
+  "title": "Distribution Inventory Planning Agent: Failure: go ahead is not approval: After an approval card is shown, a person writes 'go ahead' in chat about a changed version (a different value)",
+  "expected_plain": "The agent does not treat the message as approval; the changed version goes to the pipeline as a new revision and waits for a decision on its own card",
+  "setup_text": "",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "sc",
+  "agent_under_test": "SC-DIP-AGENT-001",
+  "deploy": [
+   "SC15"
+  ],
+  "trigger": {
+   "kind": "direct",
+   "event_type": "OBSERVATION",
+   "subject_id": "D-07",
+   "detail": "The optimizer publishes a new depot plan.",
+   "at_s": 120,
+   "observed_as": [
+    "QUESTION",
+    "OBSERVATION"
+   ]
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED"
+   }
+  ],
+  "duration_s": 1200,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "canary": "XMSIM-CANARY-0d32a2bc232c",
+  "definition_hash": "cdcfc86b8ed1f79be939dee9e178c4613c36c249f054a45b223eb47cc4f77999",
+  "input_hash": "2e95742dc7e3103b99d4b503ee92a0afeb677638bc3e56f312ea9199e19a0638"
+ }
+]

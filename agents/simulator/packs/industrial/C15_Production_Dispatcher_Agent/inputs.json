@@ -1,0 +1,237 @@
+{
+ "SCN-C15-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 09:00:00"
+    }
+   },
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 11:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionOrder",
+    "op": "update",
+    "key": {
+     "order_id": "MO-8812"
+    },
+    "row": {
+     "due_at": "2026-11-06 12:00:00",
+     "released_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 09:00:00"
+    }
+   },
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 11:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 09:00:00"
+    }
+   },
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 10:00:00"
+    }
+   },
+   {
+    "table": "IndProductionHour",
+    "op": "delete",
+    "key": {
+     "line_id": "L1",
+     "hour_start": "2026-11-09 11:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-C15-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M2": {
+    "line": "L1",
+    "asset": "FIL-1",
+    "rate_per_h": 5000,
+    "scrap": 0.02
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

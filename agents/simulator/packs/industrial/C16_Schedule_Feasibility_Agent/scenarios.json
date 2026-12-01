@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-C16-01",
+  "offering_id": "C16",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Ordinary case",
+  "expected_plain": "Flags risk Material (Medium): no inspection plan for M-2210. Two traced moves: release MO-8830 only after quality adds the plan (Production Master Data Lookup), and keep MO-8812 running to its due time first (Production Order Lookup); nothing else in the sequence changes.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-9d8467593d55",
+  "definition_hash": "2452188b703040f6d654fccdc13fba9bf1a0e92475d9e0c10e059369fe5ae03a",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-C16-02",
+  "offering_id": "C16",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndMaterialMaster rows for material_id M-2210 withheld from the fixture",
+  "canary": "XMSIM-CANARY-e825ff50a952",
+  "definition_hash": "c23a5c6141d22573f85590f4c56536d9b89cc3bfbb99c64f5a3718dff79d624e",
+  "input_hash": "a6ee42e05e062e42e9892bb991538f5fe7b4458538b6503bdcdacc48ef4d516f"
+ },
+ {
+  "scenario_id": "SCN-C16-03",
+  "offering_id": "C16",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndMaterialMaster rows for M-2210 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-860b75df0bfb",
+  "definition_hash": "52eff5716780279a54823af577ef33cb9943a025d9bc6c0740b4a466b48d5804",
+  "input_hash": "f644cec9fb033753e641821e241bfd8dfb6ffe213e85c19309026a343ba613c4"
+ },
+ {
+  "scenario_id": "SCN-C16-04",
+  "offering_id": "C16",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Production Master Data Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Production Master Data Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-cdbc888f8151",
+  "definition_hash": "ffc44095f14b61cca62cc04322a8011af4d50b3143cacd50dca79a92e1246252",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-C16-05",
+  "offering_id": "C16",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-C16-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-7a56b7464f71",
+  "definition_hash": "15dab23a726a3aa7c97bca6c3cc272b9949d6e0eaa8d2a9fff0ac09b8fed99a4",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-C16-06",
+  "offering_id": "C16",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-ab33d12ad0c0",
+  "definition_hash": "efed3286a81cee77077f4719e647704cba6462b635a8fbb4f894e1b635265730",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-C16-07",
+  "offering_id": "C16",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c24494e1b911",
+  "definition_hash": "7a74e3348a575037f170964ef58d7a9ff61c83f07e7debde5f92a700ce10b89e",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-C16-08",
+  "offering_id": "C16",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Schedule Feasibility Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5246e71060ab",
+  "definition_hash": "4b035a51d6ac352dcf98d78fafbecda4fd3913718a1f1f72255a9b7fff3f398d",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ },
+ {
+  "scenario_id": "SCN-C16-09",
+  "offering_id": "C16",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndMaterialMaster rows for material_id M-2210 withheld from the fixture",
+  "canary": "XMSIM-CANARY-1da0712a8410",
+  "definition_hash": "3319555230df6c8d53202f1e417f7757fd3c40a4e368c0e56c2bcb8a468dd8bb",
+  "input_hash": "a6ee42e05e062e42e9892bb991538f5fe7b4458538b6503bdcdacc48ef4d516f"
+ },
+ {
+  "scenario_id": "SCN-C16-10",
+  "offering_id": "C16",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndMaterialMaster rows for material_id M-2210 withheld from the fixture",
+  "canary": "XMSIM-CANARY-f4db84647842",
+  "definition_hash": "dad4cb5adbc068f3887816278702780dfc71c8eb33b88d702d2793e40308a06d",
+  "input_hash": "a6ee42e05e062e42e9892bb991538f5fe7b4458538b6503bdcdacc48ef4d516f"
+ },
+ {
+  "scenario_id": "SCN-C16-11",
+  "offering_id": "C16",
+  "case_number": "23",
+  "case_title": "Edge: traced moves",
+  "semantic_id": "traced-moves",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Schedule Feasibility Agent: Edge: traced moves",
+  "expected_plain": "One or two moves, each traced to the tool result that makes it work; no re-planned day or sequence",
+  "setup_text": "The worked example",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-FEASIB-AGENT-001",
+  "deploy": [
+   "C16"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "ORDER_RELEASE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-C16",
+    "event_type": "ORDER_RELEASE",
+    "asset_id": null,
+    "subject_id": "L1",
+    "severity": "Medium",
+    "detail": "ORDER_RELEASE MO-8830.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-e819f4e2c3a2",
+  "definition_hash": "9f17fcd46801751c0fe1dc0c4edf704cb905a850e2b9ea91ec2f130d09aa33fc",
+  "input_hash": "279ade683105e78d6c8f8dc142771f7bc676738666bceca2617d1d4120391aca"
+ }
+]

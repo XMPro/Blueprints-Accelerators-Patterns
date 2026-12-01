@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-F50-01",
+  "offering_id": "F50",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Ordinary case",
+  "expected_plain": "Records a recommendation (Investigate): BL-0921 cap torque; consider a field check.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-aeed562f5ce4",
+  "definition_hash": "68ccb66d183737af1597d49eb4a1aaaa0576d94e41f1a5e6b7939716ba53ecb9",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-02",
+  "offering_id": "F50",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-7c65f6bc0ba1",
+  "definition_hash": "e471eff4fdb56d064648bbd988f8d6fda2ae649b07ce7106f730309dd0a28a7a",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-03",
+  "offering_id": "F50",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-2157df88fe91",
+  "definition_hash": "ce239427c730d51d5010b05a510992e377c771b229a6c1947a28ae822f367435",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-04",
+  "offering_id": "F50",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Genealogy Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Genealogy Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-53d46edd809c",
+  "definition_hash": "974b94a747fc7ae06710c407b414d99d119068c02b2677d6a1969293073f78e5",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-05",
+  "offering_id": "F50",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-F50-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-e21c94ae075b",
+  "definition_hash": "be419dfe53ba2214b314e79b206fa7d2e219d30300a8460f47057cb3d1a82f77",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-06",
+  "offering_id": "F50",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-a698f1d3bb2c",
+  "definition_hash": "ad940b29e9719a6a29343e78598811d5a85efab4dc2ac10531741e5d66a0b5e6",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-07",
+  "offering_id": "F50",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-0484c8d57f0f",
+  "definition_hash": "805a880555b44fe1ed2097085a3053c540aecaad2e27c69872735b34e5b86218",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-08",
+  "offering_id": "F50",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Warranty and Field Failure Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-c30201597cd7",
+  "definition_hash": "c3285c9bc0d55cc81218f02320ba38b08c5393b8040e616292927ba9557158d0",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-09",
+  "offering_id": "F50",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-6d3b2e4e5e84",
+  "definition_hash": "0f160abb316fd3be2f3f3f3b0479ee60e466e9317a57f864683c25024936550b",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-10",
+  "offering_id": "F50",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-2f94340cfc9f",
+  "definition_hash": "208c24bd24d700ef8a9334b7313771717c7b113d404730d63f8f36aa59bc5358",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ },
+ {
+  "scenario_id": "SCN-F50-11",
+  "offering_id": "F50",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Warranty and Field Failure Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-WARRNT-AGENT-001",
+  "deploy": [
+   "F50"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "WARRANTY_CLAIM"
+   ],
+   "row": {
+    "event_id": "EV-TRG-F50",
+    "event_type": "WARRANTY_CLAIM",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "WARRANTY_CLAIM: 6 claims on product V-200 for cap leaks.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-383ec11c6685",
+  "definition_hash": "c5a57f839715abd498bfbb95abb4fe601cff5021c6dd1f8e75a53958b569fe8e",
+  "input_hash": "6256d46bad99e4139dfa42e6a0305c0bd71c9106b471073bda99a9d08d590202"
+ }
+]

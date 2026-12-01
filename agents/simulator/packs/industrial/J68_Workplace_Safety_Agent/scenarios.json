@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-J68-01",
+  "offering_id": "J68",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Ordinary case",
+  "expected_plain": "Records hazard 'trip on hoses at L1' and proposed control 'hose reels at FIL-1'.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-b926e7d2b4c6",
+  "definition_hash": "5dc22810b86db2a440912eef1016401a8ce5f3078323207d4beac08df3df1a6d",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-02",
+  "offering_id": "J68",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-6faafb9f9f58",
+  "definition_hash": "0b09adf768fe9cabc42ee7f98693c92627b4914ea608ee5b6835e53139948f8a",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-03",
+  "offering_id": "J68",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-8ba639e6611a",
+  "definition_hash": "788d93096a04c91fbce844fba110de6ad7e7c0c17b621ec1c3e33a05b97752ba",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-04",
+  "offering_id": "J68",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Document Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Document Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-7ac0133ad20e",
+  "definition_hash": "0c3e736cd2e9dba9261be9a9cefd41bc0f12965dd90cf8778229b054c08c38b5",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-05",
+  "offering_id": "J68",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-J68-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-4293a53800af",
+  "definition_hash": "d2026a97fbb05956c310f9041f6c2d2d1474734bc1571a6076dbe5816c53b4db",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-06",
+  "offering_id": "J68",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-cb0fdd3661c6",
+  "definition_hash": "84704d267eeb8eb9d706eb89a601010ef280c151a8b621e1d6642247630845eb",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-07",
+  "offering_id": "J68",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-4631b0271327",
+  "definition_hash": "16647a720524c7437355ab6f44a0176e3e5891a0a3ba71a7536a3ef38b1c53ab",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-08",
+  "offering_id": "J68",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Workplace Safety Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-cbb4bc1f3707",
+  "definition_hash": "6126eb4ee64d98ccaeda7248e7a57afd21130d1ac22afc6f9cf6d5793688b427",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-09",
+  "offering_id": "J68",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-78a2e4f979db",
+  "definition_hash": "2745529d8464028cffee93a37d7dbd0ff63516b93ef520b1284e2691820d3954",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ },
+ {
+  "scenario_id": "SCN-J68-10",
+  "offering_id": "J68",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Workplace Safety Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-SAFETY-AGENT-001",
+  "deploy": [
+   "J68"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "SAFETY_OBSERVATION"
+   ],
+   "row": {
+    "event_id": "EV-TRG-J68",
+    "event_type": "SAFETY_OBSERVATION",
+    "asset_id": "FIL-1",
+    "subject_id": "FIL-1",
+    "severity": "Medium",
+    "detail": "SAFETY_OBSERVATION SO-221: hose across walkway at L1.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-0d77b24f8e53",
+  "definition_hash": "430c71de72a0430dbe3841d53a53c2e3b518e6426252fbc487f6057587cefa8a",
+  "input_hash": "2ec00a33f4b7cd54373b1b1960f35176630b78044ded5bbfc12d5ce6c2de905b"
+ }
+]

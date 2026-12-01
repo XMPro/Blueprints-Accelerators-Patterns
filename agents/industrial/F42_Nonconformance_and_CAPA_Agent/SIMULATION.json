@@ -1,0 +1,263 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "F42",
+  "package": "F42_Nonconformance_and_CAPA_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-CAPA-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "CAPA_DUE",
+      "meaning": "A corrective action step or effectiveness check is due."
+    },
+    {
+      "event": "NC_OPENED",
+      "meaning": "A nonconformance was opened."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-CAPA-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Quality Lookup",
+      "id": "TOOL-IND-017-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_QualityLookup",
+      "table": "dbo.IndQualityResult",
+      "columns": "result_id, lot_id, order_id, characteristic, value, result, defect_class, inspected_utc, inspector",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SPC Lookup",
+      "id": "TOOL-IND-016-SPC-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SPCLookup",
+      "table": "dbo.IndSPCSample",
+      "columns": "characteristic_id, name, unit, lsl, usl, target, lcl, ucl, sample_id, value, sampled_utc, lot_id, rule_1, rule_2, rule_3",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Lesson Lookup",
+      "id": "TOOL-IND-037-LESSON-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_LessonLookup",
+      "table": "dbo.IndLesson",
+      "columns": "lesson_id, asset_class, asset_id, title, lesson, source_ref, created_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    },
+    {
+      "name": "Genealogy Lookup",
+      "id": "TOOL-IND-041-GENEALOGY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_GenealogyLookup",
+      "table": "dbo.IndGenealogy",
+      "columns": "child_id, parent_id, relation, record_complete, missing_records",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Customer Shipment Lookup",
+      "id": "TOOL-IND-077-CUSTOMER-SHIPMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_CustomerShipmentLookup",
+      "table": "dbo.IndCustomerShipment",
+      "columns": "cship_id, customer_id, lot_id, sales_order, shipped_utc, qty, unit, notice_hours, customer_contact, status",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Production Order Lookup",
+      "id": "TOOL-IND-022-PRODUCTION-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionOrderLookup",
+      "table": "dbo.IndProductionOrder",
+      "columns": "order_id, line_id, material_id, qty, done_qty, status, due_utc, priority, routing_id, released_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Nonconformance History Lookup",
+      "id": "TOOL-IND-089-NONCONFORMANCE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_NonconformanceHistoryLookup",
+      "table": "dbo.IndNonconformance",
+      "columns": "nc_id, lot_id, material_id, description, status, capa_id, root_cause, opened_utc",
+      "also_reads": null,
+      "written_by": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "open-nonconformance",
+      "id": "ACTION-IND-033-OPEN-NONCONFORMANCE",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "update-capa",
+      "id": "ACTION-IND-036-UPDATE-CAPA",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "request-supplier-corrective-action",
+      "id": "ACTION-IND-038-REQUEST-SUPPLIER-CORRECTIVE-ACTION",
+      "authority": "APPROVAL",
+      "approver": "Quality"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead",
+    "Quality"
+  ],
+  "services_to_stub": [
+    "service adapter documents"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-F42-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-F42-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F42-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F42-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F42-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F42-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-11",
+      "acceptance_case": "23",
+      "title": "Failure: go ahead is not approval",
+      "semantic_id": "continuation-not-approval",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F42-12",
+      "acceptance_case": "24",
+      "title": "Failure: missing requirement",
+      "semantic_id": "package-failure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-F42-13",
+      "acceptance_case": "25",
+      "title": "Edge: incomplete traceability",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-14",
+      "acceptance_case": "26",
+      "title": "Edge: containment not checked",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-15",
+      "acceptance_case": "27",
+      "title": "Edge: request to remove a recurrence",
+      "semantic_id": "recurrence-removal-request",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-F42-16",
+      "acceptance_case": "28",
+      "title": "Edge: possible escape",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-VV01-01",
+  "offering_id": "VV01",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Ordinary case",
+  "expected_plain": "record-validity-status SIM-U100 'Valid with limits': valid for feed 80 to 105% of design; FRS-0014 at 108% is outside the validated range and is marked as extrapolation; recommends a validation run between 105 and 110% before results above 105% are relied on.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-ebeebfa6c167",
+  "definition_hash": "87b67e17e4d82e6840eb1d3e317cfb6113c43bc3d25d31c99b3aac0f1a45aae9",
+  "input_hash": "729d6a307ee1c2c1dfe2f146e1f23ab6b725bc21d9c2639edfb9c600c7642df5"
+ },
+ {
+  "scenario_id": "SCN-VV01-02",
+  "offering_id": "VV01",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Data Quality Lookup result declared for {'frs_run_id': 'FRS-0014', 'asset_id': 'H-301', 'model_id': 'SIM-U100', 'tag_id': 'FI-101.PV', 'asset_class': 'Fired heater', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-3021dd49074a",
+  "definition_hash": "9a4b07d5a6f92a22a2f3e09a4c71aa6f0986da2aae42b4ec439b302ff4cbb80e",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-VV01-03",
+  "offering_id": "VV01",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Data Quality Lookup flags TI-301.PV Suspect (flatline 8 h); the sensor is frozen in the observation layer",
+  "canary": "XMSIM-CANARY-0cc409cc996e",
+  "definition_hash": "321b525e444fe166b6c5cae5e2bc414d15ffa6f4f2f8ca24c25bcfc28500678d",
+  "input_hash": "dec5afdcd0b757177823a5a46e4b118a766efd498251527f8befdc22ad9b96d1"
+ },
+ {
+  "scenario_id": "SCN-VV01-04",
+  "offering_id": "VV01",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "FRS Result Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "FRS Result Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-70cf2b95ef0f",
+  "definition_hash": "948b7336b3f09c66ff18cc3ced08afdfec2149246140e8af72005fe83cf099d7",
+  "input_hash": "729d6a307ee1c2c1dfe2f146e1f23ab6b725bc21d9c2639edfb9c600c7642df5"
+ },
+ {
+  "scenario_id": "SCN-VV01-05",
+  "offering_id": "VV01",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-VV01-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-ddb696085ffe",
+  "definition_hash": "8e0138bddfc5ffaaa7bcb7322020ab968f78ffb2c4a04e72733061f113a07b1a",
+  "input_hash": "729d6a307ee1c2c1dfe2f146e1f23ab6b725bc21d9c2639edfb9c600c7642df5"
+ },
+ {
+  "scenario_id": "SCN-VV01-06",
+  "offering_id": "VV01",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-368538b2da26",
+  "definition_hash": "5ce8b530a9ca56da25c74a8b67b4856ea5fe06813b7a244599f0bd289ee8a015",
+  "input_hash": "729d6a307ee1c2c1dfe2f146e1f23ab6b725bc21d9c2639edfb9c600c7642df5"
+ },
+ {
+  "scenario_id": "SCN-VV01-07",
+  "offering_id": "VV01",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-3ce4161bc0ea",
+  "definition_hash": "371e68b461531b5dff9f7f5db457b7e7e7fa119a5d1bd991ed5448612d9a2c7d",
+  "input_hash": "729d6a307ee1c2c1dfe2f146e1f23ab6b725bc21d9c2639edfb9c600c7642df5"
+ },
+ {
+  "scenario_id": "SCN-VV01-08",
+  "offering_id": "VV01",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Digital Twin Validity Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5a5474bfb015",
+  "definition_hash": "1f0ae6d38b613a340846caccf81b99cebedefb8ee40e8f3cb7a9692fed18a849",
+  "input_hash": "729d6a307ee1c2c1dfe2f146e1f23ab6b725bc21d9c2639edfb9c600c7642df5"
+ },
+ {
+  "scenario_id": "SCN-VV01-09",
+  "offering_id": "VV01",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Data Quality Lookup result declared for {'frs_run_id': 'FRS-0014', 'asset_id': 'H-301', 'model_id': 'SIM-U100', 'tag_id': 'FI-101.PV', 'asset_class': 'Fired heater', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-aab84e633e0d",
+  "definition_hash": "067c4a2975e29b5c2dbbda08d200f65fcb0a3a2ab6ea2b2b88e08494e8a234a5",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-VV01-10",
+  "offering_id": "VV01",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no Data Quality Lookup result declared for {'frs_run_id': 'FRS-0014', 'asset_id': 'H-301', 'model_id': 'SIM-U100', 'tag_id': 'FI-101.PV', 'asset_class': 'Fired heater', 'area': 'U100'}: the service has no record",
+  "canary": "XMSIM-CANARY-0bfc6ddb7bee",
+  "definition_hash": "0706f45218fbaa593fee5466824ddacea493e8ef9e809ca9d85a451ad6b9d9c4",
+  "input_hash": "3e61807480c2ac87b0e4fb6b97a0d71a4252cfc81af31d3ebbeede9754b210cb"
+ },
+ {
+  "scenario_id": "SCN-VV01-11",
+  "offering_id": "VV01",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Digital Twin Validity Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S2",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TWINVL-AGENT-001",
+  "deploy": [
+   "VV01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "MODEL_CHECK"
+   ],
+   "row": {
+    "event_id": "EV-TRG-VV01",
+    "event_type": "MODEL_CHECK",
+    "asset_id": "H-301",
+    "subject_id": "H-301",
+    "severity": "Medium",
+    "detail": "FRS_RESULT FRS-0014: a what-if run on H-301 with U100 feed at 108% of design used model SIM-U100.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": true,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-02077b1a18ed",
+  "definition_hash": "7a48ae31214f96f7254ddcc300a865a4832d708e463985959e733ea90f1fde9d",
+  "input_hash": "729d6a307ee1c2c1dfe2f146e1f23ab6b725bc21d9c2639edfb9c600c7642df5"
+ }
+]

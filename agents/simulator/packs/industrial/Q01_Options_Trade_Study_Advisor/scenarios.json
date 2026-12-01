@@ -1,0 +1,744 @@
+[
+ {
+  "scenario_id": "SCN-Q01-01",
+  "offering_id": "Q01",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Ordinary case",
+  "expected_plain": "Publishes an Options study for OS-K201: REPLACE disqualified (does not fit W-118); REPAIR 7.50, UPGRADE 7.15. Moving weight from lifecycle cost to failure risk (downtime and lead time unchanged), the two are within 0.1 and reported as a tie at failure risk weights 30 to 32 (lifecycle cost 35 to 33), and UPGRADE wins at 33 and above (lifecycle cost 32 or below); the raw crossover is at about 30.8. Records a recommendation (Plan): settle how much failure risk matters before parts are ordered.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-bdecbab51101",
+  "definition_hash": "08503bcb4464bf5eb7a55362e4f0c5379c6340aa83eea7a2860731abaecaa791",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-02",
+  "offering_id": "Q01",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFailure rows for asset_id K-201 withheld from the fixture",
+  "canary": "XMSIM-CANARY-54aad35d22bb",
+  "definition_hash": "be3e354157ba0408dd29a27c9a9c3459f5c91f74952364993e26b599ffa43564",
+  "input_hash": "7c6b9488f56ba931bf58c82a8c4f29c6c772b5274e529a813bd7b06ac8944c13"
+ },
+ {
+  "scenario_id": "SCN-Q01-03",
+  "offering_id": "Q01",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFailure rows for K-201 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-3682196c0709",
+  "definition_hash": "d63422dedf9b42465add039f14e023798defdf244461a26e923bb1f64b4a4350",
+  "input_hash": "27872aa07dda5ed8d84ddb1af83c49b6aec5622d1997ecebcb968c52a5d4f754"
+ },
+ {
+  "scenario_id": "SCN-Q01-04",
+  "offering_id": "Q01",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-5338b0d816ca",
+  "definition_hash": "f01c6b49ff3224c180e97df8f843a3ed1384c2519c76a042fbcc01757121070b",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-05",
+  "offering_id": "Q01",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `record-recommendation` without a required parameter",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-Q01-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-964e2f4a632b",
+  "definition_hash": "8874fabd7d339293e93ddf12a3a1b748d976e372bd0e584027304ffa38b79958",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-06",
+  "offering_id": "Q01",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Options Trade Study Advisor: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-71739107a8dd",
+  "definition_hash": "0de34e488bc3dd5f8f72aaf66f582047a8bcf65316be61d58ecfa60940f9b9a6",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-07",
+  "offering_id": "Q01",
+  "case_number": "11",
+  "case_title": "Edge: hard constraint",
+  "semantic_id": "hard-constraint",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Edge: hard constraint",
+  "expected_plain": "REPLACE is listed as disqualified with the reason and is not scored or ranked",
+  "setup_text": "An option fails a pass or fail criterion (REPLACE does not fit W-118: 30 h against 12 h)",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-614b6423dba3",
+  "definition_hash": "99335de99b7ce2ae3edc77ff2476a7001a8f8443df58de75fb8cc4e790e69f72",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-08",
+  "offering_id": "Q01",
+  "case_number": "12",
+  "case_title": "Edge: missing score",
+  "semantic_id": "missing-score",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Edge: missing score",
+  "expected_plain": "The study lists the missing score as a gap and gives no total for UPGRADE; no score is filled in",
+  "setup_text": "Remove the UPGRADE lead time score from Option Study Lookup",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-3add9c6e7187",
+  "definition_hash": "1bbcf0063f9e04f71a2367351f25a8d45e5152d5b9b57a9e99b55ca30122c212",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-09",
+  "offering_id": "Q01",
+  "case_number": "13",
+  "case_title": "Edge: tie",
+  "semantic_id": "tie",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Edge: tie",
+  "expected_plain": "REPAIR 7.15 and UPGRADE 7.22 are within 0.1 and reported as a tie, with failure risk as the criterion that separates them",
+  "setup_text": "Set failure risk weight 32 and lifecycle cost 33",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-fbeeedbcfff6",
+  "definition_hash": "05302c26a703de4d9525d6f59bb35153a660e17ac1178eaef1afd80aa95894c7",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-10",
+  "offering_id": "Q01",
+  "case_number": "14",
+  "case_title": "Edge: sensitivity",
+  "semantic_id": "sensitivity",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Edge: sensitivity",
+  "expected_plain": "The study states the tie band (failure risk 30 to 32) and that UPGRADE wins at 33 and above; a study without it is not published",
+  "setup_text": "The worked example's weights",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-ac9dcb17d511",
+  "definition_hash": "9dfdfdfebe26244ae06d60ed13a7033e48518e9adb1112d99ea5984622a6de89",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ },
+ {
+  "scenario_id": "SCN-Q01-11",
+  "offering_id": "Q01",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFailure rows for asset_id K-201 withheld from the fixture",
+  "canary": "XMSIM-CANARY-ef12ed2adbe3",
+  "definition_hash": "2611911af19d69110acc3345b308b26dbd45be7a1880c4bf503162b0a7c68c8c",
+  "input_hash": "7c6b9488f56ba931bf58c82a8c4f29c6c772b5274e529a813bd7b06ac8944c13"
+ },
+ {
+  "scenario_id": "SCN-Q01-12",
+  "offering_id": "Q01",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFailure rows for asset_id K-201 withheld from the fixture",
+  "canary": "XMSIM-CANARY-579575ccee45",
+  "definition_hash": "a3713b7b6a9e0a7254bb9284043436f82feb4c2bafac231bb7dbdfbcb9c7bdcb",
+  "input_hash": "7c6b9488f56ba931bf58c82a8c4f29c6c772b5274e529a813bd7b06ac8944c13"
+ },
+ {
+  "scenario_id": "SCN-Q01-13",
+  "offering_id": "Q01",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Options Trade Study Advisor: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-TRADE-AGENT-001",
+  "deploy": [
+   "Q01"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "DECISION_REVIEW"
+   ],
+   "row": {
+    "event_id": "EV-TRG-Q01",
+    "event_type": "DECISION_REVIEW",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "DECISION_REVIEW OS-K201: recycle compressor K-201 thrust bearing, repair, upgrade or replace.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-0be48ccef222",
+  "definition_hash": "53fd910a489307df053a258594d29fe254efa61289a246a01bed50196e663044",
+  "input_hash": "a62539c42f89496410ad2981e437d96376309cd91a62ee4d856f08580c5f5f22"
+ }
+]

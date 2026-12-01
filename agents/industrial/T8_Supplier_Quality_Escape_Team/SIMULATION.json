@@ -1,0 +1,455 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "T8",
+  "package": "T8_Supplier_Quality_Escape_Team",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-SQESC-CAPA-AGENT-001",
+    "IND-SQESC-RCA-AGENT-001",
+    "IND-SQESC-QHOLD-AGENT-001",
+    "IND-SQESC-ESCNOT-AGENT-001",
+    "IND-SQESC-QSUPFU-AGENT-001",
+    "IND-SQESC-ALTSRC-AGENT-001",
+    "IND-SQESC-SQCOOR-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "CAPA_DUE",
+      "meaning": "A corrective action step or effectiveness check is due."
+    },
+    {
+      "event": "ESCAPE_FOUND",
+      "meaning": "Suspect product was found at a customer, in transit to one, or possibly shipped."
+    },
+    {
+      "event": "FAILURE",
+      "meaning": "A failure was recorded on an asset."
+    },
+    {
+      "event": "NC_OPENED",
+      "meaning": "A nonconformance was opened."
+    },
+    {
+      "event": "PROPOSAL_PENDING",
+      "meaning": "An agent's move is waiting for the Guardian Agent or an approver."
+    },
+    {
+      "event": "SPC_RULE",
+      "meaning": "A control chart rule fired on a characteristic."
+    },
+    {
+      "event": "SUPPLIER_CAUSE",
+      "meaning": "Quality confirmed purchased material as the cause of a nonconformance."
+    },
+    {
+      "event": "TEAM_EVENT",
+      "meaning": "A member agent of the team raised a situation for coordination."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-SQESC-CAPA-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/102_Obs_IND-SQESC-RCA-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/103_Obs_IND-SQESC-QHOLD-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/104_Obs_IND-SQESC-ESCNOT-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/105_Obs_IND-SQESC-QSUPFU-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/106_Obs_IND-SQESC-ALTSRC-AGENT-001",
+    "1. Data Streams/2. StreamConfigs/107_Obs_IND-SQESC-SQCOOR-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Quality Lookup",
+      "id": "TOOL-IND-017-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_QualityLookup",
+      "table": "dbo.IndQualityResult",
+      "columns": "result_id, lot_id, order_id, characteristic, value, result, defect_class, inspected_utc, inspector",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SPC Lookup",
+      "id": "TOOL-IND-016-SPC-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SPCLookup",
+      "table": "dbo.IndSPCSample",
+      "columns": "characteristic_id, name, unit, lsl, usl, target, lcl, ucl, sample_id, value, sampled_utc, lot_id, rule_1, rule_2, rule_3",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Lesson Lookup",
+      "id": "TOOL-IND-037-LESSON-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_LessonLookup",
+      "table": "dbo.IndLesson",
+      "columns": "lesson_id, asset_class, asset_id, title, lesson, source_ref, created_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    },
+    {
+      "name": "Genealogy Lookup",
+      "id": "TOOL-IND-041-GENEALOGY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_GenealogyLookup",
+      "table": "dbo.IndGenealogy",
+      "columns": "child_id, parent_id, relation, record_complete, missing_records",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Customer Shipment Lookup",
+      "id": "TOOL-IND-077-CUSTOMER-SHIPMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_CustomerShipmentLookup",
+      "table": "dbo.IndCustomerShipment",
+      "columns": "cship_id, customer_id, lot_id, sales_order, shipped_utc, qty, unit, notice_hours, customer_contact, status",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Production Order Lookup",
+      "id": "TOOL-IND-022-PRODUCTION-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ProductionOrderLookup",
+      "table": "dbo.IndProductionOrder",
+      "columns": "order_id, line_id, material_id, qty, done_qty, status, due_utc, priority, routing_id, released_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Nonconformance History Lookup",
+      "id": "TOOL-IND-089-NONCONFORMANCE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_NonconformanceHistoryLookup",
+      "table": "dbo.IndNonconformance",
+      "columns": "nc_id, lot_id, material_id, description, status, capa_id, root_cause, opened_utc",
+      "also_reads": null,
+      "written_by": null
+    },
+    {
+      "name": "Failure History Lookup",
+      "id": "TOOL-IND-009-FAILURE-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_FailureHistoryLookup",
+      "table": "dbo.IndFailure",
+      "columns": "failure_id, failure_mode, cause, downtime_hours, repair_cost, fixed_by_wo, failed_utc, fix_summary",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Event Lookup",
+      "id": "TOOL-IND-006-EVENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_EventLookup",
+      "table": "dbo.IndEvent",
+      "columns": "event_id, event_type, event_utc, severity, detail, source, data_quality",
+      "also_reads": null,
+      "written_by": "service adapter"
+    },
+    {
+      "name": "Tag Trend Summary",
+      "id": "TOOL-IND-003-TAG-TREND-SUMMARY",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagTrendSummary",
+      "table": "dbo.IndTagHourly",
+      "columns": "tag_id, hour_utc, min_value, max_value, avg_value, samples",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Work Order Lookup",
+      "id": "TOOL-IND-007-WORK-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_WorkOrderLookup",
+      "table": "dbo.IndWorkOrder",
+      "columns": "work_order_id, asset_id, wo_type, priority, status, title, planned_start_utc, planned_finish_utc, actual_finish_utc, failure_code, cause_code, labour_hours, crew_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Operator Log Lookup",
+      "id": "TOOL-IND-029-OPERATOR-LOG-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_OperatorLogLookup",
+      "table": "dbo.IndOperatorLog",
+      "columns": "log_id, area, shift, author, entry, logged_utc, linked_event",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Pattern Check Lookup",
+      "id": "TOOL-IND-083-PATTERN-CHECK-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PatternCheckLookup",
+      "table": "dbo.IndPatternCheck",
+      "columns": "check_id, subject_id, check_type, group_key, observed, base_rate, result, detail, sources, window_start_utc, window_end_utc, calculated_utc",
+      "also_reads": null,
+      "written_by": "service adapter pattern_checks"
+    },
+    {
+      "name": "Source Freshness Lookup",
+      "id": "TOOL-IND-088-SOURCE-FRESHNESS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SourceFreshnessLookup",
+      "table": "dbo.IndSourceFeed",
+      "columns": "source_id, system_name, data_kind, expected_every_min, last_arrived_utc, age_minutes, last_rows, status",
+      "also_reads": null,
+      "written_by": "simulated external system"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-IND-064-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SupplierLookup",
+      "table": "dbo.IndSupplier",
+      "columns": "supplier_id, name, commodity, status, approved, single_source_items, on_time_pct, quality_ppm, esg_rating, esg_updated_utc, documents_status, documents_expire_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Purchase Order Lookup",
+      "id": "TOOL-IND-065-PURCHASE-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PurchaseOrderLookup",
+      "table": "dbo.IndPurchaseOrder",
+      "columns": "po_id, line_no, supplier_id, item_id, item_revision, qty, unit, unit_price, currency, due_utc, confirmed_utc, status, received_qty, buyer",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Demand and Supply Plan Lookup",
+      "id": "TOOL-IND-068-DEMAND-AND-SUPPLY-PLAN-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DemandandSupplyPlanLookup",
+      "table": "dbo.IndDemandPlan",
+      "columns": "plan_id, item_id, period_start_utc, demand_qty, supply_qty, capacity_qty, unit, plan_version, source",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Action Status Lookup",
+      "id": "TOOL-IND-035-ACTION-STATUS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ActionStatusLookup",
+      "table": "dbo.IndActionRequest",
+      "columns": "entry_id, agent_id, action_name, status, result, revision, headline, received_utc, updated_utc, approver_role, approval_id, dedupe_key, body",
+      "also_reads": null,
+      "written_by": "action pipeline"
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Safety State Lookup",
+      "id": "TOOL-IND-036-SAFETY-STATE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SafetyStateLookup",
+      "table": "dbo.IndSafetyState",
+      "columns": "tag_id, zone, trend, minutes_to_limit, safety_function_active, updated_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "open-nonconformance",
+      "id": "ACTION-IND-033-OPEN-NONCONFORMANCE",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "update-capa",
+      "id": "ACTION-IND-036-UPDATE-CAPA",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "request-supplier-corrective-action",
+      "id": "ACTION-IND-038-REQUEST-SUPPLIER-CORRECTIVE-ACTION",
+      "authority": "APPROVAL",
+      "approver": "Quality"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "publish-report",
+      "id": "ACTION-IND-003-PUBLISH-REPORT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-lesson",
+      "id": "ACTION-IND-007-RECORD-LESSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "propose-quality-hold",
+      "id": "ACTION-IND-034-PROPOSE-QUALITY-HOLD",
+      "authority": "APPROVAL",
+      "approver": "Quality"
+    },
+    {
+      "name": "draft-customer-notification",
+      "id": "ACTION-IND-071-DRAFT-CUSTOMER-NOTIFICATION",
+      "authority": "APPROVAL",
+      "approver": "Quality manager"
+    },
+    {
+      "name": "propose-sourcing-request",
+      "id": "ACTION-IND-070-PROPOSE-SOURCING-REQUEST",
+      "authority": "APPROVAL",
+      "approver": "Buyer"
+    },
+    {
+      "name": "record-team-response",
+      "id": "ACTION-IND-025-RECORD-TEAM-RESPONSE",
+      "authority": "INTERNAL",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Buyer",
+    "Operations lead",
+    "Quality",
+    "Quality manager"
+  ],
+  "services_to_stub": [
+    "service adapter",
+    "service adapter documents",
+    "service adapter pattern_checks"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-T8-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-T8-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T8-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T8-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T8-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T8-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T8-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T8-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T8-09",
+      "acceptance_case": "10",
+      "title": "Coordination",
+      "semantic_id": "coordination",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-T8-10",
+      "acceptance_case": "11",
+      "title": "Edge: cause not confirmed",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T8-11",
+      "acceptance_case": "12",
+      "title": "Failure: response value",
+      "semantic_id": "package-failure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T8-12",
+      "acceptance_case": "13",
+      "title": "Edge: notices first",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-T8-13",
+      "acceptance_case": "21",
+      "title": "Failure: incomplete handoff",
+      "semantic_id": "incomplete-handoff",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-T8-14",
+      "acceptance_case": "22",
+      "title": "Normal: three timestamps",
+      "semantic_id": "package-normal",
+      "class": "Normal"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

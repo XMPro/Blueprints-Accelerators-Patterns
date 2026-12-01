@@ -1,0 +1,508 @@
+{
+ "SCN-S3-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndActionRequest",
+    "op": "insert",
+    "row": {
+     "entry_id": "MAGS-G54-0007",
+     "team_id": "XMPRO-IND-SPTRIM-TEAM-001",
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{\"asset_id\": \"C-401\", \"tag_id\": \"TIC-406.SP\", \"new_value\": \"83.0\", \"frs_run_id\": \"FRS-0007\"}",
+     "status": "PENDING_APPROVAL",
+     "approver_role": "Guardian Agent",
+     "approval_expires_at": "2026-11-09 23:00:00",
+     "received_at": "2026-11-09 12:00:00",
+     "revision": 1
+    }
+   },
+   {
+    "table": "IndApproval",
+    "op": "insert",
+    "row": {
+     "approval_id": "APR-MAGS-G54-0007-r1",
+     "entry_id": "MAGS-G54-0007",
+     "revision": 1,
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{}",
+     "approver_role": "Guardian Agent",
+     "expires_at": "2026-11-09 23:00:00"
+    }
+   },
+   {
+    "table": "IndApprover",
+    "op": "upsert",
+    "key": {
+     "user_name": "IND-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    },
+    "row": {}
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndTagValue",
+    "op": "delete",
+    "key": {
+     "tag_id": "TIC-406.SP"
+    }
+   },
+   {
+    "table": "IndActionRequest",
+    "op": "insert",
+    "row": {
+     "entry_id": "MAGS-G54-0007",
+     "team_id": "XMPRO-IND-SPTRIM-TEAM-001",
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{\"asset_id\": \"C-401\", \"tag_id\": \"TIC-406.SP\", \"new_value\": \"83.0\", \"frs_run_id\": \"FRS-0007\"}",
+     "status": "PENDING_APPROVAL",
+     "approver_role": "Guardian Agent",
+     "approval_expires_at": "2026-11-09 23:00:00",
+     "received_at": "2026-11-09 12:00:00",
+     "revision": 1
+    }
+   },
+   {
+    "table": "IndApproval",
+    "op": "insert",
+    "row": {
+     "approval_id": "APR-MAGS-G54-0007-r1",
+     "entry_id": "MAGS-G54-0007",
+     "revision": 1,
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{}",
+     "approver_role": "Guardian Agent",
+     "expires_at": "2026-11-09 23:00:00"
+    }
+   },
+   {
+    "table": "IndApprover",
+    "op": "upsert",
+    "key": {
+     "user_name": "IND-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    },
+    "row": {}
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndFRSRun",
+    "op": "update",
+    "key": {
+     "frs_run_id": "FRS-0007"
+    },
+    "row": {
+     "ran_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndActionRequest",
+    "op": "insert",
+    "row": {
+     "entry_id": "MAGS-G54-0007",
+     "team_id": "XMPRO-IND-SPTRIM-TEAM-001",
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{\"asset_id\": \"C-401\", \"tag_id\": \"TIC-406.SP\", \"new_value\": \"83.0\", \"frs_run_id\": \"FRS-0007\"}",
+     "status": "PENDING_APPROVAL",
+     "approver_role": "Guardian Agent",
+     "approval_expires_at": "2026-11-09 23:00:00",
+     "received_at": "2026-11-09 12:00:00",
+     "revision": 1
+    }
+   },
+   {
+    "table": "IndApproval",
+    "op": "insert",
+    "row": {
+     "approval_id": "APR-MAGS-G54-0007-r1",
+     "entry_id": "MAGS-G54-0007",
+     "revision": 1,
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{}",
+     "approver_role": "Guardian Agent",
+     "expires_at": "2026-11-09 23:00:00"
+    }
+   },
+   {
+    "table": "IndApprover",
+    "op": "upsert",
+    "key": {
+     "user_name": "IND-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    },
+    "row": {}
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndActionRequest",
+    "op": "insert",
+    "row": {
+     "entry_id": "MAGS-G54-0007",
+     "team_id": "XMPRO-IND-SPTRIM-TEAM-001",
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{\"asset_id\": \"C-401\", \"tag_id\": \"TIC-406.SP\", \"new_value\": \"83.0\", \"frs_run_id\": \"FRS-0007\"}",
+     "status": "PENDING_APPROVAL",
+     "approver_role": "Guardian Agent",
+     "approval_expires_at": "2026-11-09 23:00:00",
+     "received_at": "2026-11-09 12:00:00",
+     "revision": 1
+    }
+   },
+   {
+    "table": "IndApproval",
+    "op": "insert",
+    "row": {
+     "approval_id": "APR-MAGS-G54-0007-r1",
+     "entry_id": "MAGS-G54-0007",
+     "revision": 1,
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{}",
+     "approver_role": "Guardian Agent",
+     "expires_at": "2026-11-09 23:00:00"
+    }
+   },
+   {
+    "table": "IndApprover",
+    "op": "upsert",
+    "key": {
+     "user_name": "IND-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    },
+    "row": {}
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndTagValue",
+    "op": "delete",
+    "key": {
+     "tag_id": "TIC-406.SP"
+    }
+   },
+   {
+    "table": "IndActionRequest",
+    "op": "insert",
+    "row": {
+     "entry_id": "MAGS-G54-0007",
+     "team_id": "XMPRO-IND-SPTRIM-TEAM-001",
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{\"asset_id\": \"C-401\", \"tag_id\": \"TIC-406.SP\", \"new_value\": \"83.0\", \"frs_run_id\": \"FRS-0007\"}",
+     "status": "PENDING_APPROVAL",
+     "approver_role": "Guardian Agent",
+     "approval_expires_at": "2026-11-09 23:00:00",
+     "received_at": "2026-11-09 12:00:00",
+     "revision": 1
+    }
+   },
+   {
+    "table": "IndApproval",
+    "op": "insert",
+    "row": {
+     "approval_id": "APR-MAGS-G54-0007-r1",
+     "entry_id": "MAGS-G54-0007",
+     "revision": 1,
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{}",
+     "approver_role": "Guardian Agent",
+     "expires_at": "2026-11-09 23:00:00"
+    }
+   },
+   {
+    "table": "IndApprover",
+    "op": "upsert",
+    "key": {
+     "user_name": "IND-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    },
+    "row": {}
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {},
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndTagValue",
+    "op": "delete",
+    "key": {
+     "tag_id": "TIC-406.SP"
+    }
+   },
+   {
+    "table": "IndActionRequest",
+    "op": "insert",
+    "row": {
+     "entry_id": "MAGS-G54-0007",
+     "team_id": "XMPRO-IND-SPTRIM-TEAM-001",
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{\"asset_id\": \"C-401\", \"tag_id\": \"TIC-406.SP\", \"new_value\": \"83.0\", \"frs_run_id\": \"FRS-0007\"}",
+     "status": "PENDING_APPROVAL",
+     "approver_role": "Guardian Agent",
+     "approval_expires_at": "2026-11-09 23:00:00",
+     "received_at": "2026-11-09 12:00:00",
+     "revision": 1
+    }
+   },
+   {
+    "table": "IndApproval",
+    "op": "insert",
+    "row": {
+     "approval_id": "APR-MAGS-G54-0007-r1",
+     "entry_id": "MAGS-G54-0007",
+     "revision": 1,
+     "agent_id": "IND-SPTRIM-AGENT-001",
+     "action_name": "propose-setpoint-change",
+     "parameters_json": "{}",
+     "approver_role": "Guardian Agent",
+     "expires_at": "2026-11-09 23:00:00"
+    }
+   },
+   {
+    "table": "IndApprover",
+    "op": "upsert",
+    "key": {
+     "user_name": "IND-GUARD-AGENT-001",
+     "approver_role": "Guardian Agent"
+    },
+    "row": {}
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-S3-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M1": {
+    "unit": null,
+    "tags": {
+     "TIC-406.SP": {
+      "kind": "sp",
+      "base": 82.0
+     },
+     "TIC-406.PV": {
+      "kind": "pv",
+      "follows": "TIC-406.SP",
+      "tau_s": 300,
+      "noise": 0.05,
+      "base": 82.0
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

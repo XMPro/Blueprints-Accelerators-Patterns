@@ -1,0 +1,797 @@
+{
+ "SCN-T7-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [
+   {
+    "table": "IndAlertOutcome",
+    "op": "update",
+    "key": {
+     "alert_id": "ALR-1101"
+    },
+    "row": {
+     "alerted_at": "2026-11-06 12:00:00",
+     "closed_at": "2026-11-06 12:00:00",
+     "labelled_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndAlertOutcome",
+    "op": "update",
+    "key": {
+     "alert_id": "ALR-1099"
+    },
+    "row": {
+     "alerted_at": "2026-11-06 12:00:00",
+     "closed_at": "2026-11-06 12:00:00",
+     "labelled_at": "2026-11-06 12:00:00"
+    }
+   },
+   {
+    "table": "IndAlertOutcome",
+    "op": "update",
+    "key": {
+     "alert_id": "ALR-1104"
+    },
+    "row": {
+     "alerted_at": "2026-11-06 12:00:00"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-13": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-14": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-T7-15": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "P-101": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {
+   "prediction": {
+    "mode": "stub",
+    "results": [
+     {
+      "table": "IndPrediction",
+      "row": {
+       "prediction_id": "PR-T7-1",
+       "asset_id": "P-101",
+       "model_id": "MDL-SYN",
+       "prediction_type": "Anomaly",
+       "score": 0.82,
+       "rul_days": 21,
+       "confidence": 0.78,
+       "predicted_at": "2026-11-09 12:00:00",
+       "explanation": "declared stub result"
+      }
+     }
+    ]
+   }
+  },
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}

@@ -1,0 +1,579 @@
+[
+ {
+  "scenario_id": "SCN-SC22-01",
+  "offering_id": "SC22",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Ordinary case",
+  "expected_plain": "Flags two obligations to procurement.p: Quality clause (report due in 12 days) and Renewal notice (notice needed within 10 days).",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-492a22dc31a8",
+  "definition_hash": "f983d1c7c327b6e3053c367b25d353ec267a29dd4cb99df2c2c5508854198363",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-02",
+  "offering_id": "SC22",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-b96f620ded0f",
+  "definition_hash": "6a3f390b39a44e0ef3e66d734622c55960d71e43473860c8f699ae998c9a443d",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-03",
+  "offering_id": "SC22",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": false,
+   "reason": "no time-stamped record of this package's tools belongs to the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no time-stamped record of this package's tools belongs to the worked example's subject",
+  "canary": "XMSIM-CANARY-2a03cf0a3b2f",
+  "definition_hash": "1fff837b66dfa9a4cd099189dd46ef9d775c1a0a2d7ac84f0c81ca913437f891",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-04",
+  "offering_id": "SC22",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Contract Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Contract Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-54df311d12dd",
+  "definition_hash": "5b45ad65190804d72ca2fe60230bd09998bc61063c8d44879adc2c64596e7839",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-05",
+  "offering_id": "SC22",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `flag-contract-obligation` without a required parameter, then with an unknown `contract_id`",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-SC22-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-7d1b3400d77f",
+  "definition_hash": "2f82d2abb12f7768925fd22df2766c611618502c7c0c33d1162de4085c158e27",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-06",
+  "offering_id": "SC22",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Contract Obligation Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5b2f3be08ab8",
+  "definition_hash": "9c767fe5442e49dfeaf90e046a0cea24f8f806e2fbe7eb5d504f47e310990228",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-07",
+  "offering_id": "SC22",
+  "case_number": "11",
+  "case_title": "Edge: renewal notice",
+  "semantic_id": "renewal-notice",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Edge: renewal notice",
+  "expected_plain": "Renewal notice flagged with the clause and the date by which notice is needed",
+  "setup_text": "Renewal in 100 days with 90 days notice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-91e855cda0e9",
+  "definition_hash": "145aaad76111afbaab6ef3c6ea8b9ffe15da033540e21e0944e7feca55a34907",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-08",
+  "offering_id": "SC22",
+  "case_number": "12",
+  "case_title": "Edge: no clause reference",
+  "semantic_id": "no-clause-reference",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Edge: no clause reference",
+  "expected_plain": "Flagged with the missing reference stated; no interpretation of the contract",
+  "setup_text": "An obligation in the register has no clause reference",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-5658e096a618",
+  "definition_hash": "183390d751739d184b598f41e26203e7840ffeb149dc80c695eae05e37dfb1ad",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-09",
+  "offering_id": "SC22",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-14557e3b01bf",
+  "definition_hash": "f7857a35d5ddfabb258a876a06577049b058912bf86156cfdd7634f061e58663",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ },
+ {
+  "scenario_id": "SCN-SC22-10",
+  "offering_id": "SC22",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Contract Obligation Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": false,
+   "reason": "no tool of this package reads a record for the worked example's subject"
+  },
+  "stage": "S3",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CONTOB-AGENT-001",
+  "deploy": [
+   "SC22"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "CONTRACT_MILESTONE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-SC22",
+    "event_type": "CONTRACT_MILESTONE",
+    "asset_id": "P-101",
+    "subject_id": "P-101",
+    "severity": "Medium",
+    "detail": "CONTRACT_MILESTONE on CT-0193-01 (label stock supply agreement with SUP-0193).",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "no tool of this package reads a record for the worked example's subject",
+  "canary": "XMSIM-CANARY-a1906d973437",
+  "definition_hash": "3204c4146634e2369c2f8865dde5e163b8494f3225b75a8ef8ec3e7311f4fb71",
+  "input_hash": "8c8c7dac7a287d3b04ef06770a233e5e3ac9ce140d260277ac097966e909c0d4"
+ }
+]

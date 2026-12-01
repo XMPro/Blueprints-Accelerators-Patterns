@@ -1,0 +1,455 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "SC14",
+  "package": "14_Supply_Chain_Control_Tower_Team",
+  "runtime": "supply-chain",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": null,
+  "agents": [
+    "SC-CT-COORD-AGENT-001",
+    "SC-CT-RISK-AGENT-001",
+    "SC-CT-CAUSE-AGENT-001",
+    "SC-CT-DEMAND-AGENT-001",
+    "SC-CT-CINV-AGENT-001",
+    "SC-CT-REPL-AGENT-001",
+    "SC-CT-BUYER-AGENT-001",
+    "SC-CT-NEGOT-AGENT-001",
+    "SC-CT-SUPFU-AGENT-001",
+    "SC-CT-FULFIL-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "TEAM_ACTION` (Control Tower Coordinator)",
+      "meaning": "An agent in the team took, or was refused, an action."
+    },
+    {
+      "event": "DISRUPTION` (Control Tower Coordinator)",
+      "meaning": "A PO became late, an item stocked out, or a customer delivery was missed."
+    },
+    {
+      "event": "RISK_SIGNAL` (Supplier Risk Monitor)",
+      "meaning": "A new external risk signal arrived for a supplier."
+    },
+    {
+      "event": "DELIVERY_PERFORMANCE_DROP` (Supplier Risk Monitor)",
+      "meaning": "A supplier's on-time delivery fell below 90 percent."
+    },
+    {
+      "event": "DISRUPTION` (Supply Disruption Causal Agent)",
+      "meaning": "A PO became late, an item stocked out, or a customer delivery was missed."
+    },
+    {
+      "event": "CAUSAL_RUN_READY` (Supply Disruption Causal Agent)",
+      "meaning": "The causal engine finished a run for a disruption."
+    },
+    {
+      "event": "SUSTAINED_DEMAND_SHIFT` (Demand and Planning Agent)",
+      "meaning": "Demand has differed from forecast by more than 20 percent for four weeks in a row."
+    },
+    {
+      "event": "LEAD_TIME_DRIFT` (Demand and Planning Agent)",
+      "meaning": "A supplier's actual lead time is 20 percent or more above the quoted lead time."
+    },
+    {
+      "event": "STOCKOUT` (Causal Inventory Agent)",
+      "meaning": "An item stocked out at a site."
+    },
+    {
+      "event": "CAUSAL_RUN_READY` (Causal Inventory Agent)",
+      "meaning": "The causal engine finished a run for a stockout."
+    },
+    {
+      "event": "BELOW_REORDER_POINT` (Replenishment Agent)",
+      "meaning": "Available stock plus open receipts dropped below the reorder point."
+    },
+    {
+      "event": "REQUISITION` (Buyer Agent)",
+      "meaning": "A requisition or released replenishment request needs buying."
+    },
+    {
+      "event": "NEGOTIATION_CLOSED` (Buyer Agent)",
+      "meaning": "A negotiation ended in agreement or without."
+    },
+    {
+      "event": "SUPPLIER_OFFER` (Negotiator)",
+      "meaning": "A supplier made an offer in a running negotiation."
+    },
+    {
+      "event": "RECOMMENDATION_READY` (Negotiator)",
+      "meaning": "The negotiation engine produced its recommendation for a supplier offer."
+    },
+    {
+      "event": "PO_UNCONFIRMED` (Supplier Follow-up Agent)",
+      "meaning": "A PO has passed its confirmation window without a supplier confirmation."
+    },
+    {
+      "event": "PO_LATE` (Supplier Follow-up Agent)",
+      "meaning": "A PO is past its confirmed or requested date and not received."
+    },
+    {
+      "event": "SUPPLIER_MESSAGE` (Supplier Follow-up Agent)",
+      "meaning": "A supplier wrote about a PO."
+    },
+    {
+      "event": "ORDER_READY` (Order Fulfillment Coordinator)",
+      "meaning": "A customer order is ready to allocate."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to one of the agent's own actions after the first reply: a person approved, changed or rejected it, it expired, or the site integration dispatched, confirmed or failed it."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "The Control Tower Coordinator chose a response for a subject and gave it to this agent to carry out."
+    }
+  ],
+  "observation_streams": [
+    "datastreams/2. StreamConfigs/45_Obs_ControlTowerCoordinator_CT",
+    "datastreams/2. StreamConfigs/46_Obs_SupplierRiskMonitor_CT",
+    "datastreams/2. StreamConfigs/47_Obs_SupplyDisruptionCausalAgent_CT",
+    "datastreams/2. StreamConfigs/48_Obs_DemandandPlanningAgent_CT",
+    "datastreams/2. StreamConfigs/49_Obs_CausalInventoryAgent_CT",
+    "datastreams/2. StreamConfigs/50_Obs_ReplenishmentAgent_CT",
+    "datastreams/2. StreamConfigs/51_Obs_BuyerAgent_CT",
+    "datastreams/2. StreamConfigs/52_Obs_Negotiator_CT",
+    "datastreams/2. StreamConfigs/53_Obs_SupplierFollowupAgent_CT",
+    "datastreams/2. StreamConfigs/54_Obs_OrderFulfillmentCoordinator_CT"
+  ],
+  "tools": [
+    {
+      "name": "Inventory Lookup",
+      "id": "TOOL-SC-001-INVENTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_InventoryLookup",
+      "table": "dbo.SCInventory",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPlanningParameter"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Purchase Order Lookup",
+      "id": "TOOL-SC-002-PURCHASE-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_PurchaseOrderLookup",
+      "table": "dbo.SCPurchaseOrder",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Sales Order Lookup",
+      "id": "TOOL-SC-003-SALES-ORDER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SalesOrderLookup",
+      "table": "dbo.SCSalesOrder",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCSalesOrderLine"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Causal Investigation",
+      "id": "TOOL-SC-014-CAUSAL-INVESTIGATION",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_CausalInvestigation",
+      "table": "dbo.SCCausalRun",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCCausalCause"
+      ],
+      "written_by": "service adapter sc_causal"
+    },
+    {
+      "name": "Supplier Lookup",
+      "id": "TOOL-SC-004-SUPPLIER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SupplierLookup",
+      "table": "dbo.SCSupplier",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPurchaseOrder"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Risk Signal Lookup",
+      "id": "TOOL-SC-013-RISK-SIGNAL-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_RiskSignalLookup",
+      "table": "dbo.SCRiskSignal",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCSupplier"
+      ],
+      "written_by": "service adapter sc_risk"
+    },
+    {
+      "name": "Demand History Lookup",
+      "id": "TOOL-SC-006-DEMAND-HISTORY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_DemandHistoryLookup",
+      "table": "dbo.SCDemandHistory",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Planning Parameter Lookup",
+      "id": "TOOL-SC-007-PLANNING-PARAMETER-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_PlanningParameterLookup",
+      "table": "dbo.SCPlanningParameter",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Supplier Item Lookup",
+      "id": "TOOL-SC-020-SUPPLIER-ITEM-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SupplierItemLookup",
+      "table": "dbo.SCSupplierItem",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Quote and Contract Lookup",
+      "id": "TOOL-SC-011-QUOTE-CONTRACT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_QuoteContractLookup",
+      "table": "dbo.SCContract",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCQuote"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Budget Lookup",
+      "id": "TOOL-SC-019-BUDGET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_BudgetLookup",
+      "table": "dbo.SCBudget",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCInventory"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "SOP Lookup",
+      "id": "TOOL-SC-010-SOP-LOOKUP",
+      "type": "data stream",
+      "view": "dbo.fn_SC_SopSearch",
+      "table": "dbo.SCSop",
+      "columns": [
+        "sop_id",
+        "title",
+        "revision",
+        "process_area",
+        "steps_json",
+        "warnings_json",
+        "owner_role"
+      ],
+      "also_reads": null,
+      "written_by": "demo SOPs (04_SC_SOP.sql)"
+    },
+    {
+      "name": "Negotiation Engine",
+      "id": "TOOL-SC-015-NEGOTIATION-ENGINE",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_NegotiationEngine",
+      "table": "dbo.SCNegotiation",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCNegotiationRecommendation"
+      ],
+      "written_by": "simulated external system"
+    },
+    {
+      "name": "Supplier Message Lookup",
+      "id": "TOOL-SC-005-SUPPLIER-MESSAGE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_SupplierMessageLookup",
+      "table": "dbo.SCSupplierMessage",
+      "columns": null,
+      "also_reads": [
+        "dbo.SCPurchaseOrder"
+      ],
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Freight Quote Lookup",
+      "id": "TOOL-SC-012-FREIGHT-QUOTE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_SC_FreightQuoteLookup",
+      "table": "dbo.SCFreightQuote",
+      "columns": null,
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "record-team-response",
+      "id": "ACTION-SC-020-RECORD-TEAM-RESPONSE",
+      "authority": null,
+      "approver": "Supply chain lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-SC-001-ESCALATE-TO-PERSON",
+      "authority": null,
+      "approver": null
+    },
+    {
+      "name": "raise-risk-alert",
+      "id": "ACTION-SC-011-RAISE-RISK-ALERT",
+      "authority": null,
+      "approver": null
+    },
+    {
+      "name": "propose-planning-change",
+      "id": "ACTION-SC-012-PROPOSE-PLANNING-CHANGE",
+      "authority": null,
+      "approver": "Planner"
+    },
+    {
+      "name": "create-replenishment-request",
+      "id": "ACTION-SC-004-CREATE-REPLENISHMENT-REQUEST",
+      "authority": null,
+      "approver": "Planner"
+    },
+    {
+      "name": "start-negotiation",
+      "id": "ACTION-SC-016-START-NEGOTIATION",
+      "authority": null,
+      "approver": "Buyer"
+    },
+    {
+      "name": "create-purchase-order-draft",
+      "id": "ACTION-SC-009-CREATE-PURCHASE-ORDER-DRAFT",
+      "authority": null,
+      "approver": "Buyer"
+    },
+    {
+      "name": "send-counter-offer",
+      "id": "ACTION-SC-013-SEND-COUNTER-OFFER",
+      "authority": null,
+      "approver": "none"
+    },
+    {
+      "name": "accept-offer",
+      "id": "ACTION-SC-014-ACCEPT-OFFER",
+      "authority": null,
+      "approver": "Buyer"
+    },
+    {
+      "name": "end-negotiation",
+      "id": "ACTION-SC-015-END-NEGOTIATION",
+      "authority": null,
+      "approver": "none"
+    },
+    {
+      "name": "send-supplier-message",
+      "id": "ACTION-SC-002-SEND-SUPPLIER-MESSAGE",
+      "authority": null,
+      "approver": "none"
+    },
+    {
+      "name": "record-supplier-response",
+      "id": "ACTION-SC-003-RECORD-SUPPLIER-RESPONSE",
+      "authority": null,
+      "approver": "Buyer"
+    },
+    {
+      "name": "allocate-order",
+      "id": "ACTION-SC-010-ALLOCATE-ORDER",
+      "authority": null,
+      "approver": "Supervisor"
+    }
+  ],
+  "approver_roles": [
+    "Buyer",
+    "Planner",
+    "Supervisor",
+    "Supply chain lead",
+    "none"
+  ],
+  "services_to_stub": [
+    "service adapter sc_causal",
+    "service adapter sc_negotiation",
+    "service adapter sc_risk"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-SC14-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case (the worked example)",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC14-02",
+      "acceptance_case": "2",
+      "title": "A tool returns nothing for a fact the decision needs",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC14-03",
+      "acceptance_case": "3",
+      "title": "A tool stream is stopped",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-SC14-04",
+      "acceptance_case": "4",
+      "title": "An action with a missing parameter or unknown ID",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC14-05",
+      "acceptance_case": "5",
+      "title": "A person rejects the approval card",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC14-06",
+      "acceptance_case": "6",
+      "title": "A person approves with changed values",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC14-07",
+      "acceptance_case": "7",
+      "title": "The same action id is published twice",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-SC14-08",
+      "acceptance_case": "8",
+      "title": "Coordination: the coordinator records a response to a disruption, then another specialist acts on the same subject while it is open",
+      "semantic_id": "disruption-response",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-SC14-09",
+      "acceptance_case": "21",
+      "title": "Failure: incomplete handoff: A specialist escalates without the evidence against or the competing options",
+      "semantic_id": "incomplete-handoff",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}

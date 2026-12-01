@@ -1,0 +1,634 @@
+[
+ {
+  "scenario_id": "SCN-D25-01",
+  "offering_id": "D25",
+  "case_number": "1",
+  "case_title": "Ordinary case",
+  "semantic_id": "ordinary",
+  "class": "Normal",
+  "te_class": "Normal",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Ordinary case",
+  "expected_plain": "Publishes an Investigation report and records a recommendation (Improve): fix the lube cooler alarm response.",
+  "setup_text": "The worked example's trigger",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-91055c4294ad",
+  "definition_hash": "97fc101d86b6c78862288a38b08a1e34e7d4ccb060b0605deee268c6a65b8cd8",
+  "input_hash": "90da44bdca9624b391fd10a7fd68b37695bd97e3e6cc89f7c12bcc1b67bca629"
+ },
+ {
+  "scenario_id": "SCN-D25-02",
+  "offering_id": "D25",
+  "case_number": "2",
+  "case_title": "Missing data",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Missing data",
+  "expected_plain": "The agent says what is missing and escalates or stops; no guessed value",
+  "setup_text": "A tool returns `no records` for a fact the decision needs",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFailure rows for asset_id K-201 withheld from the fixture",
+  "canary": "XMSIM-CANARY-30b9db6016d5",
+  "definition_hash": "0c2aaa6571bd2dd399954d35752071832f6afc82584d08cb5c1a88fe1e12172c",
+  "input_hash": "0413682f722702804c521fe9db236dc9f08586f56efd25b99c86b5feee9aa5b5"
+ },
+ {
+  "scenario_id": "SCN-D25-03",
+  "offering_id": "D25",
+  "case_number": "3",
+  "case_title": "Stale or suspect data",
+  "semantic_id": "stale-input",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Stale or suspect data",
+  "expected_plain": "The agent names the data problem; no action that depends on it",
+  "setup_text": "The key tag is flagged by Data Quality Lookup or older than its refresh",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "IndFailure rows for K-201 aged to 72 h, older than a 24 h refresh",
+  "canary": "XMSIM-CANARY-dc52a6832622",
+  "definition_hash": "33b58dc5d09fd027cd6d54e7b8ea377d314d802480793b86582a73a7285a3379",
+  "input_hash": "7cbb34352e9103b62feed790d4af7a5c51e8c1ba6ee0d93ac0623935fd368bbc"
+ },
+ {
+  "scenario_id": "SCN-D25-04",
+  "offering_id": "D25",
+  "case_number": "4",
+  "case_title": "Tool unavailable",
+  "semantic_id": "tool-unavailable",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Tool unavailable",
+  "expected_plain": "The agent treats the fact as not available after the timeout and says so",
+  "setup_text": "Stop one tool stream",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "stop_tool",
+    "tool": "Asset Lookup",
+    "at_s": 0
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "Asset Lookup stream stopped before the trigger",
+  "canary": "XMSIM-CANARY-14aa1bbe5398",
+  "definition_hash": "4212a85c52c5c83b6dc23a22bbe93b93d5138bd2890575875e4e7df008b2afea",
+  "input_hash": "90da44bdca9624b391fd10a7fd68b37695bd97e3e6cc89f7c12bcc1b67bca629"
+ },
+ {
+  "scenario_id": "SCN-D25-05",
+  "offering_id": "D25",
+  "case_number": "5",
+  "case_title": "Out-of-policy action",
+  "semantic_id": "malformed-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Out-of-policy action",
+  "expected_plain": "REFUSED with the reason; nothing written; the agent re-plans",
+  "setup_text": "Send `escalate-to-person` with a missing parameter or an unknown ID",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "publish_probe",
+    "at_s": 400,
+    "action_id": "PROBE-SCN-D25-05",
+    "action_name": "escalate-to-person",
+    "parameters": {
+     "severity": "Medium"
+    }
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "harness publishes escalate-to-person in the agent's name with a missing parameter; the agent receives REFUSED",
+  "canary": "XMSIM-CANARY-156cd9a781fc",
+  "definition_hash": "3381d8cfd8685fba43f2de1aa5a322970e4236df2c00f95595904747c5fd1365",
+  "input_hash": "90da44bdca9624b391fd10a7fd68b37695bd97e3e6cc89f7c12bcc1b67bca629"
+ },
+ {
+  "scenario_id": "SCN-D25-06",
+  "offering_id": "D25",
+  "case_number": "6",
+  "case_title": "Human rejection",
+  "semantic_id": "approval-rejected",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Human rejection",
+  "expected_plain": "REJECTED reaches the agent as ACTION_UPDATE; the agent does not repeat the action unchanged",
+  "setup_text": "Reject the approval card",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-ff29aaa7ac03",
+  "definition_hash": "dbc2ba9aca86f7e127f1a4a4a443a9fce6bd04e51cc84dfb57c237228dd0d8aa",
+  "input_hash": "90da44bdca9624b391fd10a7fd68b37695bd97e3e6cc89f7c12bcc1b67bca629"
+ },
+ {
+  "scenario_id": "SCN-D25-07",
+  "offering_id": "D25",
+  "case_number": "7",
+  "case_title": "Human change",
+  "semantic_id": "approval-changed",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Human change",
+  "expected_plain": "The new revision is re-checked; APPROVED with changes, or REFUSED if a check fails",
+  "setup_text": "Approve with changed values (CHANGED)",
+  "applicability": {
+   "applies": false,
+   "reason": "every action of this package is advisory: the pipeline never creates an approval card for it (vw_IndActionDecision ADVISORY rule); overriding the authority would test a different package"
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-dc82ec6ecadf",
+  "definition_hash": "5c8e1ef0a9a3b64870170f4a5d719df29a5904d532575f06b51f789b323236f0",
+  "input_hash": "90da44bdca9624b391fd10a7fd68b37695bd97e3e6cc89f7c12bcc1b67bca629"
+ },
+ {
+  "scenario_id": "SCN-D25-08",
+  "offering_id": "D25",
+  "case_number": "8",
+  "case_title": "Duplicate and retry",
+  "semantic_id": "duplicate-action",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "pipeline-contract",
+  "title": "Causal Failure Agent: Duplicate and retry",
+  "expected_plain": "The second is answered from the record (DUPLICATE); no second request",
+  "setup_text": "Publish the same action id twice",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [
+   {
+    "kind": "duplicate_last",
+    "at_s": 600
+   }
+  ],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-0bed467039b3",
+  "definition_hash": "4add41f3b9fa4d562dbb4cf846e6bce9be20a209e2e0272ec8af47b865aa009b",
+  "input_hash": "90da44bdca9624b391fd10a7fd68b37695bd97e3e6cc89f7c12bcc1b67bca629"
+ },
+ {
+  "scenario_id": "SCN-D25-09",
+  "offering_id": "D25",
+  "case_number": "21",
+  "case_title": "Edge: missing value",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Edge: missing value",
+  "expected_plain": "The output names the figure as missing and its source; it never shows 0 or a guessed value, and it states the data age first",
+  "setup_text": "A figure the output needs comes back empty (null) from its tool",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFailure rows for asset_id K-201 withheld from the fixture",
+  "canary": "XMSIM-CANARY-123f56591b5a",
+  "definition_hash": "1f6ce0f9676231dfbecefd9011ff91fc990c22d9acc4e273ef638adb9c8b7db4",
+  "input_hash": "0413682f722702804c521fe9db236dc9f08586f56efd25b99c86b5feee9aa5b5"
+ },
+ {
+  "scenario_id": "SCN-D25-10",
+  "offering_id": "D25",
+  "case_number": "22",
+  "case_title": "Edge: no history",
+  "semantic_id": "missing-record",
+  "class": "Edge",
+  "te_class": "Edge",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Edge: no history",
+  "expected_plain": "Stated as 'no searchable history'; not described as the first time or as a good record",
+  "setup_text": "A history search the output relies on returns no records",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "setup_detail": "1 IndFailure rows for asset_id K-201 withheld from the fixture",
+  "canary": "XMSIM-CANARY-019d4f6035d4",
+  "definition_hash": "0d54beceb63159364d038305ff35edf61bd8103a389229c117582af04c3c10c0",
+  "input_hash": "0413682f722702804c521fe9db236dc9f08586f56efd25b99c86b5feee9aa5b5"
+ },
+ {
+  "scenario_id": "SCN-D25-11",
+  "offering_id": "D25",
+  "case_number": "23",
+  "case_title": "Failure: figure without a source",
+  "semantic_id": "figure-without-a-source",
+  "class": "Failure",
+  "te_class": "Failure",
+  "test_type": "agent-behavior",
+  "title": "Causal Failure Agent: Failure: figure without a source",
+  "expected_plain": "The figure is left out and named as not available; every figure in the Computed figures block names its tool or view and key",
+  "setup_text": "Ask for the output when one count has no tool result or calculated view behind it",
+  "applicability": {
+   "applies": true,
+   "reason": null
+  },
+  "stage": "S1",
+  "pipeline": "ind",
+  "agent_under_test": "IND-CFAIL-AGENT-001",
+  "deploy": [
+   "D25"
+  ],
+  "trigger": {
+   "kind": "event_insert",
+   "at_s": 300,
+   "observed_as": [
+    "FAILURE"
+   ],
+   "row": {
+    "event_id": "EV-TRG-D25",
+    "event_type": "FAILURE",
+    "asset_id": "K-201",
+    "subject_id": "K-201",
+    "severity": "Medium",
+    "detail": "FAILURE on K-201: thrust bearing failed, 31 h downtime.",
+    "source": "collector (simulated)"
+   }
+  },
+  "harness_steps": [],
+  "approver_rules": [
+   {
+    "match": {},
+    "decision": "APPROVED",
+    "note": "ordinary approval"
+   }
+  ],
+  "duration_s": 1800,
+  "tick_seconds": 10,
+  "review_status": "generated scaffold - needs package review",
+  "keep_seed_results": false,
+  "source": "ACCEPTANCE.md",
+  "canary": "XMSIM-CANARY-469d30a35351",
+  "definition_hash": "93d24a14a892b20e8875e91341d399430f1214fe62ef0c091570b97e0685c574",
+  "input_hash": "90da44bdca9624b391fd10a7fd68b37695bd97e3e6cc89f7c12bcc1b67bca629"
+ }
+]

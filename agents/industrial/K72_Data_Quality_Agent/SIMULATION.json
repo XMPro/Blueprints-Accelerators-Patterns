@@ -1,0 +1,244 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "K72",
+  "package": "K72_Data_Quality_Agent",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-DQUAL-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "DATA_QUALITY",
+      "meaning": "A data quality check failed on a tag."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-DQUAL-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Data Quality Lookup",
+      "id": "TOOL-IND-033-DATA-QUALITY-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DataQualityLookup",
+      "table": "dbo.IndDataQuality",
+      "columns": "tag_id, check_utc, flatline_hours, gap_minutes, drift_pct, bad_timestamps, status",
+      "also_reads": null,
+      "written_by": "service adapter data_quality"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Trend Summary",
+      "id": "TOOL-IND-003-TAG-TREND-SUMMARY",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagTrendSummary",
+      "table": "dbo.IndTagHourly",
+      "columns": "tag_id, hour_utc, min_value, max_value, avg_value, samples",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Source Freshness Lookup",
+      "id": "TOOL-IND-088-SOURCE-FRESHNESS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SourceFreshnessLookup",
+      "table": "dbo.IndSourceFeed",
+      "columns": "source_id, system_name, data_kind, expected_every_min, last_arrived_utc, age_minutes, last_rows, status",
+      "also_reads": null,
+      "written_by": "simulated external system"
+    },
+    {
+      "name": "Pattern Check Lookup",
+      "id": "TOOL-IND-083-PATTERN-CHECK-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_PatternCheckLookup",
+      "table": "dbo.IndPatternCheck",
+      "columns": "check_id, subject_id, check_type, group_key, observed, base_rate, result, detail, sources, window_start_utc, window_end_utc, calculated_utc",
+      "also_reads": null,
+      "written_by": "service adapter pattern_checks"
+    },
+    {
+      "name": "Record Match Lookup",
+      "id": "TOOL-IND-076-RECORD-MATCH-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_RecordMatchLookup",
+      "table": "dbo.IndRecordMatch",
+      "columns": "match_id, run_id, entity, key_value, system_a, value_a, system_b, value_b, mismatch_class, proposed_fix, rows_affected, checked_utc",
+      "also_reads": null,
+      "written_by": "service adapter record_matching"
+    },
+    {
+      "name": "Approved Normalization Lookup",
+      "id": "TOOL-IND-087-APPROVED-NORMALIZATION-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_ApprovedNormalizationLookup",
+      "table": "dbo.IndNormalization",
+      "columns": "rule_id, entity, mismatch_class, rule_text, example_from, example_to, status, approved_by, approved_utc",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    }
+  ],
+  "actions": [
+    {
+      "name": "flag-data-quality",
+      "id": "ACTION-IND-008-FLAG-DATA-QUALITY",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-recommendation",
+      "id": "ACTION-IND-002-RECORD-RECOMMENDATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter data_quality",
+    "service adapter pattern_checks",
+    "service adapter record_matching"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-K72-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-K72-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K72-06",
+      "acceptance_case": "6",
+      "title": "Human rejection",
+      "semantic_id": "approval-rejected",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K72-07",
+      "acceptance_case": "7",
+      "title": "Human change",
+      "semantic_id": "approval-changed",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K72-08",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K72-09",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-10",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-11",
+      "acceptance_case": "23",
+      "title": "Failure: figure without a source",
+      "semantic_id": "unsourced-figure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-K72-12",
+      "acceptance_case": "24",
+      "title": "Edge: misaligned clocks",
+      "semantic_id": "misaligned-clocks",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-13",
+      "acceptance_case": "25",
+      "title": "Edge: missing export",
+      "semantic_id": "missing-export",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-14",
+      "acceptance_case": "26",
+      "title": "Edge: duplicate key",
+      "semantic_id": "duplicate-key",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-15",
+      "acceptance_case": "27",
+      "title": "Edge: integrity breach",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-K72-16",
+      "acceptance_case": "28",
+      "title": "Edge: unknown interval",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}
