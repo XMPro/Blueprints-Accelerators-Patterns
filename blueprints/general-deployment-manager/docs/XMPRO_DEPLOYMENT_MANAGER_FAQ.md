@@ -304,8 +304,6 @@ From this release the Export and Import metablocks keep the browser console quie
 
 Debug output is redacted too, so it is safe to share in a support request. Unresolved `{{server variable}}` references are reported by name only.
 
-> **Upgrading from an earlier package**: earlier Export metablocks logged the full Value Mapping and every Git request body to the console, so a mapped PAT was readable by anyone with developer tools open on the export page. Import this package, then rotate any PAT that was used with an earlier version.
-
 ## Quick Reference
 
 ### Repository URL Format
