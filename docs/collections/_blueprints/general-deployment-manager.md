@@ -192,6 +192,7 @@ Ensure the following server variables are configured in XMPro:
 ### 3. Import the Application Package
 
 - Import the XMPro Deployment Manager application
+- Open the Export metablock's **Value Mapping** panel and confirm `GitRepository`, `GitUsername` and `GitPassword` point to **DM Git Repo**, **DM Git User** and **DM Git Password**, with `GitPassword` on the **Encrypted** variable. Reselect them if your variable names differ
 - Verify the API endpoint is reachable after import
 
 > **Note**: Proxy Requests is pre-configured in the application package. If API calls return 401 after import, see the [Documentation](https://github.com/XMPro/Blueprints-Accelerators-Patterns/blob/master/blueprints/general-deployment-manager/docs/XMPRO_DEPLOYMENT_MANAGER_FAQ.md#proxy-requests--authentication) for troubleshooting.
@@ -249,7 +250,8 @@ The metablock uses client-side fetch timeouts of 30 seconds (export) and 100 sec
 
 | Issue | Resolution |
 | ----- | ---------- |
-| Git credentials validation fails | Verify PAT token permissions and expiration |
+| Git credentials validation fails | Verify PAT token permissions and expiration, and that the Git fields in Value Mapping point to your server variables |
+| Need more detail in the browser console | Turn on redacted debug output, see [Browser Console Logging](https://github.com/XMPro/Blueprints-Accelerators-Patterns/blob/master/blueprints/general-deployment-manager/docs/XMPRO_DEPLOYMENT_MANAGER_FAQ.md#browser-console-logging) |
 | Package optimization errors | Check component category IDs for consistency |
 | Azure DevOps authentication failures | Confirm repository URL format and access permissions |
 
