@@ -257,7 +257,7 @@ The validation process checks package contents for integrity:
 - **Scope Minimization**: Use only required permissions (Code (Read & Write))
 - **Secure Storage**: Store tokens in XMPro variables, never in repository files
 - **Encrypted Mapping**: Map `GitPassword` to an **Encrypted** server variable (e.g. `DM Git Password`) in the metablock's Value Mapping panel, never as a plain value
-- **Check Before Sharing an Export**: The application package carries each metablock's Value Mapping. Before sharing an exported `.xapp`, confirm the Git mapping holds server variable references only; a package exported from a configured environment can also carry the variable's current value
+- **Check Before Sharing an Export**: The application package carries each metablock's Value Mapping. Before sharing an exported `.xapp`, confirm the Git mapping holds server variable references only. A value once typed into a mapping field stays in the page after the field is switched to a server variable, and exports carry it
 - **Rotate After Exposure**: If a PAT was ever mapped as a plain value, or sat in an application export that left your environment, revoke it in Azure DevOps and issue a new one
 - **Immediate Revocation**: Revoke compromised tokens immediately via Azure DevOps
 
