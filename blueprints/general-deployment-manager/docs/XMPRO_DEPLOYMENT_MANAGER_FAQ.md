@@ -14,6 +14,7 @@
 - [Implementation Validation](#implementation-validation)
 - [Azure DevOps Deployment Troubleshooting](#azure-devops-deployment-troubleshooting)
 - [Proxy Requests & Authentication](#proxy-requests--authentication)
+- [Browser Console Logging](#browser-console-logging)
 - [Quick Reference](#quick-reference)
 - [Conclusion](#conclusion)
 
@@ -255,6 +256,9 @@ The validation process checks package contents for integrity:
 - **Rotation Schedule**: Update PAT tokens every 90 days
 - **Scope Minimization**: Use only required permissions (Code (Read & Write))
 - **Secure Storage**: Store tokens in XMPro variables, never in repository files
+- **Encrypted Mapping**: Map `GitPassword` to an **Encrypted** server variable (e.g. `DM Git Password`) in the metablock's Value Mapping panel, never as a plain value
+- **Check Before Sharing an Export**: The application package carries each metablock's Value Mapping. Before sharing an exported `.xapp`, confirm the Git mapping holds server variable references only; a package exported from a configured environment can also carry the variable's current value
+- **Rotate After Exposure**: If a PAT was ever mapped as a plain value, or sat in an application export that left your environment, revoke it in Azure DevOps and issue a new one
 - **Immediate Revocation**: Revoke compromised tokens immediately via Azure DevOps
 
 #### **Repository Access Control**
@@ -283,6 +287,24 @@ File uploads bypass the proxy and are sent directly using the token injected by 
 3. Confirm at least one **Encrypted** server variable (e.g. `DM Git Password`) is mapped — this is required to activate the toggle
 
 > **Note**: Proxy Requests is pre-configured in the application package. It should only need attention if the metablock was reconfigured or the Value Mapping was reset after import.
+
+## Browser Console Logging
+
+From this release the Export and Import metablocks keep the browser console quiet by default.
+
+- **Debug output is off by default.** Only warnings and errors are written to the console.
+- **All output is redacted.** Passwords, PATs, tokens, `credentials` objects, URL user info and Bearer tokens are masked before anything is logged or shown on screen, including server error messages that echo a credential.
+- **Turn debug output on** for the current browser only, from the developer tools console on the application page, then reload the page:
+
+  ```javascript
+  localStorage['xmpro.deploymentManager.debug'] = '1'
+  ```
+
+- **Turn it off again** with `localStorage.removeItem('xmpro.deploymentManager.debug')` and reload.
+
+Debug output is redacted too, so it is safe to share in a support request. Unresolved `{{server variable}}` references are reported by name only.
+
+> **Upgrading from an earlier package**: earlier Export metablocks logged the full Value Mapping and every Git request body to the console, so a mapped PAT was readable by anyone with developer tools open on the export page. Import this package, then rotate any PAT that was used with an earlier version.
 
 ## Quick Reference
 
