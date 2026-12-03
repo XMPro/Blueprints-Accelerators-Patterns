@@ -41,8 +41,6 @@ files:
 
 ---
 
-> **Update, December 2026**: The Export and Import metablocks no longer write credentials to the browser console. Debug output is now off by default and redacted, and the application package no longer carries Git repository, user or PAT values, only references to the server variables below. If you used an earlier package, import this one and rotate the PAT you mapped. See [Browser Console Logging](https://github.com/XMPro/Blueprints-Accelerators-Patterns/blob/master/blueprints/general-deployment-manager/docs/XMPRO_DEPLOYMENT_MANAGER_FAQ.md#browser-console-logging).
-
 ## Application
 
 The XMPro Deployment Manager provides comprehensive deployment capabilities for managing XMPro solutions across environments. Solutions can be exported to a Git repository or downloaded as a ZIP file, and imported from either source. The application consists of two main components:
