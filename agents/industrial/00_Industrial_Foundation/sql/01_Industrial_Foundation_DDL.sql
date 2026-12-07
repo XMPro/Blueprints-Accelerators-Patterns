@@ -1030,6 +1030,54 @@ CREATE TABLE dbo.IndScheduledRun (
     outcome NVARCHAR(30) NULL,
     entry_id NVARCHAR(100) NULL,
     CONSTRAINT PK_IndScheduledRun PRIMARY KEY (run_id));
+IF OBJECT_ID('dbo.IndBoilerAudit','U') IS NULL
+CREATE TABLE dbo.IndBoilerAudit (
+    audit_id NVARCHAR(100) NOT NULL,
+    asset_id NVARCHAR(100) NULL,
+    period_start DATETIME2 NULL,
+    period_end DATETIME2 NULL,
+    baseline_start DATETIME2 NULL,
+    baseline_end DATETIME2 NULL,
+    efficiency_pct DECIMAL(18,4) NULL,
+    baseline_efficiency_pct DECIMAL(18,4) NULL,
+    excess_gas_mscf DECIMAL(18,4) NULL,
+    excess_mmbtu DECIMAL(18,4) NULL,
+    uncertainty_mmbtu DECIMAL(18,4) NULL,
+    excess_cost DECIMAL(18,4) NULL,
+    currency NVARCHAR(30) NULL,
+    excess_co2_t DECIMAL(18,4) NULL,
+    comparable_hours DECIMAL(18,4) NULL,
+    excluded_hours DECIMAL(18,4) NULL,
+    annual_hours DECIMAL(18,4) NULL,
+    annual_cost DECIMAL(18,4) NULL,
+    annual_co2_t DECIMAL(18,4) NULL,
+    gas_price DECIMAL(18,4) NULL,
+    hhv_btu_scf DECIMAL(18,4) NULL,
+    co2_t_per_mmbtu DECIMAL(18,4) NULL,
+    method_ref NVARCHAR(100) NULL,
+    calculated_at DATETIME2 NULL,
+    CONSTRAINT PK_IndBoilerAudit PRIMARY KEY (audit_id));
+IF OBJECT_ID('dbo.IndBoilerAuditFinding','U') IS NULL
+CREATE TABLE dbo.IndBoilerAuditFinding (
+    finding_id NVARCHAR(100) NOT NULL,
+    audit_id NVARCHAR(100) NULL,
+    asset_id NVARCHAR(100) NULL,
+    finding_kind NVARCHAR(30) NULL,
+    subject NVARCHAR(400) NULL,
+    status NVARCHAR(30) NULL,
+    period_start DATETIME2 NULL,
+    period_end DATETIME2 NULL,
+    excess_mmbtu DECIMAL(18,4) NULL,
+    annual_cost DECIMAL(18,4) NULL,
+    evidence NVARCHAR(400) NULL,
+    instrument NVARCHAR(100) NULL,
+    check_action NVARCHAR(400) NULL,
+    alternatives NVARCHAR(400) NULL,
+    overlaps_with NVARCHAR(100) NULL,
+    priority INT NULL,
+    source_ref NVARCHAR(100) NULL,
+    calculated_at DATETIME2 NULL,
+    CONSTRAINT PK_IndBoilerAuditFinding PRIMARY KEY (finding_id));
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_IndEvent_Time') CREATE INDEX IX_IndEvent_Time ON dbo.IndEvent (event_timestamp);
 GO
@@ -1764,6 +1812,22 @@ UNION ALL
 SELECT m.material_id, NULL, NULL, m.material_id, NULL, NULL, NULL, NULL, NULL, 'no records' FROM dbo.IndMaterialMaster m
   WHERE NOT EXISTS (SELECT 1 FROM dbo.IndNonconformance n JOIN dbo.IndQualityResult q ON q.lot_id = n.lot_id
                     JOIN dbo.IndProductionOrder po ON po.order_id = q.order_id WHERE po.material_id = m.material_id);
+GO
+IF OBJECT_ID('dbo.vw_Ind_BoilerAuditLookup','V') IS NOT NULL DROP VIEW dbo.vw_Ind_BoilerAuditLookup;
+GO
+CREATE VIEW dbo.vw_Ind_BoilerAuditLookup AS
+SELECT d.asset_id AS lookup_key, t.audit_id AS audit_id, t.asset_id AS asset_id, CONVERT(VARCHAR(19), t.period_start, 120) AS period_start_utc, CONVERT(VARCHAR(19), t.period_end, 120) AS period_end_utc, CONVERT(VARCHAR(19), t.baseline_start, 120) AS baseline_start_utc, CONVERT(VARCHAR(19), t.baseline_end, 120) AS baseline_end_utc, t.efficiency_pct AS efficiency_pct, t.baseline_efficiency_pct AS baseline_efficiency_pct, t.excess_gas_mscf AS excess_gas_mscf, t.excess_mmbtu AS excess_mmbtu, t.uncertainty_mmbtu AS uncertainty_mmbtu, t.excess_cost AS excess_cost, t.currency AS currency, t.excess_co2_t AS excess_co2_t, t.comparable_hours AS comparable_hours, t.excluded_hours AS excluded_hours, t.annual_hours AS annual_hours, t.annual_cost AS annual_cost, t.annual_co2_t AS annual_co2_t, t.gas_price AS gas_price, t.hhv_btu_scf AS hhv_btu_scf, t.co2_t_per_mmbtu AS co2_t_per_mmbtu, t.method_ref AS method_ref, CONVERT(VARCHAR(19), t.calculated_at, 120) AS calculated_utc,
+       CASE WHEN t.asset_id IS NULL THEN 'no records' ELSE 'found' END AS lookup_status
+  FROM dbo.IndAsset d LEFT JOIN dbo.IndBoilerAudit t ON t.asset_id = d.asset_id
+UNION ALL
+SELECT t.audit_id AS lookup_key, t.audit_id AS audit_id, t.asset_id AS asset_id, CONVERT(VARCHAR(19), t.period_start, 120) AS period_start_utc, CONVERT(VARCHAR(19), t.period_end, 120) AS period_end_utc, CONVERT(VARCHAR(19), t.baseline_start, 120) AS baseline_start_utc, CONVERT(VARCHAR(19), t.baseline_end, 120) AS baseline_end_utc, t.efficiency_pct AS efficiency_pct, t.baseline_efficiency_pct AS baseline_efficiency_pct, t.excess_gas_mscf AS excess_gas_mscf, t.excess_mmbtu AS excess_mmbtu, t.uncertainty_mmbtu AS uncertainty_mmbtu, t.excess_cost AS excess_cost, t.currency AS currency, t.excess_co2_t AS excess_co2_t, t.comparable_hours AS comparable_hours, t.excluded_hours AS excluded_hours, t.annual_hours AS annual_hours, t.annual_cost AS annual_cost, t.annual_co2_t AS annual_co2_t, t.gas_price AS gas_price, t.hhv_btu_scf AS hhv_btu_scf, t.co2_t_per_mmbtu AS co2_t_per_mmbtu, t.method_ref AS method_ref, CONVERT(VARCHAR(19), t.calculated_at, 120) AS calculated_utc, 'found' AS lookup_status
+  FROM dbo.IndBoilerAudit t WHERE t.audit_id IS NOT NULL;
+GO
+IF OBJECT_ID('dbo.vw_Ind_BoilerAuditFindingLookup','V') IS NOT NULL DROP VIEW dbo.vw_Ind_BoilerAuditFindingLookup;
+GO
+CREATE VIEW dbo.vw_Ind_BoilerAuditFindingLookup AS
+SELECT t.audit_id AS lookup_key, t.finding_id AS finding_id, t.audit_id AS audit_id, t.asset_id AS asset_id, t.finding_kind AS finding_kind, t.subject AS subject, t.status AS status, CONVERT(VARCHAR(19), t.period_start, 120) AS period_start_utc, CONVERT(VARCHAR(19), t.period_end, 120) AS period_end_utc, t.excess_mmbtu AS excess_mmbtu, t.annual_cost AS annual_cost, t.evidence AS evidence, t.instrument AS instrument, t.check_action AS check_action, t.alternatives AS alternatives, t.overlaps_with AS overlaps_with, t.priority AS priority, t.source_ref AS source_ref, CONVERT(VARCHAR(19), t.calculated_at, 120) AS calculated_utc, 'found' AS lookup_status
+  FROM dbo.IndBoilerAuditFinding t WHERE t.audit_id IS NOT NULL;
 GO
 
 -- ---------------------------------------------------------------------------
@@ -4192,6 +4256,14 @@ CREATE VIEW dbo.vw_IndEvents_E40 AS
 SELECT f.event_id, CAST(f.event_timestamp AS DATETIME) AS event_timestamp, CONVERT(VARCHAR(19), f.event_timestamp, 120) AS event_utc, f.event_type,
        f.subject_id, f.target_agent, f.team_id, f.detail
   FROM dbo.vw_IndEventFeed f WHERE f.event_type IN ('WO_COMPLETED', 'OUTCOME_REVIEW', 'ACTION_UPDATE', 'TEAM_RESPONSE');
+GO
+
+IF OBJECT_ID('dbo.vw_IndEvents_I75','V') IS NOT NULL DROP VIEW dbo.vw_IndEvents_I75;
+GO
+CREATE VIEW dbo.vw_IndEvents_I75 AS
+SELECT f.event_id, CAST(f.event_timestamp AS DATETIME) AS event_timestamp, CONVERT(VARCHAR(19), f.event_timestamp, 120) AS event_utc, f.event_type,
+       f.subject_id, f.target_agent, f.team_id, f.detail
+  FROM dbo.vw_IndEventFeed f WHERE f.event_type IN ('PERFORMANCE_CALC', 'ACTION_UPDATE', 'TEAM_RESPONSE');
 GO
 
 IF OBJECT_ID('dbo.vw_IndEvents_SC05','V') IS NOT NULL DROP VIEW dbo.vw_IndEvents_SC05;
