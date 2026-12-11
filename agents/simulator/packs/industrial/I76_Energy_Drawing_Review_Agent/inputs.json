@@ -1,0 +1,821 @@
+{
+ "SCN-I76-01": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-02": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "o2_trim"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "combustion_controls"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "economizer"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "condensing_economizer"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "condensate_return"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "blowdown_heat_recovery"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "auto_blowdown"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "deaerator_vent_condenser"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "fan_vfd"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "feedwater_pump_vfd"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-03": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-04": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-05": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-06": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-07": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-08": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-09": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-10": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-11": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-12": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-13": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-14": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-15": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-16": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "o2_trim"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "combustion_controls"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "economizer"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "condensing_economizer"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "condensate_return"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "blowdown_heat_recovery"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "auto_blowdown"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "deaerator_vent_condenser"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "fan_vfd"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "feedwater_pump_vfd"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-17": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "o2_trim"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "combustion_controls"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "economizer"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "condensing_economizer"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "condensate_return"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "blowdown_heat_recovery"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "auto_blowdown"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "deaerator_vent_condenser"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "fan_vfd"
+    }
+   },
+   {
+    "table": "IndDrawingChecklist",
+    "op": "delete",
+    "key": {
+     "checklist_id": "CL-BOILER-ENERGY",
+     "item_key": "feedwater_pump_vfd"
+    }
+   }
+  ],
+  "faults": [],
+  "policy_overrides": []
+ },
+ "SCN-I76-18": {
+  "seed": 7,
+  "epoch_offset_s": 0,
+  "world": {
+   "M3": {
+    "assets": {
+     "BLR-1": {
+      "modes": {
+       "Background wear": {
+        "health": 0.95,
+        "rate_per_day": 0.001,
+        "signature": {
+         "measurement": "Overall velocity",
+         "unit": "mm/s",
+         "base": 2.0,
+         "gain": 9.0,
+         "alert": 7.1,
+         "danger": 11.0,
+         "noise": 0.02
+        }
+       }
+      },
+      "sample_every_s": 1800
+     }
+    }
+   }
+  },
+  "services": {},
+  "fixtures": [],
+  "faults": [],
+  "policy_overrides": []
+ }
+}
