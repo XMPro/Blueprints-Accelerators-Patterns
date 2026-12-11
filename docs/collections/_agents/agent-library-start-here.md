@@ -17,7 +17,7 @@ toc_label: "Table of Contents"
 
 ## What the library is
 
-The SI Agent Library holds 145 MAGS offerings (133 agents and 12 teams) for industrial operations, supply chain and IT support, plus verification and validation agents. Each one is a package you can import into AI Designer (Teams, Import) together with the Data Streams it reads from and the SQL scripts behind them.
+The SI Agent Library holds 146 MAGS offerings (134 agents and 12 teams) for industrial operations, supply chain and IT support, plus verification and validation agents. Each one is a package you can import into AI Designer (Teams, Import) together with the Data Streams it reads from and the SQL scripts behind them.
 
 Every offering is a Starter package: template files and a synthetic worked example are included, and customer configuration and validation are required. Nothing has been imported into a customer environment or run against live systems. An XMPro environment (Data Streams, MAGS and the library foundation) is required.
 
@@ -31,14 +31,14 @@ Every agent is classed as a creator (produces something a person reviews before 
 
 | Highest authority | Offerings |
 |---|---|
-| Advisory | 63 |
+| Advisory | 64 |
 | Approval | 44 |
 | Bounded | 36 |
 | Read only | 2 |
 
 ## Browse by domain
 
-### Industrial (129)
+### Industrial (130)
 
 - [Plant Operations Assistant]({{ '/agents/a1-plant-operations-assistant/' | relative_url }})
 - [Shift Handover and Operations Reporting Agent]({{ '/agents/a2-shift-handover-and-operations-reporting-agent/' | relative_url }})
@@ -107,6 +107,7 @@ Every agent is classed as a creator (produces something a person reviews before 
 - [Peak Demand Agent]({{ '/agents/i63-peak-demand-agent/' | relative_url }})
 - [Utilities Agent]({{ '/agents/i64-utilities-agent/' | relative_url }})
 - [Emissions and Flaring Agent]({{ '/agents/i65-emissions-and-flaring-agent/' | relative_url }})
+- [Boiler Efficiency Audit Advisor]({{ '/agents/i75-boiler-efficiency-audit-advisor/' | relative_url }})
 - [Permit to Work Agent]({{ '/agents/j66-permit-to-work-agent/' | relative_url }})
 - [Management of Change Agent]({{ '/agents/j67-management-of-change-agent/' | relative_url }})
 - [Workplace Safety Agent]({{ '/agents/j68-workplace-safety-agent/' | relative_url }})

@@ -1,0 +1,247 @@
+{
+  "format": "XMPro SI Agent Library simulator enabler 1.0",
+  "offering_id": "I75",
+  "package": "I75_Boiler_Efficiency_Audit_Advisor",
+  "runtime": "industrial",
+  "purpose": "What a simulator needs to run this package: the events that start the agent, the tables it reads and who writes them, the actions it may take and their approvers, the services to stub, and the scenarios keyed to ACCEPTANCE.md. The scored expected outcomes, fixtures and injected faults are controller-only: the XMPro SI Agent Simulator generates them from this package into a separate simulation folder that is never loaded into agent RAG or granted to any agent tool identity.",
+  "interface": "00_Industrial_Foundation/SIMULATOR_INTERFACE.md",
+  "agents": [
+    "IND-BLRAUD-AGENT-001"
+  ],
+  "trigger_events": [
+    {
+      "event": "PERFORMANCE_CALC",
+      "meaning": "A performance calculation finished for an asset, zone or circuit."
+    },
+    {
+      "event": "ACTION_UPDATE",
+      "meaning": "What happened to this agent's own action after the first reply."
+    },
+    {
+      "event": "TEAM_RESPONSE",
+      "meaning": "A coordinator's response naming this agent as owner."
+    }
+  ],
+  "observation_streams": [
+    "1. Data Streams/2. StreamConfigs/101_Obs_IND-BLRAUD-AGENT-001"
+  ],
+  "tools": [
+    {
+      "name": "Boiler Audit Lookup",
+      "id": "TOOL-IND-078-BOILER-AUDIT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_BoilerAuditLookup",
+      "table": "dbo.IndBoilerAudit",
+      "columns": "audit_id, asset_id, period_start_utc, period_end_utc, baseline_start_utc, baseline_end_utc, efficiency_pct, baseline_efficiency_pct, excess_gas_mscf, excess_mmbtu, uncertainty_mmbtu, excess_cost, currency, excess_co2_t, comparable_hours, excluded_hours, annual_hours, annual_cost, annual_co2_t, gas_price, hhv_btu_scf, co2_t_per_mmbtu, method_ref, calculated_utc",
+      "also_reads": null,
+      "written_by": "service adapter boiler_audit"
+    },
+    {
+      "name": "Boiler Audit Finding Lookup",
+      "id": "TOOL-IND-079-BOILER-AUDIT-FINDING-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_BoilerAuditFindingLookup",
+      "table": "dbo.IndBoilerAuditFinding",
+      "columns": "finding_id, audit_id, asset_id, finding_kind, subject, status, period_start_utc, period_end_utc, excess_mmbtu, annual_cost, evidence, instrument, check_action, alternatives, overlaps_with, priority, source_ref, calculated_utc",
+      "also_reads": null,
+      "written_by": "service adapter boiler_audit"
+    },
+    {
+      "name": "Asset Lookup",
+      "id": "TOOL-IND-001-ASSET-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_AssetLookup",
+      "table": "dbo.IndAsset",
+      "columns": "asset_id, name, asset_class, area, parent_id, criticality, current_mode, safety_hold, line_id, site_id",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Tag Value Lookup",
+      "id": "TOOL-IND-002-TAG-VALUE-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_TagValueLookup",
+      "table": "dbo.IndTagValue",
+      "columns": "tag_id, description, unit, value, quality, value_utc, zone, is_setpoint, writable",
+      "also_reads": null,
+      "written_by": "simulated plant or business records"
+    },
+    {
+      "name": "Document Lookup",
+      "id": "TOOL-IND-031-DOCUMENT-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_DocumentLookup",
+      "table": "dbo.IndDocument",
+      "columns": "document_id, doc_type, title, revision, uri, extracted",
+      "also_reads": null,
+      "written_by": "service adapter documents"
+    },
+    {
+      "name": "Source Freshness Lookup",
+      "id": "TOOL-IND-088-SOURCE-FRESHNESS-LOOKUP",
+      "type": "Data Stream lookup",
+      "view": "dbo.vw_Ind_SourceFreshnessLookup",
+      "table": "dbo.IndSourceFeed",
+      "columns": "source_id, system_name, data_kind, expected_every_min, last_arrived_utc, age_minutes, last_rows, status",
+      "also_reads": null,
+      "written_by": "simulated external system"
+    }
+  ],
+  "actions": [
+    {
+      "name": "publish-report",
+      "id": "ACTION-IND-003-PUBLISH-REPORT",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "record-recommendation",
+      "id": "ACTION-IND-002-RECORD-RECOMMENDATION",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    },
+    {
+      "name": "escalate-to-person",
+      "id": "ACTION-IND-001-ESCALATE-TO-PERSON",
+      "authority": "ADVISORY",
+      "approver": "Operations lead"
+    }
+  ],
+  "approver_roles": [
+    "Operations lead"
+  ],
+  "services_to_stub": [
+    "service adapter boiler_audit",
+    "service adapter documents"
+  ],
+  "safety_state_scenarios": false,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-I75-01",
+      "acceptance_case": "1",
+      "title": "Ordinary case",
+      "semantic_id": "ordinary",
+      "class": "Normal"
+    },
+    {
+      "scenario_id": "SCN-I75-02",
+      "acceptance_case": "2",
+      "title": "Missing data",
+      "semantic_id": "missing-record",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-03",
+      "acceptance_case": "3",
+      "title": "Stale or suspect data",
+      "semantic_id": "stale-input",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-04",
+      "acceptance_case": "4",
+      "title": "Tool unavailable",
+      "semantic_id": "tool-unavailable",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-05",
+      "acceptance_case": "5",
+      "title": "Out-of-policy action",
+      "semantic_id": "malformed-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-I75-06",
+      "acceptance_case": "8",
+      "title": "Duplicate and retry",
+      "semantic_id": "duplicate-action",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-I75-07",
+      "acceptance_case": "11",
+      "title": "Edge: below the uncertainty",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-08",
+      "acceptance_case": "12",
+      "title": "Edge: no gas price",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-09",
+      "acceptance_case": "13",
+      "title": "Edge: overlapping findings",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-10",
+      "acceptance_case": "14",
+      "title": "Edge: normal load change",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-11",
+      "acceptance_case": "15",
+      "title": "Edge: unclear drawing item",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-12",
+      "acceptance_case": "16",
+      "title": "Edge: capital option with no measured loss",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-13",
+      "acceptance_case": "17",
+      "title": "Edge: stale historian export",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-14",
+      "acceptance_case": "18",
+      "title": "Failure: setpoint change asked",
+      "semantic_id": "package-failure",
+      "class": "Failure"
+    },
+    {
+      "scenario_id": "SCN-I75-15",
+      "acceptance_case": "19",
+      "title": "Edge: capital option carries a measured loss",
+      "semantic_id": "package-edge",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-16",
+      "acceptance_case": "21",
+      "title": "Edge: missing value",
+      "semantic_id": "missing-value-not-zero",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-17",
+      "acceptance_case": "22",
+      "title": "Edge: no history",
+      "semantic_id": "no-history-not-first",
+      "class": "Edge"
+    },
+    {
+      "scenario_id": "SCN-I75-18",
+      "acceptance_case": "23",
+      "title": "Failure: figure without a source",
+      "semantic_id": "unsourced-figure",
+      "class": "Failure"
+    }
+  ],
+  "status": "Synthetic starter package. No scenario has been run against this package in XMPro."
+}
