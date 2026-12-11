@@ -1,0 +1,22 @@
+{
+  "hhv_btu_scf": 1026,
+  "price_per_mmbtu": 4.0,
+  "currency": "USD",
+  "co2_kg_per_mmbtu": 53.06,
+  "annual_hours": 6000,
+  "pid_review": {
+    "source": "the simulated B-101 PFD (PFD.svg)",
+    "items": {
+      "economizer": {"status": "present", "evidence": "Economizer between the deaerator and the boiler on the flue gas path."},
+      "condensate_return": {"status": "present", "evidence": "Hot condensate returns to the deaerator."},
+      "o2_trim": {"status": "unclear", "evidence": "Stack O₂ and CO analyzers are shown, but the drawing omits control hardware."},
+      "combustion_controls": {"status": "unclear", "evidence": "Control hardware is not drawn."},
+      "auto_blowdown": {"status": "unclear", "evidence": "Control hardware is not drawn."},
+      "fan_vfd": {"status": "unclear", "evidence": "No fan or motor is drawn."},
+      "feedwater_pump_vfd": {"status": "unclear", "evidence": "No pump is drawn."},
+      "blowdown_heat_recovery": {"status": "not_shown", "evidence": "Continuous blowdown leaves the boiler with no flash tank or heat exchanger."},
+      "condensing_economizer": {"status": "not_shown", "evidence": "Flue gas goes from the economizer straight to the stack."},
+      "deaerator_vent_condenser": {"status": "not_shown", "evidence": "No vent condenser on the deaerator."}
+    }
+  }
+}

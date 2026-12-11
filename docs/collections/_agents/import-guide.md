@@ -94,6 +94,14 @@ Each agent runs in its own stream built on the MAGS Agent block.
 2. Add the people who approve actions to `dbo.IndApprover` (industrial) or `dbo.SCApprover` (supply chain). IT support uses its own router and technician approval streams instead.
 3. Open a chat with the agent (the AI Assistant block in App Designer, pointed at the team and agent) and ask it something its tools can answer, for example "Where is SO-10431?" for Order Status and Returns.
 
+## Services
+
+A few packages read tables that a service fills. The services are in `services/`, each with a README that says how to run it.
+
+| Service | Used by |
+|---|---|
+| `services/boiler-audit-service/` | Boiler Efficiency Audit Advisor (I75): runs the boiler audit and writes the audit tables. Energy Drawing Review Agent (I76): confirms approved drawing reviews for the audit |
+
 ## Block agents
 
 The `.xuc` files were exported from XMPro 5.1 and use these block agents, at these versions or later. Upload any you don't have in Data Stream Designer before importing.
