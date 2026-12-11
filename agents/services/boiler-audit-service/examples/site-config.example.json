@@ -1,0 +1,19 @@
+{
+  "input_format": "wide",
+  "input_timezone": "America/Chicago",
+  "timestamp_column": "Timestamp",
+  "tag_map": {
+    "steam_klb_h": {"source": "Steam flow", "source_unit": "lb/h", "scale": 0.001},
+    "gas_scfh": {"source": "Gas flow", "source_unit": "scf/h"},
+    "steam_psig": {"source": "Steam pressure", "source_unit": "psig"},
+    "feedwater_f": {"source": "Economizer water inlet", "source_unit": "degF"},
+    "feedwater_klb_h": {"source": "Total feedwater", "source_unit": "lb/h", "scale": 0.001},
+    "dry_o2_pct": {"source": "Dry stack O2", "source_unit": "percent dry"},
+    "stack_f": {"source": "Stack temperature", "source_unit": "degF"}
+  },
+  "baseline_utc": ["2026-10-01T00:00:00Z", "2026-10-15T00:00:00Z"],
+  "hhv_btu_scf": null,
+  "price_per_mmbtu": null,
+  "co2_kg_per_mmbtu": null,
+  "annual_hours": null
+}

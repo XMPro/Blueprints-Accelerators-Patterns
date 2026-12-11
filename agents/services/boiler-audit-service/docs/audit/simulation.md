@@ -1,0 +1,18 @@
+# The fictional B-101 boiler
+
+The case adds a boiler model to the measurement and compression components of [HistorianSim at revision 14e616c](https://github.com/ScottDuncanAI/HistorianSim/tree/14e616c382a9db8026cbb4ab86bdd803d56ca72e). It reuses the original instrument lags, colored noise, quantization, slow analyzer sampling, noisy measurements and swinging-door compression without changing the upstream project. Four upstream modules are vendored with imports relocated; see the upstream MIT license in `scripts/boiler_audit/_historiansim/LICENSE`. The simulation implements its own boiler physics and wraps those primitives; it does not claim that upstream HistorianSim ships this plant.
+
+## Physical structure
+
+- Nominal continuous saturated-steam service around 150 psig, with plant demand and ambient drivers. A lagged demand trajectory represents continuous load-following, not a designed pressure controller or a dynamic commissioning model. There are no startups, trips, short cycling, or multi-boiler dispatch.
+- Gross steam equals delivered steam plus deaerator extraction. Feedwater equals gross steam plus continuous blowdown. Deaerator makeup compensates for unrecovered condensate and blowdown. A mass-and-enthalpy balance determines deaerator steam, with a small standing heat sink.
+- A methane-like stoichiometric surrogate links excess air, dry O₂ and flue gas heat-capacity flow. A load-dependent, effectiveness-style economizer transfers heat to feedwater. The stack loss includes sensible flue gas heat and fuel-derived water latent heat on the HHV basis. The fired-boiler balance solves fuel input from useful steam, blowdown, shell losses and post-economizer stack heat. All faults modify physical input parameters or the single biased instrument path, before instrumentation.
+- Steam enthalpy and liquid properties use local approximations around the simulated pressure and temperature. The audit uses an independent steam property implementation. CO is a plausible indication, not a flame chemistry prediction. The simulator is not a burner operating guide, a calibrated model, or evidence of field performance.
+
+## Exports
+
+`historian.csv` is the one-minute analyst file reconstructed from compressed ten-second measurements. `historian_60s.parquet` is the equivalent compact file; `historian_events.parquet` holds raw irregular compressed observations grouped by tag (quality 0=good, 2=bad). A gzip CSV is used for the latter when PyArrow is unavailable. Continuous tags reconstruct linearly; sampled analyzers use a stepped hold. `tags.csv`, `PFD.svg`, `audit_config.json`, and `dataset.json` provide the minimum interpretation and reproducibility details. The first baseline period is deliberately identifiable; no event times or labels are present in those files.
+
+The separate `truth/` directory is generated locally. Do not provide it, the simulator's scenario code, or the test answers to the auditor in a scored blind run. Each truth event is start-inclusive and end-exclusive. The paired healthy run keeps initial drivers and legitimate changes fixed, removes physical opportunities, and integrates the signed excess fuel on the native scan. A meter fault never changes either physical run. Isolated and combined runs are tracked separately for interactions; use the combined scenario's one total rather than summing two standalone benefits.
+
+For a seeded test, create one development run and one independent seed in a different directory, freeze the analyzer before the latter, and omit the truth directory. Saturated steam, natural gas properties, tariffs, and CO₂ assumptions here are illustrative, not a claim about a specific supplier or facility.

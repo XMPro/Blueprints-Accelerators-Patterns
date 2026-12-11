@@ -492,6 +492,66 @@ INSERT INTO dbo.IndDataQuality (tag_id, check_at, flatline_hours, gap_minutes, d
 INSERT INTO dbo.IndEvent (event_id, event_timestamp, event_type, asset_id, subject_id, severity, detail, source) VALUES
  ('FAIL-F0124', DATEADD(DAY, -1, SYSUTCDATETIME()), 'FAILURE', 'P-101', 'F-0124', 'High', 'Mechanical seal leak on P-101: third seal failure in 24 months', 'maintenance system'),
  ('DQ-HI2', DATEADD(HOUR, -4, SYSUTCDATETIME()), 'DATA_QUALITY', 'U100', 'U100', 'Medium', '42 tags on U100 with 18-minute gaps on historian interface HI-2', 'data quality check');
+-- Boiler Efficiency Audit Advisor (I75): every figure in the worked example
+INSERT INTO dbo.IndAsset (asset_id, site_id, area, parent_id, asset_class, name, criticality, current_mode, safety_hold, line_id, industry, updated_at) VALUES
+ ('BLR-1', 'DEMO', 'UT', 'STM-HDR', 'Fired steam boiler', 'Package steam boiler 1 (natural gas)', 'B', 'Normal', 0, NULL, 'Process', SYSUTCDATETIME());
+INSERT INTO dbo.IndTag (tag_id, asset_id, description, unit, tag_type, is_setpoint, writable, historian_ref) VALUES
+ ('AT-211', 'BLR-1', 'Flue gas O2 analyzer', '%', 'PV', 0, 0, 'HIST:AT211'),
+ ('TI-212', 'BLR-1', 'Stack temperature', 'F', 'PV', 0, 0, 'HIST:TI212'),
+ ('TI-213', 'BLR-1', 'Economizer feedwater inlet temperature', 'F', 'PV', 0, 0, 'HIST:TI213'),
+ ('TI-214', 'BLR-1', 'Economizer feedwater outlet temperature', 'F', 'PV', 0, 0, 'HIST:TI214'),
+ ('FT-201', 'BLR-1', 'Fuel gas flow, meter A', 'Mscf/h', 'PV', 0, 0, 'HIST:FT201'),
+ ('FT-202', 'BLR-1', 'Fuel gas flow, meter B', 'Mscf/h', 'PV', 0, 0, 'HIST:FT202'),
+ ('FT-210', 'BLR-1', 'Steam flow', 'klb/h', 'PV', 0, 0, 'HIST:FT210');
+INSERT INTO dbo.IndDocument (document_id, asset_id, doc_type, title, revision, uri, extracted) VALUES
+ ('PID-BLR1-001', 'BLR-1', 'P&ID', 'Package steam boiler 1: burner, economizer, deaerator and blowdown', 'C', 'docs/PID-BLR1-001-C.pdf', 1);
+INSERT INTO dbo.IndSourceFeed (source_id, site_id, system_name, data_kind, expected_every_min, last_arrived_at, last_rows) VALUES
+ ('SRC-HIST-BLR1', 'DEMO', 'Historian export (BLR-1)', 'One-minute boiler tags for the audit service', 1440, DATEADD(HOUR, -6, SYSUTCDATETIME()), 1440);
+INSERT INTO dbo.IndBoilerAudit (audit_id, asset_id, period_start, period_end, baseline_start, baseline_end, efficiency_pct, baseline_efficiency_pct, excess_gas_mscf, excess_mmbtu, uncertainty_mmbtu, excess_cost, currency, excess_co2_t, comparable_hours, excluded_hours, annual_hours, annual_cost, annual_co2_t, gas_price, hhv_btu_scf, co2_t_per_mmbtu, method_ref, calculated_at) VALUES
+ ('BA-BLR1-Q4', 'BLR-1', DATEADD(DAY, -90, SYSUTCDATETIME()), DATEADD(DAY, 0, SYSUTCDATETIME()), DATEADD(DAY, -90, SYSUTCDATETIME()), DATEADD(DAY, -75, SYSUTCDATETIME()), 80.6, 82.9, 7280, 7498, 1150, 31490, 'USD', 398, 1980, 180, 8000, 127240, 1607, 4.20, 1030, 0.05306, 'boiler-audit-service 2.1', DATEADD(HOUR, -1, SYSUTCDATETIME()));
+INSERT INTO dbo.IndBoilerAuditFinding (finding_id, audit_id, asset_id, finding_kind, subject, status, period_start, period_end, excess_mmbtu, annual_cost, evidence, instrument, check_action, alternatives, overlaps_with, priority, source_ref, calculated_at) VALUES
+ ('BAF-1', 'BA-BLR1-Q4', 'BLR-1', 'Loss', 'Excess air', 'Quantified', DATEADD(DAY, -62, SYSUTCDATETIME()), DATEADD(DAY, -40, SYSUTCDATETIME()), 3410, 57870, 'O2 averaged 5.2% against a normal 3.0% for this load, and the stack ran 28 F hotter', 'AT-211', 'Check AT-211 against a portable analyzer', 'Analyzer drift; air in-leakage at the casing', NULL, NULL, NULL, DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-2', 'BA-BLR1-Q4', 'BLR-1', 'Loss', 'Economizer fouling or bypass', 'Quantified', DATEADD(DAY, -30, SYSUTCDATETIME()), DATEADD(DAY, 0, SYSUTCDATETIME()), 2960, 50230, 'Economizer water temperature rise 41 F against a normal 50 F for this load (TI-213 to TI-214), and the stack ran 41 F hotter', 'TI-214', 'Inspect the economizer gas side and check the bypass damper', 'Bypass damper left open; TI-214 calibration', NULL, NULL, NULL, DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-3', 'BA-BLR1-Q4', 'BLR-1', 'Loss', 'Unexplained', 'Not established', DATEADD(DAY, -90, SYSUTCDATETIME()), DATEADD(DAY, 0, SYSUTCDATETIME()), 1128, NULL, 'Gap not tied to any measured pattern; smaller than the audit uncertainty of 1,150 MMBtu', NULL, 'Check the gas meter calibration dates and steam trap survey', 'Meter error; losses with no tag', NULL, NULL, NULL, DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-4', 'BA-BLR1-Q4', 'BLR-1', 'Loss', 'Load change', 'Normal', DATEADD(DAY, -20, SYSUTCDATETIME()), DATEADD(DAY, -15, SYSUTCDATETIME()), NULL, NULL, 'Steam load rose from 38 to 46 klb/h and gas use stayed within normal for the load', 'FT-210', NULL, NULL, NULL, NULL, NULL, DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-5', 'BA-BLR1-Q4', 'BLR-1', 'Data problem', 'Meter disagreement', 'Excluded', DATEADD(DAY, -48, SYSUTCDATETIME()), DATEADD(DAY, -47, SYSUTCDATETIME()), NULL, NULL, 'Gas meters FT-201 and FT-202 more than 3.5% apart for 24 hours; left out and not valued', 'FT-201', 'Check FT-201 and FT-202 against each other', NULL, NULL, NULL, NULL, DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-6', 'BA-BLR1-Q4', 'BLR-1', 'Data problem', 'Load outside baseline range', 'Excluded', DATEADD(DAY, -90, SYSUTCDATETIME()), DATEADD(DAY, 0, SYSUTCDATETIME()), NULL, NULL, '60 hours above the highest load in the baseline period; left out and not valued', 'FT-210', NULL, NULL, NULL, NULL, NULL, DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-7', 'BA-BLR1-Q4', 'BLR-1', 'Capital option', 'O2 trim', 'Not shown', NULL, NULL, 3410, 57870, 'AT-211 is drawn as an indicator only, with no signal to the burner or air damper', NULL, NULL, NULL, 'BAF-1', 1, 'PID-BLR1-001 rev C', DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-8', 'BA-BLR1-Q4', 'BLR-1', 'Capital option', 'Blowdown heat recovery', 'Not shown', NULL, NULL, NULL, NULL, 'No flash tank or heat exchanger on the continuous blowdown; the audit measured no blowdown loss', NULL, NULL, NULL, NULL, 2, 'PID-BLR1-001 rev C', DATEADD(HOUR, -1, SYSUTCDATETIME())),
+ ('BAF-9', 'BA-BLR1-Q4', 'BLR-1', 'Capital option', 'Forced draft fan drive', 'Unclear', NULL, NULL, NULL, NULL, 'The drawing does not show the motor drive', NULL, 'Check on site whether the forced draft fan has a variable-speed drive', NULL, NULL, NULL, 'PID-BLR1-001 rev C', DATEADD(HOUR, -1, SYSUTCDATETIME()));
+INSERT INTO dbo.IndEvent (event_id, event_timestamp, event_type, asset_id, subject_id, severity, detail, source) VALUES
+ ('PC-BLR1-Q4', DATEADD(HOUR, -1, SYSUTCDATETIME()), 'PERFORMANCE_CALC', 'BLR-1', 'BA-BLR1-Q4', 'Low', 'Boiler efficiency audit BA-BLR1-Q4 finished for BLR-1 for the last 90 days', 'boiler audit service');
+
+-- Energy Drawing Review Agent (I76): the boiler checklist and every element in the worked example
+INSERT INTO dbo.IndDrawingChecklist (checklist_id, item_key, asset_class, item, look_for, not_shown_when, unclear_when, addresses_loss, item_order, version) VALUES
+ ('CL-BOILER-ENERGY', 'o2_trim', 'Fired steam boiler', 'O2 trim control', 'An O2 analyzer in the flue gas with a signal to a controller that adjusts the air damper, fan speed or fuel', 'The analyzer signals only an indicator or recorder', 'Controls are not drawn', 'Excess air', 1, '1'),
+ ('CL-BOILER-ENERGY', 'combustion_controls', 'Fired steam boiler', 'Parallel positioning or cross-limited combustion control', 'Separate actuators on the fuel valve and the air damper, each with its own signal, or a cross-limiting block', 'One jackshaft or mechanical linkage between fuel and air', 'Actuators are not drawn', 'Excess air', 2, '1'),
+ ('CL-BOILER-ENERGY', 'economizer', 'Fired steam boiler', 'Feedwater economizer', 'A heat exchanger in the flue gas path heating feedwater, between the boiler outlet and the stack', 'Flue gas goes from the boiler straight to the stack', 'The flue gas path is cut off', 'Economizer fouling or bypass', 3, '1'),
+ ('CL-BOILER-ENERGY', 'condensing_economizer', 'Fired steam boiler', 'Condensing economizer or stack makeup water heater', 'A second stack heat exchanger heating cold water, with a condensate drain', 'No second exchanger and a cold water stream is drawn', 'No cold water stream is drawn', NULL, 4, '1'),
+ ('CL-BOILER-ENERGY', 'condensate_return', 'Fired steam boiler', 'Condensate return to the deaerator', 'Return lines from the plant to the deaerator or a condensate receiver', 'The deaerator is fed only by makeup', 'The deaerator inlets are not drawn', 'Lost condensate return', 5, '1'),
+ ('CL-BOILER-ENERGY', 'blowdown_heat_recovery', 'Fired steam boiler', 'Blowdown heat recovery', 'A flash tank on the continuous blowdown with flash steam to the deaerator, and a blowdown heat exchanger', 'Blowdown piped to a drain or blowdown separator', 'The blowdown line is not drawn', 'Excess blowdown', 6, '1'),
+ ('CL-BOILER-ENERGY', 'auto_blowdown', 'Fired steam boiler', 'Automatic blowdown control', 'A conductivity element and controller positioning the continuous blowdown valve', 'A manual valve only', 'Blowdown controls are not drawn', 'Excess blowdown', 7, '1'),
+ ('CL-BOILER-ENERGY', 'deaerator_vent_condenser', 'Fired steam boiler', 'Deaerator vent condenser', 'A small exchanger on the deaerator vent, cooled by makeup water', 'The vent goes to atmosphere with no exchanger', 'The vent is not drawn', NULL, 8, '1'),
+ ('CL-BOILER-ENERGY', 'fan_vfd', 'Fired steam boiler', 'Variable-speed drive on the combustion air fan', 'A VFD or speed controller on the forced draft fan motor', 'A constant-speed motor with an inlet damper is marked', 'The motor is drawn without drive details', NULL, 9, '1'),
+ ('CL-BOILER-ENERGY', 'feedwater_pump_vfd', 'Fired steam boiler', 'Variable-speed drive on the feedwater pump', 'A VFD or speed controller on the feed pump motor', 'A control valve or recirculation throttling a constant-speed pump', 'The motor is drawn without drive details', NULL, 10, '1');
+INSERT INTO dbo.IndDrawingElement (element_id, document_id, sheet, element_type, tag, description, connects_from, connects_to, confidence, model_id, extracted_at) VALUES
+ ('DE-01', 'PID-BLR1-001', '1', 'Instrument', 'AT-211', 'Flue gas O2 analyzer', NULL, NULL, 0.97, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-02', 'PID-BLR1-001', '1', 'Signal', 'AT-211/AI-211', 'Signal from AT-211 to indicator AI-211 only', 'AT-211', 'AI-211', 0.95, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-03', 'PID-BLR1-001', '1', 'Instrument', 'AI-211', 'O2 indicator in the control room, display only', NULL, NULL, 0.96, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-04', 'PID-BLR1-001', '1', 'Valve', 'FY-201', 'Fuel valve actuator with its own signal from the burner controller', NULL, NULL, 0.94, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-05', 'PID-BLR1-001', '1', 'Valve', 'ZY-202', 'Air damper actuator with its own signal from the burner controller', NULL, NULL, 0.94, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-06', 'PID-BLR1-001', '1', 'Equipment', 'E-211', 'Feedwater economizer in the flue gas between the boiler outlet and the stack', NULL, NULL, 0.98, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-07', 'PID-BLR1-001', '1', 'Equipment', 'E-213', 'Stack makeup water heater after E-211, with condensate drain', NULL, NULL, 0.93, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-08', 'PID-BLR1-001', '2', 'Line', 'CR-HDR', 'Condensate return header from the plant to deaerator DA-210', 'CR-HDR', 'DA-210', 0.96, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-09', 'PID-BLR1-001', '2', 'Line', 'BD-210', 'Continuous blowdown from BLR-1 to blowdown separator BS-210 and drain', 'BLR-1', 'BS-210', 0.95, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-10', 'PID-BLR1-001', '2', 'Instrument', 'AIC-216', 'Conductivity controller positioning continuous blowdown valve HV-215', 'AIC-216', 'HV-215', 0.92, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-11', 'PID-BLR1-001', '2', 'Equipment', 'E-212', 'Deaerator vent condenser cooled by makeup water', NULL, NULL, 0.93, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-12', 'PID-BLR1-001', '1', 'Motor', 'M-210', 'Forced draft fan F-210 motor; drive type not marked', NULL, NULL, 0.91, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-13', 'PID-BLR1-001', '1', 'Note', 'NOTE-3', 'Motor drives are shown on the electrical drawings (E series)', NULL, NULL, 0.99, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME())),
+ ('DE-14', 'PID-BLR1-001', '2', 'Instrument', 'SC-220', 'Variable speed controller on feed pump P-220 motor', 'SC-220', 'P-220', 0.94, 'pid-extract-v3', DATEADD(HOUR, -2, SYSUTCDATETIME()));
+INSERT INTO dbo.IndEvent (event_id, event_timestamp, event_type, asset_id, subject_id, severity, detail, source) VALUES
+ ('DN-PID-BLR1-C', DATEADD(HOUR, -2, SYSUTCDATETIME()), 'DOCUMENT_NEW', 'BLR-1', 'PID-BLR1-001', 'Low', 'P&ID PID-BLR1-001 revision C added and extracted for BLR-1', 'document extraction service');
+
 GO
 PRINT 'Synthetic data loaded';
 GO
